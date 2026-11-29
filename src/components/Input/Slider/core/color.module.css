@@ -54,8 +54,8 @@
             --md-slider-icon-color,
             var(--md-sys-color-on-primary)
         );
-        --_md-slider-minimum-value-icon-color: var(
-            --md-slider-minimum-value-icon-color,
+        --_md-slider-inactive-track-icon-color: var(
+            --md-slider-inactive-track-icon-color,
             var(--md-sys-color-on-secondary-container)
         );
     }

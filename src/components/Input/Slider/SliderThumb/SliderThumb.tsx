@@ -13,10 +13,7 @@ import styles from "./sliderThumb.module.css";
  * Props for the [`SliderThumb`](src/components/Input/Slider/SliderThumb/SliderThumb.tsx) component.
  */
 export interface SliderThumbProps
-    extends Omit<
-        React.ComponentPropsWithRef<typeof AriaSliderThumb>,
-        "children"
-    > {
+    extends React.ComponentPropsWithRef<typeof AriaSliderThumb> {
     /**
      * Layout orientation of the slider track.
      */
@@ -69,24 +66,28 @@ export const SliderThumb: React.FC<SliderThumbProps> = ({
             data-orientation={orientation}
             data-slider-thumb
         >
-            {(renderProp) => (
-                <SliderThumbStateContext value={renderProp}>
-                    {outputRenderer !== undefined ? (
-                        typeof outputRenderer === "function" ? (
-                            outputRenderer({
-                                ...renderProp,
-                                thumbIndex: index,
-                            })
+            {composeRenderProps(props.children, (children, renderProp) => (
+                <>
+                    <SliderThumbStateContext value={renderProp}>
+                        {outputRenderer !== undefined ? (
+                            typeof outputRenderer === "function" ? (
+                                outputRenderer({
+                                    ...renderProp,
+                                    thumbIndex: index,
+                                })
+                            ) : (
+                                outputRenderer
+                            )
                         ) : (
-                            outputRenderer
-                        )
-                    ) : (
-                        <SliderOutput>
-                            {({ state }) => state.getThumbValueLabel(index)}
-                        </SliderOutput>
-                    )}
-                </SliderThumbStateContext>
-            )}
+                            <SliderOutput>
+                                {({ state }) => state.getThumbValueLabel(index)}
+                            </SliderOutput>
+                        )}
+                    </SliderThumbStateContext>
+
+                    {children}
+                </>
+            ))}
         </AriaSliderThumb>
     );
 };
