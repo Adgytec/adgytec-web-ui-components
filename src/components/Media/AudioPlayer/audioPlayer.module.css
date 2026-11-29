@@ -36,7 +36,6 @@
         gap: var(--_md-audio-player-segment-gap);
 
         border-radius: var(--_md-audio-player-radius);
-        overflow: clip;
     }
 
     .header,
