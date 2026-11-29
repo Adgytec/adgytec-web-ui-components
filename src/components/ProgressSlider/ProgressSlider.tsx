@@ -2,7 +2,8 @@
 
 import clsx from "clsx";
 import { composeRenderProps, Slider, SliderTrack } from "react-aria-components";
-import { SineLinear, useWidth } from "@/components/Wave";
+import { SineLinear } from "@/components/Wave";
+import { useWidth } from "@/utils";
 import { SliderThumb } from "../Input/Slider/SliderThumb";
 import styles from "./progressSlider.module.css";
 import {
@@ -106,7 +107,7 @@ export const ProgressSlider = <T extends number>({
     maxValue = 100, // NEW
     ...props
 }: ProgressSliderProps<T>) => {
-    const { w, ref } = useWidth();
+    const { width, ref } = useWidth();
     const useWaves = !isDisabled && wavy;
     const displayBufferRanges = !isDisabled;
 
@@ -125,7 +126,7 @@ export const ProgressSlider = <T extends number>({
 
                 const wave = ProgressSliderSineWaveProps(useWaves, percentage);
                 const sw = wave.strokeWidth ?? 4;
-                const activeProps = { ...wave, width: w };
+                const activeProps = { ...wave, width: width };
                 const inactiveProps = {
                     ...activeProps,
                     amplitude: 0,
@@ -133,8 +134,8 @@ export const ProgressSlider = <T extends number>({
                     strokeColor: INACTIVE_COLOR,
                 };
 
-                const L = Math.max(1, w - sw);
-                const x = (percentage / 100) * w; // thumb center in px
+                const L = Math.max(1, width - sw);
+                const x = (percentage / 100) * width; // thumb center in px
 
                 const activeEnd = clamp01((x - INACTIVE_OFFSET - sw) / L);
                 const inactiveStart = (x + INACTIVE_OFFSET) / L;
@@ -144,7 +145,7 @@ export const ProgressSlider = <T extends number>({
                     bufferedRanges,
                     minValue,
                     maxValue,
-                    w,
+                    width,
                     L,
                     inactiveStart,
                     sw
@@ -152,7 +153,7 @@ export const ProgressSlider = <T extends number>({
 
                 return (
                     <SliderTrack ref={ref} className={clsx(styles["track"])}>
-                        {w > 0 && (
+                        {width > 0 && (
                             <>
                                 <div className={styles["layer"]}>
                                     <SineLinear

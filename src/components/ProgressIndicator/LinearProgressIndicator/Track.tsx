@@ -1,4 +1,5 @@
-import { SineLinear, useWidth } from "@/components/Wave";
+import { SineLinear } from "@/components/Wave";
+import { useWidth } from "@/utils";
 import type { ProgressIndicatorThickness } from "../core";
 import styles from "./linearProgressIndicator.module.css";
 import { LinearProgressIndicatorSineWaveProps } from "./types";
@@ -62,21 +63,21 @@ const WaveLayers: React.FC<WaveLayersProps> = ({ width, wave, layers }) => {
 export const DeterminateTrack: React.FC<
     TrackProps & { percentage: number }
 > = ({ percentage, thickness, wavy }) => {
-    const { ref, w } = useWidth();
+    const { ref, width } = useWidth();
     const wave = LinearProgressIndicatorSineWaveProps(
         percentage,
         thickness,
         false,
         wavy
     );
-    const { inL, inR } = gapFractions(w, wave.strokeWidth ?? 4);
+    const { inL, inR } = gapFractions(width, wave.strokeWidth ?? 4);
     const p = clamp01(percentage / 100);
 
     return (
         <div ref={ref} className={styles["track"]} data-thickness={thickness}>
-            {w > 0 && (
+            {width > 0 && (
                 <WaveLayers
-                    width={w}
+                    width={width}
                     wave={wave}
                     layers={[
                         { key: "track", flat: true, start: inL(p), end: 1 },
@@ -99,9 +100,9 @@ export const IndeterminateTrack: React.FC<TrackProps> = ({
     wavy,
 }) => {
     const { b1, b2 } = useIndeterminateBars();
-    const { ref, w } = useWidth();
+    const { ref, width } = useWidth();
     const wave = LinearProgressIndicatorSineWaveProps(0, thickness, true, wavy);
-    const { inL, inR } = gapFractions(w, wave.strokeWidth ?? 4);
+    const { inL, inR } = gapFractions(width, wave.strokeWidth ?? 4);
 
     // whichever bar has the smaller tail is the left one
     const [left, right] = [b1, b2].sort((a, b) => a[0] - b[0]);
@@ -113,9 +114,9 @@ export const IndeterminateTrack: React.FC<TrackProps> = ({
             data-thickness={thickness}
             data-indeterminate
         >
-            {w > 0 && (
+            {width > 0 && (
                 <WaveLayers
-                    width={w}
+                    width={width}
                     wave={wave}
                     layers={[
                         { key: "t1", flat: true, start: 0, end: inR(left[0]) },
