@@ -1,12 +1,9 @@
 import clsx from "clsx";
-import { useRef } from "react";
 import {
     Slider as AriaSlider,
     composeRenderProps,
     SliderTrack,
 } from "react-aria-components";
-import { Transition } from "react-transition-group";
-import { Icon } from "@/components/Icon";
 import { useSize } from "@/utils";
 import { Label } from "../../Field";
 import {
@@ -16,6 +13,7 @@ import {
     TrackContainerStyles,
     TrackStyles,
 } from "../core";
+import { SliderIcon } from "../SliderIcon";
 import { SliderStops } from "../SliderStops";
 import { SliderThumb } from "../SliderThumb";
 import styles from "./slider.module.css";
@@ -61,9 +59,6 @@ export const Slider = <T extends number>({
     ...props
 }: SliderProps<T>) => {
     const { ref, width, height } = useSize();
-    const iconRef = useRef(null);
-    const thumbIconRef = useRef(null);
-    const thumbIconMinIconRef = useRef(null);
 
     const sizeSupportsIcon = size !== "extra-small" && size !== "small";
     const iconSize = size === "extra-large" ? 32 : 24;
@@ -134,30 +129,18 @@ export const Slider = <T extends number>({
                                     />
                                 </div>
 
-                                <Transition
-                                    nodeRef={iconRef}
-                                    timeout={{
-                                        enter: 0,
-                                        exit: 150,
-                                    }}
-                                    mountOnEnter
-                                    unmountOnExit
-                                    in={canRenderIcon && safelyShowIcon}
-                                >
-                                    {(state) => (
-                                        <Icon
-                                            ref={iconRef}
-                                            icon={visibleIcon!}
-                                            size={iconSize}
-                                            className={clsx(styles["icon"])}
-                                            data-disabled={
-                                                isDisabled || undefined
-                                            }
-                                            data-orientation={orientation}
-                                            data-state={state}
-                                        />
-                                    )}
-                                </Transition>
+                                {/* active track icon */}
+                                {visibleIcon && (
+                                    <SliderIcon
+                                        icon={visibleIcon}
+                                        size={iconSize}
+                                        isDisabled={isDisabled}
+                                        sliderOrientation={orientation}
+                                        isVisible={
+                                            canRenderIcon && safelyShowIcon
+                                        }
+                                    />
+                                )}
 
                                 <SliderThumb
                                     size={size}
@@ -165,67 +148,38 @@ export const Slider = <T extends number>({
                                     aria-label={thumbLabel}
                                     outputRenderer={outputRenderer}
                                 >
-                                    <Transition
-                                        nodeRef={thumbIconRef}
-                                        timeout={{
-                                            enter: 0,
-                                            exit: 150,
-                                        }}
-                                        mountOnEnter
-                                        unmountOnExit
-                                        in={
-                                            canRenderIcon &&
-                                            !safelyShowIcon &&
-                                            thumbValue > 0
-                                        }
-                                    >
-                                        {(state) => (
-                                            <Icon
-                                                ref={thumbIconRef}
-                                                icon={visibleIcon!}
-                                                size={iconSize}
-                                                className={clsx(
-                                                    styles["thumb-icon"]
-                                                )}
-                                                data-disabled={
-                                                    isDisabled || undefined
-                                                }
-                                                data-orientation={orientation}
-                                                data-state={state}
-                                            />
-                                        )}
-                                    </Transition>
+                                    {/* default icon */}
+                                    {visibleIcon && (
+                                        <SliderIcon
+                                            icon={visibleIcon}
+                                            size={iconSize}
+                                            isDisabled={isDisabled}
+                                            sliderOrientation={orientation}
+                                            isVisible={
+                                                canRenderIcon &&
+                                                !safelyShowIcon &&
+                                                (!minInsetIcon ||
+                                                    thumbValue > 0)
+                                            }
+                                            thumbIcon
+                                        />
+                                    )}
 
-                                    <Transition
-                                        nodeRef={thumbIconMinIconRef}
-                                        timeout={{
-                                            enter: 0,
-                                            exit: 150,
-                                        }}
-                                        mountOnEnter
-                                        unmountOnExit
-                                        in={
-                                            canRenderIcon &&
-                                            !safelyShowIcon &&
-                                            thumbValue === 0
-                                        }
-                                    >
-                                        {(state) => (
-                                            <Icon
-                                                ref={thumbIconMinIconRef}
-                                                icon={visibleIcon!}
-                                                size={iconSize}
-                                                className={clsx(
-                                                    styles["thumb-icon"]
-                                                )}
-                                                data-disabled={
-                                                    isDisabled || undefined
-                                                }
-                                                data-orientation={orientation}
-                                                data-state={state}
-                                            />
-                                        )}
-                                    </Transition>
+                                    {/* min inset icon */}
+                                    {minInsetIcon && visibleIcon && (
+                                        <SliderIcon
+                                            icon={visibleIcon}
+                                            size={iconSize}
+                                            isDisabled={isDisabled}
+                                            sliderOrientation={orientation}
+                                            isVisible={
+                                                canRenderIcon &&
+                                                !safelyShowIcon &&
+                                                thumbValue === 0
+                                            }
+                                            thumbIcon
+                                        />
+                                    )}
                                 </SliderThumb>
 
                                 <SliderStops
