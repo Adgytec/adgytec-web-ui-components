@@ -92,8 +92,8 @@ export const DeterminateTrack: React.FC<
 /**
  * Indeterminate progress track for {@link LinearProgressIndicator}.
  *
- * Dynamically computes dual moving bar positions via {@link useIndeterminateBars}
- * and renders layered animated wave segments using {@link SineLinear}.
+ * Measures track width with {@link useWidth}, dynamically computes dual moving bar positions
+ * via {@link useIndeterminateBars}, and renders layered animated wave segments using {@link SineLinear}.
  */
 export const IndeterminateTrack: React.FC<TrackProps> = ({
     thickness,

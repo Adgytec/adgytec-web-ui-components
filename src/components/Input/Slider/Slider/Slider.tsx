@@ -24,8 +24,10 @@ import type { SliderProps } from "./types";
  *
  * Allows users to choose a specific numeric value along a track using a draggable thumb.
  * Supports configurable sizes, step indicators via [`SliderStops`](src/components/Input/Slider/SliderStops/SliderStops.tsx),
- * inset icons with automatic minimum-value swapping, custom output formatting, and an enforced
- * minimum track size of 128px (horizontal width or vertical height).
+ * adaptive inset icons with animated track-to-thumb transitions via [`SliderIcon`](src/components/Input/Slider/SliderIcon/SliderIcon.tsx)
+ * (requiring a minimum track dimension of `minSizeForIcon = 2 * (iconSize + trackGap / 2) + trackGap / 2` to render without sticking to edges),
+ * automatic minimum-value icon swapping, custom output formatting, and an enforced
+ * minimum track size of 48px (horizontal inline or vertical block dimension).
  *
  * @example
  * ```tsx
@@ -68,6 +70,10 @@ export const Slider = <T extends number>({
     const safeThumbValue =
         1 - (dimension - (iconSize + trackGap / 2)) / dimension;
 
+    // Minimum track dimension required to render an icon without sticking to edges or colliding with the thumb
+    // (72px for medium/large, 88px for extra-large, including a trackGap / 2 edge offset).
+    const minSizeForIcon = 2 * (iconSize + trackGap / 2) + trackGap / 2;
+
     return (
         <AriaSlider
             minValue={minValue}
@@ -86,6 +92,8 @@ export const Slider = <T extends number>({
                 if (thumbValue === 0 && minInsetIcon) {
                     visibleIcon = minInsetIcon;
                 }
+
+                if (dimension < minSizeForIcon) visibleIcon = undefined;
 
                 const canRenderIcon = sizeSupportsIcon && visibleIcon;
                 const safelyShowIcon = thumbValue > safeThumbValue;

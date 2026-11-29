@@ -2,15 +2,17 @@
 
 ## Configurable CSS Tokens
 
-| Token                              | Default Value                                | Description                                         |
-| ---------------------------------- | -------------------------------------------- | --------------------------------------------------- |
-| `--md-slider-active-track-color`   | `var(--md-sys-color-primary)`                | Color of the active portion of the track.           |
-| `--md-slider-inactive-track-color` | `var(--md-sys-color-secondary-container)`    | Color of the inactive portion of the track.         |
-| `--md-slider-thumb-color`          | `--md-slider-active-track-color`             | Color of the slider thumb.                          |
-| `--md-slider-active-stop-color`    | `var(--md-sys-color-on-primary)`             | Color of the step indicators on the active track.   |
-| `--md-slider-inactive-stop-color`  | `var(--md-sys-color-on-secondary-container)` | Color of the step indicators on the inactive track. |
-| `--md-slider-output-background`    | `var(--md-sys-color-inverse-surface)`        | Background color of the value tooltip/output.       |
-| `--md-slider-output-color`         | `var(--md-sys-color-inverse-on-surface)`     | Text color of the value tooltip/output.             |
+| Token                                   | Default Value                                | Description                                                                                              |
+| --------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `--md-slider-active-track-color`        | `var(--md-sys-color-primary)`                | Color of the active portion of the track.                                                                |
+| `--md-slider-inactive-track-color`      | `var(--md-sys-color-secondary-container)`    | Color of the inactive portion of the track.                                                              |
+| `--md-slider-thumb-color`               | `--md-slider-active-track-color`             | Color of the slider thumb.                                                                               |
+| `--md-slider-active-stop-color`         | `var(--md-sys-color-on-primary)`             | Color of the step indicators on the active track.                                                        |
+| `--md-slider-inactive-stop-color`       | `var(--md-sys-color-on-secondary-container)` | Color of the step indicators on the inactive track.                                                      |
+| `--md-slider-icon-color`                | `var(--md-sys-color-on-primary)`             | Color of the inset icon when displayed within the active track.                                          |
+| `--md-slider-inactive-track-icon-color` | `var(--md-sys-color-on-secondary-container)` | Color of the inset icon when attached to the thumb handle (near minimum value or on the inactive track). |
+| `--md-slider-output-background`         | `var(--md-sys-color-inverse-surface)`        | Background color of the value tooltip/output.                                                            |
+| `--md-slider-output-color`              | `var(--md-sys-color-inverse-on-surface)`     | Text color of the value tooltip/output.                                                                  |
 
 The `Slider` component allows users to make selections from a range of values. It implements [Material 3 Sliders](https://m3.material.io/components/sliders/overview) and supports single, range, and centered selection, custom steps, and icons.
 
@@ -36,11 +38,11 @@ All components extend [React Aria Components Slider](https://react-spectrum.adob
 
 ### `Slider` Specific Props
 
-| Prop           | Type         | Description                                                            |
-| -------------- | ------------ | ---------------------------------------------------------------------- |
-| `thumbLabel`   | `string`     | Accessibility label for the thumb.                                     |
-| `insetIcon`    | `LucideIcon` | An icon displayed within the track.                                    |
-| `minInsetIcon` | `LucideIcon` | An alternative icon displayed when the slider is at its minimum value. |
+| Prop           | Type         | Description                                                                                                                                                                                                                                |
+| -------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `thumbLabel`   | `string`     | Accessibility label for the thumb.                                                                                                                                                                                                         |
+| `insetIcon`    | `LucideIcon` | An icon displayed within the track (supports `medium`, `large`, and `extra-large` sizes). Dynamically transitions to the thumb handle when space is constrained. Automatically hidden if track dimension < `minSizeForIcon` (72px / 88px). |
+| `minInsetIcon` | `LucideIcon` | An alternative icon displayed when the slider is at its minimum value (e.g. a muted icon for a volume control). Automatically hidden if track dimension < `minSizeForIcon` (72px / 88px).                                                  |
 
 ### `RangeSlider` Specific Props
 
@@ -59,6 +61,16 @@ All components extend [React Aria Components Slider](https://react-spectrum.adob
 Sliders occupy 100% of their container's inline width (`inline-size: 100%`) by default. To maintain drag usability and prevent tracks from collapsing within flex or grid layouts, the track enforces a minimum dimension of `48px` (`var(--md-sys-layout-space-48)`):
 - **Horizontal**: `min-inline-size: var(--md-sys-layout-space-48)` (48px)
 - **Vertical**: `min-block-size: var(--md-sys-layout-space-48)` (48px)
+
+## Adaptive Inset Icons
+
+For `medium`, `large`, and `extra-large` sizes, `Slider` supports inset icons that adaptively transition between track and thumb positions based on available space:
+
+- **Active Track Icon**: When the thumb is dragged sufficiently far along the track (past the dynamically computed safe threshold based on track dimensions and icon size), the icon renders directly inside the active portion of the track and uses `--md-slider-icon-color`.
+- **Thumb Attachment**: When the thumb is near the minimum boundary and track space is constrained, the icon smoothly transitions via scale animation to attach adjacent to the thumb handle, colored with `--md-slider-inactive-track-icon-color`.
+- **Minimum Value Swapping**: When the thumb reaches its minimum value (`0%`), `minInsetIcon` (if provided) is displayed in place of `insetIcon`.
+- **Minimum Dimension Guard (`minSizeForIcon`)**: Inset icons require sufficient track length to prevent visual crowding, collisions with the thumb, or sticking to track edges. Icons are only rendered if the track dimension (inline width for horizontal sliders, block height for vertical sliders) is at least `minSizeForIcon = 2 * (iconSize + trackGap / 2) + trackGap / 2` — which evaluates to `72px` for `medium`/`large` sizes and `88px` for `extra-large` sizes (incorporating a `trackGap / 2` offset to keep icons clear of the track edges). Tracks smaller than this dimension automatically suppress inset icons.
+- **Reduced Motion**: Transition animations automatically disable when `prefers-reduced-motion` is detected.
 
 ## Usage
 

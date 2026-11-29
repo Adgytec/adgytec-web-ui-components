@@ -35,9 +35,9 @@ export interface SliderThumbProps
 /**
  * Draggable handle component within a slider track.
  *
- * Wraps React Aria's `SliderThumb`, managing state transitions (drag, hover, focus)
- * and hosting the [`SliderOutput`](src/components/Input/Slider/SliderOutput/SliderOutput.tsx)
- * value bubble.
+ * Wraps React Aria's `SliderThumb`, managing state transitions (drag, hover, focus),
+ * hosting the [`SliderOutput`](src/components/Input/Slider/SliderOutput/SliderOutput.tsx)
+ * value bubble, and rendering optional child elements (such as an attached [`SliderIcon`](src/components/Input/Slider/SliderIcon/SliderIcon.tsx)).
  *
  * @example
  * ```tsx

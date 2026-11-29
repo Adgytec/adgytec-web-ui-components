@@ -9,7 +9,7 @@ All wave animations run via an optimized `requestAnimationFrame` loop using the 
 - `SineLinear`: Renders an animated horizontal sine wave along a bounded track segment with fractional windowing.
 - `SineCircular`: Renders an animated sine wave modulated along a circular arc or closed ring.
 - `usePhase`: React hook that generates a continuous phase offset for animating waves.
-- `useWidth`: React hook that measures container width using `ResizeObserver`.
+- `useWidth`: React hook that measures container width using `ResizeObserver` (provided by [Size Utilities](../../utils/size/size.md)).
 
 ---
 
@@ -38,11 +38,11 @@ import { SineLinear, useWidth } from "@adgytec/web-ui-components";
 
 // Full-width animated horizontal sine wave inside a responsive container
 export function ResponsiveWave() {
-    const { ref, w } = useWidth();
+    const { ref, width } = useWidth();
 
     return (
         <div ref={ref} style={{ width: "100%", height: 24 }}>
-            {w > 0 && <SineLinear width={w} />}
+            {width > 0 && <SineLinear width={width} />}
         </div>
     );
 }
@@ -121,20 +121,20 @@ import { SineCircular } from "@adgytec/web-ui-components";
 
 ### `useWidth()`
 
-React hook that measures and observes the client width of a container element using `ResizeObserver`.
+React hook that measures and observes the client width of a container element using `ResizeObserver` (see [Size Utilities](../../utils/size/size.md)).
 
 Returns:
 - `ref`: Ref to attach to the container `<div>`.
-- `w`: Measured width of the element in pixels.
+- `width`: Measured width of the element in pixels (`0` before first measurement).
 
 ```tsx
 import { SineLinear, useWidth } from "@adgytec/web-ui-components";
 
 function WavyBar() {
-    const { ref, w } = useWidth();
+    const { ref, width } = useWidth();
     return (
         <div ref={ref} style={{ width: "100%" }}>
-            {w > 0 && <SineLinear width={w} />}
+            {width > 0 && <SineLinear width={width} />}
         </div>
     );
 }
