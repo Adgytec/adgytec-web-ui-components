@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./styles/main.css";
 import "./styles/core";
+import { RadialGlowDecorator } from "./components/Decorators";
 import { SnackbarRegion } from "./components/Snackbar/SnackbarRegion.tsx";
 import { ThemeProvider } from "./components/Theme/ThemeProvider.tsx";
 import { COLOR_ADGYTEC_YELLOW } from "./utils/theme/colors.ts";
@@ -16,6 +17,7 @@ createRoot(rootEl).render(
             <ThemeProvider
                 themeOptions={{ defaultSourceColor: COLOR_ADGYTEC_YELLOW }}
             >
+                <RadialGlowDecorator zIndex={10} variant="split" />
                 <App />
             </ThemeProvider>
         </SnackbarRegion>
