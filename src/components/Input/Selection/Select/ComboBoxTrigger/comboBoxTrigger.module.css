@@ -16,4 +16,8 @@
             }
         }
     }
+
+    .input {
+        inline-size: 100%;
+    }
 }

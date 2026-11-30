@@ -55,7 +55,8 @@ export const ComboBoxTrigger: React.FC<ComboBoxTriggerProps> = ({
                 className={clsx(
                     UnsetFieldStyles,
                     FieldEditorColorStyles,
-                    FieldTypography
+                    FieldTypography,
+                    styles["input"]
                 )}
             />
         </Field>
