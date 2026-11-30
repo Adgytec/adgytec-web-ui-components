@@ -13,13 +13,15 @@ The `AudioPlayer` component is an expressive, fully-featured audio playback widg
 ### Features
 
 - **Inversion of Control**: Uses a render-prop child `(ref) => ReactNode` to bind directly to a native `<audio>` element, giving full control over media sources, formats, preloading, and track elements.
-- **Reactive Playback State**: Automatically stays synchronized with native HTML media events through the [`useHTMLMediaPlayback`](../media.md) hook.
+- **Modular & Composable Subcomponents**: Internally composed of standalone subcomponents ([`PlayPauseButton`](../media.md#playpausebutton), [`Seeker`](../media.md#seeker), [`PlaybackRateButton`](../media.md#playbackratebutton), [`Volume`](../media.md#volume), and [`Duration`](../media.md#duration)) that can also be used independently for custom player layouts.
+- **Adaptive Headerless Layout**: When neither `label` nor `description` is provided, `AudioPlayer` renders in a compact single-card actions layout with an inline [`LinearProgressIndicator`](../../ProgressIndicator/progress-indicator.md) along the top during loading or buffering.
+- **Reactive Playback State**: Automatically stays synchronized with native HTML media events through the [`useHTMLMediaPlayback`](../media.md#usehtmlmediaplayback) hook.
 - **Wavy Progress Seeker**: Incorporates the expressive [`ProgressSlider`](../../ProgressSlider/progress-slider.md) seeker, showcasing animated sine waves during playback and a solid flat bar when paused.
 - **Buffered Range Visualization**: Displays loaded/buffered network data behind the active progress track.
-- **Dynamic Time Readouts**: Displays elapsed and total duration in `mm:ss` or `hh:mm:ss` formatted via [`formatTime`](../media.md).
+- **Dynamic Time Readouts**: Displays elapsed and total duration in `mm:ss` or `hh:mm:ss` formatted via [`formatTime`](../media.md#formattime).
 - **Speed Multiplier Popover**: Allows listeners to choose playback speeds (e.g. `0.5x`, `0.75x`, `1x`, `1.25x`, `1.5x`) inside an accessible popover using [`ConnectedButtonGroup`](../../Button/ButtonGroups/button-group.md).
-- **Volume & Mute Control**: Provides an instant mute/unmute toggle alongside a granular percent volume slider.
-- **Loading & Error Indication**: Displays an indeterminate [`CircularProgressIndicator`](../../ProgressIndicator/progress-indicator.md) during loading and buffering, and an error indicator when the source fails to load.
+- **Volume & Mute Control**: Provides an instant mute/unmute toggle alongside a granular percent volume slider (automatically hidden on devices that don't support volume mutation).
+- **Loading & Error Recovery**: Displays a [`CircularProgressIndicator`](../../ProgressIndicator/progress-indicator.md) (or inline linear indicator in headerless mode) during loading and buffering, and an error indicator icon when media fails to load. Pressing play while in an error state automatically retries loading the media via `playback.load()`.
 - **Accessibility & Custom Labels**: Includes customizable ARIA labels and tooltips via the `controlLabels` prop for screen reader and keyboard accessibility.
 
 ---
@@ -53,12 +55,14 @@ The `AudioPlayer` component accepts the following props:
 
 ## Usage
 
-### Basic Usage
+### Compact Usage (Headerless)
+
+When `label` and `description` are omitted, `AudioPlayer` renders in a streamlined single-card layout without the top header, placing an inline linear progress indicator along the top during loading or buffering:
 
 ```tsx
 import { AudioPlayer } from "@adgytec/web-ui-components";
 
-export function BasicAudioPlayer() {
+export function CompactAudioPlayer() {
     return (
         <AudioPlayer>
             {(ref) => (

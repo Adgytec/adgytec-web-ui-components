@@ -6,6 +6,22 @@ import { useCanSetVolume } from "../core/useCanSetVolume";
 import type { VolumeProps } from "./types";
 import styles from "./volume.module.css";
 
+/**
+ * Media volume controller combining an instant mute/unmute toggle button and a granular volume slider.
+ *
+ * Automatically detects whether programmatic volume adjustments are supported on the client
+ * via {@link useCanSetVolume} (e.g. mobile iOS browsers often restrict programmatic volume adjustment),
+ * cleanly rendering only the mute toggle when volume cannot be adjusted.
+ *
+ * @example
+ * ```tsx
+ * <Volume
+ *     buttonLabel="Toggle mute"
+ *     sliderLabel="Volume level"
+ *     playback={playback}
+ * />
+ * ```
+ */
 export const Volume: React.FC<VolumeProps> = ({
     sliderLabel,
     buttonLabel,

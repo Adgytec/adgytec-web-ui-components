@@ -5,6 +5,11 @@ The `Media` module provides audio and multimedia playback components, hooks, and
 ## Components
 
 - [AudioPlayer](./AudioPlayer/audio-player.md): An all-in-one audio playback interface featuring track metadata, play/pause controls, wavy scrub slider with buffered ranges, duration displays, speed popover, and volume control.
+- `PlayPauseButton`: Accessible playback toggle button supporting play, pause, replay, and error retry states.
+- `Seeker`: Interactive scrub slider featuring an animated wavy active track, buffered network ranges, and duration timestamps.
+- `Duration`: Compact timestamp readout displaying current playback/scrub position and total duration.
+- `PlaybackRateButton`: Trigger button and popover menu for selecting playback speeds.
+- `Volume`: Combined mute toggle button and granular volume slider.
 
 ---
 
@@ -84,18 +89,156 @@ Returns `true` when a `MediaPlaybackState["status"]` is `"loading"` or `"bufferi
 
 ### `MediaPlaybackActions`
 
-| Method                  | Type                      | Description                                                                |
-| ----------------------- | ------------------------- | -------------------------------------------------------------------------- |
-| `play()`                | `() => Promise<void>`     | Initiates playback. Resolves when playback successfully begins.            |
-| `pause()`               | `() => void`              | Pauses media playback.                                                     |
-| `togglePlayPause()`     | `() => Promise<void>`     | Toggles between playback and paused states.                                |
-| `seekTo(time)`          | `(time: number) => void`  | Seeks playback to the specified timestamp in seconds.                      |
-| `setPlaybackRate(rate)` | `(rate: number) => void`  | Sets playback speed multiplier.                                            |
-| `mute()`                | `() => void`              | Mutes audio output.                                                        |
-| `unmute()`              | `() => void`              | Unmutes audio output and restores an audible volume level if previously 0. |
-| `toggleMuteUnmute()`    | `() => void`              | Toggles audio between muted and unmuted states.                            |
-| `setVolume(value)`      | `(value: number) => void` | Sets audio volume level between 0.0 and 1.0.                               |
+| Method                  | Type                      | Description                                                                         |
+| ----------------------- | ------------------------- | ----------------------------------------------------------------------------------- |
+| `load()`                | `() => void`              | Reloads the media element, resetting playback state or retrying after a load error. |
+| `play()`                | `() => Promise<void>`     | Initiates playback. Resolves when playback successfully begins.                     |
+| `pause()`               | `() => void`              | Pauses media playback.                                                              |
+| `togglePlayPause()`     | `() => Promise<void>`     | Toggles between playback and paused states.                                         |
+| `seekTo(time)`          | `(time: number) => void`  | Seeks playback to the specified timestamp in seconds.                               |
+| `setPlaybackRate(rate)` | `(rate: number) => void`  | Sets playback speed multiplier.                                                     |
+| `mute()`                | `() => void`              | Mutes audio output.                                                                 |
+| `unmute()`              | `() => void`              | Unmutes audio output and restores an audible volume level if previously 0.          |
+| `toggleMuteUnmute()`    | `() => void`              | Toggles audio between muted and unmuted states.                                     |
+| `setVolume(value)`      | `(value: number) => void` | Sets audio volume level between 0.0 and 1.0.                                        |
 
 ### `MediaPlayback`
 
 Combined interface extending both `MediaPlaybackState` and `MediaPlaybackActions`.
+
+---
+
+## Composable Media Components
+
+Each subcomponent receives the unified `playback` object returned by [`useHTMLMediaPlayback`](#usehtmlmediaplayback) (or a subset satisfying its interface), making it simple to assemble custom player surfaces.
+
+### `PlayPauseButton`
+
+An accessible playback toggle button supporting play, pause, replay, and error retry states:
+- Toggles between `Play` and `Pause` icons based on `playback.paused`.
+- Automatically renders a `RefreshCcw` replay icon when playback reaches the end (`playback.ended`).
+- If pressed during an error state (`playback.status === "error"`), calls `playback.load()` to retry loading the media resource.
+
+#### Props
+
+| Prop       | Type              | Default | Description                                                           |
+| ---------- | ----------------- | ------- | --------------------------------------------------------------------- |
+| `playback` | `PlayPause`       | —       | Media playback state and actions (`ended`, `paused`, `status`, etc.). |
+| `label`    | `string`          | —       | Accessible label and tooltip for the button.                          |
+| `size`     | `ButtonSize`      | —       | Button size variant (`"extra-small"`, `"small"`, `"medium"`, etc.).   |
+| `width`    | `IconButtonWidth` | —       | Width variant (`"narrow"`, `"standard"`, `"wide"`).                   |
+
+---
+
+### `Seeker`
+
+Combines [`ProgressSlider`](../ProgressSlider/progress-slider.md) and [`Duration`](#duration) into an interactive timeline scrubber:
+- Real-time scrubbing: tracks temporary scrub position locally while dragging and commits via `playback.seekTo()` on release.
+- Expressive wavy active track: renders an animated sine wave during active playback (`!playback.paused`).
+- Displays network buffered ranges via `playback.buffered`.
+- Disables interaction when duration is unavailable or while in an error state (`playback.status === "error"`).
+
+#### Props
+
+| Prop       | Type             | Default | Description                                                                   |
+| ---------- | ---------------- | ------- | ----------------------------------------------------------------------------- |
+| `playback` | `SeekerPlayback` | —       | Media playback state and actions (`currentTime`, `duration`, `seekTo`, etc.). |
+| `label`    | `string`         | —       | Accessible label (`aria-label`) for the scrubber slider.                      |
+
+---
+
+### `Duration`
+
+Compact timestamp readout displaying the current elapsed / scrub time and total track duration formatted with [`formatTime`](#formattime):
+
+#### Props
+
+| Prop        | Type               | Default | Description                                                                     |
+| ----------- | ------------------ | ------- | ------------------------------------------------------------------------------- |
+| `playback`  | `DurationPlayback` | —       | Media playback state providing `currentTime` and `duration`.                    |
+| `scrubTime` | `number \| null`   | —       | Optional temporary scrub timestamp that overrides `currentTime` while dragging. |
+
+---
+
+### `PlaybackRateButton`
+
+A trigger button displaying the current playback speed (e.g. `1x`, `1.5x`) that opens an accessible popover with speed multiplier options:
+
+#### Props
+
+| Prop            | Type           | Default | Description                                                           |
+| --------------- | -------------- | ------- | --------------------------------------------------------------------- |
+| `playback`      | `PlaybackRate` | —       | Media playback state and actions (`playbackRate`, `setPlaybackRate`). |
+| `playbackRates` | `number[]`     | —       | List of selectable playback speed multiplier options.                 |
+| `label`         | `string`       | —       | Accessible label and tooltip for the trigger button.                  |
+
+---
+
+### `Volume`
+
+Media volume controller integrating an instant mute/unmute toggle button and a granular slider:
+- Mute toggle updates immediately and restores previous audible level when unmuting.
+- Granular volume slider automatically hides on platforms that restrict programmatic volume control (such as iOS browsers) via [`useCanSetVolume`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volume).
+- Disables the volume slider when audio is muted.
+
+#### Props
+
+| Prop          | Type             | Default | Description                                                              |
+| ------------- | ---------------- | ------- | ------------------------------------------------------------------------ |
+| `playback`    | `VolumePlayback` | —       | Media playback state and actions (`muted`, `volume`, `setVolume`, etc.). |
+| `buttonLabel` | `string`         | —       | Accessible label and tooltip for the mute/unmute toggle button.          |
+| `sliderLabel` | `string`         | —       | Accessible label (`aria-label`) for the volume slider.                   |
+
+---
+
+## Composing a Custom Media Player
+
+Using `useHTMLMediaPlayback` together with the composable media components allows building bespoke player layouts:
+
+```tsx
+import { useRef } from "react";
+import {
+    useHTMLMediaPlayback,
+    PlayPauseButton,
+    Seeker,
+    PlaybackRateButton,
+    Volume,
+} from "@adgytec/web-ui-components";
+
+export function CustomAudioPlayer() {
+    const audioRef = useRef<HTMLAudioElement>(null);
+    const playback = useHTMLMediaPlayback(audioRef);
+
+    return (
+        <div style={{ display: "grid", gap: 16, padding: 16, maxWidth: 500 }}>
+            <audio
+                ref={audioRef}
+                src="https://www.w3schools.com/html/horse.mp3"
+                preload="metadata"
+            />
+
+            <Seeker label="Scrubber" playback={playback} />
+
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <PlayPauseButton
+                    label="Play / Pause"
+                    size="small"
+                    playback={playback}
+                />
+
+                <PlaybackRateButton
+                    label="Playback Speed"
+                    playbackRates={[0.5, 0.75, 1, 1.25, 1.5, 2]}
+                    playback={playback}
+                />
+
+                <Volume
+                    buttonLabel="Mute / Unmute"
+                    sliderLabel="Volume"
+                    playback={playback}
+                />
+            </div>
+        </div>
+    );
+}
+```

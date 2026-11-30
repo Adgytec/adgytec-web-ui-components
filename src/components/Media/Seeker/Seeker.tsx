@@ -5,6 +5,23 @@ import { Duration } from "../Duration";
 import styles from "./seeker.module.css";
 import type { SeekerProps } from "./types";
 
+/**
+ * Interactive media timeline scrubber with animated wave progression, buffered ranges, and duration timestamps.
+ *
+ * Integrates {@link ProgressSlider} and {@link Duration}:
+ * - Renders an animated wavy track during playback (`!playback.paused`), flattening when paused.
+ * - Displays loaded network data intervals behind active progress via `playback.buffered`.
+ * - Disables interaction when media duration is unavailable or when in an error state (`playback.status === "error"`).
+ * - Tracks local scrub time while dragging, committing the final timestamp via `playback.seekTo()` on release.
+ *
+ * @example
+ * ```tsx
+ * <Seeker
+ *     label="Seek position"
+ *     playback={playback}
+ * />
+ * ```
+ */
 export const Seeker: React.FC<SeekerProps> = ({ label, playback }) => {
     const [scrubTime, setScrubTime] = useState<number | null>(null);
 

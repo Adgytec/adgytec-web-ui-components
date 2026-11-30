@@ -1,13 +1,25 @@
 import type { MediaPlaybackActions, MediaPlaybackState } from "../core";
 
-interface SeekerPlayback
+/**
+ * Minimal media playback state and actions required by {@link Seeker}.
+ */
+export interface SeekerPlayback
     extends Pick<
             MediaPlaybackState,
             "duration" | "currentTime" | "buffered" | "paused" | "status"
         >,
         Pick<MediaPlaybackActions, "seekTo"> {}
 
+/**
+ * Props for the [`Seeker`](src/components/Media/Seeker/Seeker.tsx) component.
+ */
 export interface SeekerProps {
+    /**
+     * Accessible label (`aria-label`) for the slider scrubber.
+     */
     label?: string;
+    /**
+     * Playback controller state and action providing timeline values and seek functionality.
+     */
     playback: SeekerPlayback;
 }

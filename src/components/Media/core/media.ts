@@ -35,6 +35,9 @@ export interface MediaPlaybackState {
  * Controller actions for manipulating media playback.
  */
 export interface MediaPlaybackActions {
+    /**
+     * Reloads the media element, resetting playback state or retrying after a load error.
+     */
     load(): void;
 
     /** Pauses media playback. */

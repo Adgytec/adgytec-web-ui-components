@@ -7,13 +7,8 @@ import {
     CircularProgressIndicator,
     LinearProgressIndicator,
 } from "@/components/ProgressIndicator";
-import { ProgressSlider } from "@/components/ProgressSlider";
 import { typography } from "@/utils";
-import {
-    formatTime,
-    showProgressIndicator,
-    useHTMLMediaPlayback,
-} from "../core";
+import { showProgressIndicator, useHTMLMediaPlayback } from "../core";
 import { PlaybackRateButton } from "../PlaybackRateButton";
 import { PlayPauseButton } from "../PlayPauseButton";
 import { Seeker } from "../Seeker";
@@ -28,14 +23,17 @@ import {
 /**
  * An expressive, accessible audio player widget implementing Material Design 3 styling.
  *
- * Provides a comprehensive playback interface featuring:
- * - Play/Pause and Replay button states with responsive icons
- * - Title and description metadata layout
- * - Interactive seek bar powered by {@link ProgressSlider} with wave animation and buffered ranges
- * - Dynamic elapsed and total duration readouts formatted via {@link formatTime}
- * - Configurable playback speed popover selector
- * - Volume control slider and instant mute/unmute toggle
- * - Visual buffering and loading spinner (via {@link CircularProgressIndicator}) and error indicator icon
+ * Internally composed of modular media subcomponents:
+ * - {@link PlayPauseButton}: Play/Pause and Replay states with error recovery
+ * - {@link Seeker}: Interactive seek bar with animated wave progress, buffered ranges, and {@link Duration} timestamps
+ * - {@link PlaybackRateButton}: Configurable playback speed popover selector
+ * - {@link Volume}: Granular volume slider and instant mute/unmute toggle
+ *
+ * Supports two layout modes:
+ * - **Header Layout**: Rendered when `label` or `description` is provided, featuring a dedicated top header card
+ *   with play/pause toggle, track metadata, and circular loading/error indicators.
+ * - **Compact / Headerless Layout**: Rendered when neither `label` nor `description` is provided, condensing all
+ *   controls into a streamlined actions card with an inline linear loading indicator along the top.
  *
  * Employs an inversion-of-control render-prop pattern via `children`, passing a React ref to be attached
  * to the consumer's `<audio>` HTML media element.
@@ -46,6 +44,14 @@ import {
  *     label="Episode 1"
  *     description="Introduction to Design Systems"
  * >
+ *     {(ref) => <audio ref={ref} src="/track.mp3" preload="metadata" />}
+ * </AudioPlayer>
+ * ```
+ *
+ * @example
+ * ```tsx
+ * // Compact headerless player
+ * <AudioPlayer>
  *     {(ref) => <audio ref={ref} src="/track.mp3" preload="metadata" />}
  * </AudioPlayer>
  * ```
