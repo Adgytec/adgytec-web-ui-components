@@ -23,6 +23,16 @@ export const AudioPreview = () => {
                     />
                 )}
             </AudioPlayer>
+
+            <AudioPlayer>
+                {(ref) => (
+                    <audio
+                        ref={ref}
+                        src="https://codeskulptor-demos.commondatastorage.googleapis.com/GalaxyInvaders/theme_01.mp3
+"
+                    />
+                )}
+            </AudioPlayer>
         </div>
     );
 };

@@ -1,0 +1,8 @@
+@layer adgytec.comps {
+    .duration {
+        display: flex;
+        gap: var(--md-sys-layout-space-16);
+        align-items: center;
+        justify-content: space-between;
+    }
+}

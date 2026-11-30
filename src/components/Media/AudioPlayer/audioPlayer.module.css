@@ -1,12 +1,4 @@
 @layer adygtec.comps {
-    .volume-slider {
-        inline-size: var(--md-sys-layout-space-128);
-    }
-
-    .seeker {
-        min-inline-size: var(--md-sys-layout-space-128);
-    }
-
     .progress-indicator {
         inline-size: unset;
     }
@@ -110,22 +102,7 @@
         gap: var(--md-sys-layout-space-8);
     }
 
-    .duration {
-        display: flex;
-        gap: var(--md-sys-layout-space-16);
-        align-items: center;
-        justify-content: space-between;
-    }
-
     .media-controls {
-        display: flex;
-        gap: var(--md-sys-layout-space-12);
-        align-items: center;
-    }
-
-    .volume {
-        margin-inline-start: auto;
-
         display: flex;
         gap: var(--md-sys-layout-space-12);
         align-items: center;
@@ -133,12 +110,5 @@
 
     .label {
         color: var(--_md-audio-player-label-color);
-    }
-
-    .playback {
-        border-radius: var(--md-sys-shape-corner-radius-full);
-        padding: var(--md-sys-layout-space-8);
-        box-shadow: var(--md-sys-elevation-shadow-1);
-        background-color: var(--md-sys-color-surface);
     }
 }

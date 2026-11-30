@@ -1,26 +1,8 @@
 import clsx from "clsx";
-import {
-    AudioLinesX,
-    Gauge,
-    Pause,
-    Play,
-    RefreshCcw,
-    Volume2,
-    VolumeOff,
-} from "lucide-react";
-import { useRef, useState } from "react";
-import { FocusScope } from "react-aria";
-import { DialogTrigger } from "react-aria-components";
-import {
-    Button,
-    ButtonGroup,
-    ConnectedButton,
-    ConnectedButtonGroup,
-    ToggleIconButton,
-} from "@/components/Button";
+import { AudioLinesX } from "lucide-react";
+import { useRef } from "react";
+import { ButtonGroup } from "@/components/Button";
 import { Icon } from "@/components/Icon";
-import { Slider } from "@/components/Input";
-import { Popover } from "@/components/Popover";
 import {
     CircularProgressIndicator,
     LinearProgressIndicator,
@@ -32,7 +14,10 @@ import {
     showProgressIndicator,
     useHTMLMediaPlayback,
 } from "../core";
-import { useCanSetVolume } from "../core/useCanSetVolume";
+import { PlaybackRateButton } from "../PlaybackRateButton";
+import { PlayPauseButton } from "../PlayPauseButton";
+import { Seeker } from "../Seeker";
+import { Volume } from "../Volume";
 import styles from "./audioPlayer.module.css";
 import {
     type AudioPlayerProps,
@@ -75,10 +60,6 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
     const ref = useRef<HTMLAudioElement | null>(null);
     const playback = useHTMLMediaPlayback(ref);
 
-    const [scrubTime, setScrubTime] = useState<number | null>(null);
-
-    const volumeSettable = useCanSetVolume();
-
     const showHeader = label || description;
 
     const playPauseLabel = playback.ended
@@ -96,23 +77,11 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
                 {showHeader && (
                     <div className={clsx(styles["header"])}>
                         <ButtonGroup>
-                            <ToggleIconButton
+                            <PlayPauseButton
+                                label={playPauseLabel}
                                 size="medium"
-                                color="standard"
-                                icon={playback.ended ? RefreshCcw : Play}
-                                selectedIcon={Pause}
-                                isSelected={!playback.paused}
-                                onPress={async () => {
-                                    if (playback.status === "error") {
-                                        playback.load();
-                                        return;
-                                    }
-
-                                    await playback.togglePlayPause();
-                                }}
                                 width="narrow"
-                                tooltip={playPauseLabel}
-                                aria-label={playPauseLabel}
+                                playback={playback}
                             />
                         </ButtonGroup>
 
@@ -170,187 +139,37 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
                         />
                     )}
 
-                    <div className={clsx(styles["seeker"])}>
-                        <ProgressSlider
-                            className={clsx(styles["seeker"])}
-                            aria-label={labels.seek}
-                            minValue={0}
-                            maxValue={playback.duration || 1}
-                            value={scrubTime ?? playback.currentTime}
-                            bufferedRanges={playback.buffered}
-                            wavy={!playback.paused}
-                            isDisabled={
-                                !playback.duration ||
-                                playback.status === "error"
-                            }
-                            onChange={setScrubTime}
-                            onChangeEnd={(time) => {
-                                playback.seekTo(time);
-                                setScrubTime(null);
-                            }}
-                            formatOptions={{
-                                style: "unit",
-                                unit: "second",
-                                unitDisplay: "long",
-                                maximumFractionDigits: 0,
-                            }}
-                        />
-
-                        <div
-                            className={clsx(
-                                styles["duration"],
-                                typography.labelMedium
-                            )}
-                        >
-                            <p>
-                                {formatTime(scrubTime ?? playback.currentTime)}
-                            </p>
-
-                            {Number.isFinite(playback.duration) && (
-                                <p>{formatTime(playback.duration)}</p>
-                            )}
-                        </div>
-                    </div>
+                    <Seeker label={labels.seek} playback={playback} />
 
                     <div className={clsx(styles["media-controls"])}>
                         {showHeader ? (
-                            <DialogTrigger>
-                                <Button
-                                    size="extra-small"
-                                    className={clsx(styles["playback-trigger"])}
-                                    icon={Gauge}
-                                    color="text"
-                                    tooltip={labels.playbackRate}
-                                    aria-label={labels.playbackRate}
-                                >
-                                    {playback.playbackRate}x
-                                </Button>
-
-                                <Popover className={clsx(styles["playback"])}>
-                                    <FocusScope autoFocus>
-                                        <ConnectedButtonGroup
-                                            disallowEmptySelection
-                                            selectedKeys={[
-                                                playback.playbackRate,
-                                            ]}
-                                            onSelectionChange={(keys) => {
-                                                const [rate] = keys;
-                                                if (!rate) return;
-                                                playback.setPlaybackRate(
-                                                    Number(rate)
-                                                );
-                                            }}
-                                            size="extra-small"
-                                        >
-                                            {playbackRates.map((speed) => (
-                                                <ConnectedButton
-                                                    key={speed}
-                                                    id={speed}
-                                                >
-                                                    {speed}x
-                                                </ConnectedButton>
-                                            ))}
-                                        </ConnectedButtonGroup>
-                                    </FocusScope>
-                                </Popover>
-                            </DialogTrigger>
+                            <PlaybackRateButton
+                                label={labels.playbackRate}
+                                playbackRates={playbackRates}
+                                playback={playback}
+                            />
                         ) : (
-                            <>
-                                <ToggleIconButton
+                            <ButtonGroup>
+                                <PlayPauseButton
+                                    label={playPauseLabel}
                                     size="extra-small"
+                                    playback={playback}
                                     width="wide"
-                                    color="standard"
-                                    icon={playback.ended ? RefreshCcw : Play}
-                                    selectedIcon={Pause}
-                                    isSelected={!playback.paused}
-                                    onPress={async () => {
-                                        if (playback.status === "error") {
-                                            playback.load();
-                                            return;
-                                        }
-
-                                        await playback.togglePlayPause();
-                                    }}
-                                    tooltip={playPauseLabel}
-                                    aria-label={playPauseLabel}
                                 />
 
-                                <DialogTrigger>
-                                    <Button
-                                        size="extra-small"
-                                        className={clsx(
-                                            styles["playback-trigger"]
-                                        )}
-                                        icon={Gauge}
-                                        color="text"
-                                        tooltip={labels.playbackRate}
-                                        aria-label={labels.playbackRate}
-                                    >
-                                        {playback.playbackRate}x
-                                    </Button>
-
-                                    <Popover
-                                        className={clsx(styles["playback"])}
-                                    >
-                                        <FocusScope autoFocus>
-                                            <ConnectedButtonGroup
-                                                disallowEmptySelection
-                                                selectedKeys={[
-                                                    playback.playbackRate,
-                                                ]}
-                                                onSelectionChange={(keys) => {
-                                                    const [rate] = keys;
-                                                    if (!rate) return;
-                                                    playback.setPlaybackRate(
-                                                        Number(rate)
-                                                    );
-                                                }}
-                                                size="extra-small"
-                                            >
-                                                {playbackRates.map((speed) => (
-                                                    <ConnectedButton
-                                                        key={speed}
-                                                        id={speed}
-                                                    >
-                                                        {speed}x
-                                                    </ConnectedButton>
-                                                ))}
-                                            </ConnectedButtonGroup>
-                                        </FocusScope>
-                                    </Popover>
-                                </DialogTrigger>
-                            </>
+                                <PlaybackRateButton
+                                    label={labels.playbackRate}
+                                    playbackRates={playbackRates}
+                                    playback={playback}
+                                />
+                            </ButtonGroup>
                         )}
 
-                        <div className={clsx(styles["volume"])}>
-                            <ToggleIconButton
-                                color="standard"
-                                icon={VolumeOff}
-                                selectedIcon={Volume2}
-                                isSelected={!playback.muted}
-                                onPress={() => playback.toggleMuteUnmute()}
-                                size="extra-small"
-                                width="wide"
-                                tooltip={labels.muteUnmute}
-                                aria-label={labels.muteUnmute}
-                            />
-
-                            {volumeSettable && (
-                                <Slider
-                                    aria-label={labels.volume}
-                                    isDisabled={playback.muted}
-                                    className={clsx(styles["volume-slider"])}
-                                    size="extra-small"
-                                    minValue={0}
-                                    maxValue={1}
-                                    step={0.01}
-                                    showInBetweenSteps={false}
-                                    formatOptions={{ style: "percent" }}
-                                    value={playback.volume}
-                                    onChange={playback.setVolume}
-                                />
-                            )}
-                        </div>
+                        <Volume
+                            playback={playback}
+                            buttonLabel={labels.muteUnmute}
+                            sliderLabel={labels.volume}
+                        />
                     </div>
                 </div>
             </div>

@@ -1,0 +1,12 @@
+@layer agytec.overrides {
+    .slider {
+        min-inline-size: var(--md-sys-layout-space-128);
+    }
+}
+
+@layer adgytec.comps {
+    .seeker {
+        display: grid;
+        gap: var(--md-sys-layout-space-12);
+    }
+}

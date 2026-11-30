@@ -1,0 +1,8 @@
+@layer adgytec.comps {
+    .playback {
+        border-radius: var(--md-sys-shape-corner-radius-full);
+        padding: var(--md-sys-layout-space-8);
+        box-shadow: var(--md-sys-elevation-shadow-1);
+        background-color: var(--md-sys-color-surface);
+    }
+}
