@@ -15,10 +15,7 @@ export const AudioPreview = () => {
                 )}
             </AudioPlayer>
 
-            <AudioPlayer
-                label="Lorem ipsum"
-                description="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-            >
+            <AudioPlayer>
                 {(ref) => (
                     <audio
                         ref={ref}

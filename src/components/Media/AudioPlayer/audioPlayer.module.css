@@ -6,6 +6,10 @@
     .seeker {
         min-inline-size: var(--md-sys-layout-space-128);
     }
+
+    .progress-indicator {
+        inline-size: unset;
+    }
 }
 
 @layer adgytec.comps {
@@ -26,16 +30,29 @@
         --_md-audio-player-radius: var(
             --md-sys-shape-corner-radius-large-increased
         );
-        --_md-audio-player-internal-radius: var(
-            --md-sys-shape-corner-radius-extra-small
+        --_md-audio-player-internal-radius: var(--_md-audio-player-radius);
+        --_md-audio-player-segment-gap: 0;
+        --_md-audio-player-segment-padding: var(--md-sys-layout-space-16);
+        --_md-audio-player-segment-internal-padding: var(
+            --md-sys-layout-space-20
         );
-        --_md-audio-player-segment-gap: var(--md-sys-layout-space-4);
-        --_md-audio-player-segment-padding: var(--md-sys-layout-space-12);
 
         display: grid;
         gap: var(--_md-audio-player-segment-gap);
 
         border-radius: var(--_md-audio-player-radius);
+
+        &[data-header] {
+            --_md-audio-player-internal-radius: var(
+                --md-sys-shape-corner-radius-extra-small
+            );
+
+            --_md-audio-player-segment-gap: calc(2 * var(--dp, 1px));
+            --_md-audio-player-segment-padding: var(--md-sys-layout-space-16);
+            --_md-audio-player-segment-internal-padding: var(
+                --md-sys-layout-space-16
+            );
+        }
     }
 
     .header,
@@ -56,7 +73,7 @@
         gap: var(--md-sys-layout-space-16);
         align-items: center;
 
-        padding-block-end: var(--md-sys-layout-space-16);
+        padding-block-end: var(--_md-audio-player-segment-internal-padding);
     }
 
     .indicator {
@@ -74,7 +91,18 @@
         display: grid;
         gap: var(--md-sys-layout-space-16);
 
-        padding-block-start: var(--md-sys-layout-space-16);
+        padding-block-start: var(--_md-audio-player-segment-internal-padding);
+
+        position: relative;
+    }
+
+    .progress-indicator {
+        --_inset-inline: var(--_md-audio-player-segment-padding);
+
+        position: absolute;
+        inset-block-end: 0;
+
+        inset-inline: var(--_inset-inline);
     }
 
     .seeker {
@@ -91,14 +119,15 @@
 
     .media-controls {
         display: flex;
-        gap: var(--md-sys-layout-space-16);
+        gap: var(--md-sys-layout-space-12);
         align-items: center;
-        justify-content: space-between;
     }
 
     .volume {
+        margin-inline-start: auto;
+
         display: flex;
-        gap: var(--md-sys-layout-space-16);
+        gap: var(--md-sys-layout-space-12);
         align-items: center;
     }
 
