@@ -96,6 +96,11 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
                             selectedIcon={Pause}
                             isSelected={!playback.paused}
                             onPress={async () => {
+                                if (playback.status === "error") {
+                                    playback.load();
+                                    return;
+                                }
+
                                 await playback.togglePlayPause();
                             }}
                             width="narrow"
@@ -153,12 +158,12 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
                             className={clsx(styles["seeker"])}
                             aria-label={labels.seek}
                             minValue={0}
-                            maxValue={playback.duration}
+                            maxValue={playback.duration || 1}
                             value={scrubTime ?? playback.currentTime}
                             bufferedRanges={playback.buffered}
                             wavy={!playback.paused}
                             isDisabled={
-                                !playback.duration &&
+                                !playback.duration ||
                                 playback.status === "error"
                             }
                             onChange={setScrubTime}

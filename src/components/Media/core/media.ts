@@ -35,6 +35,8 @@ export interface MediaPlaybackState {
  * Controller actions for manipulating media playback.
  */
 export interface MediaPlaybackActions {
+    load(): void;
+
     /** Pauses media playback. */
     pause(): void;
     /** Initiates playback. Resolves when playback successfully starts. */

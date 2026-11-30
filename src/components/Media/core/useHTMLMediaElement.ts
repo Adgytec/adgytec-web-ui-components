@@ -219,6 +219,12 @@ export function useHTMLMediaPlayback(
         };
 
         return {
+            load: () => {
+                const el = ref.current;
+                if (!el) return;
+
+                el.load();
+            },
             play,
             pause,
             togglePlayPause: async () => {
