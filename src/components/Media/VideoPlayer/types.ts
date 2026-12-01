@@ -6,7 +6,7 @@ export type VideoPlayerChildren = (
 ) => ReactNode;
 
 export interface VideoPlayerProps {
-    lable?: string;
+    label?: string;
     description?: string;
     controlLabels?: MediaControlLables;
     children: VideoPlayerChildren;

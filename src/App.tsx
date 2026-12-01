@@ -58,6 +58,7 @@ import { ThemeSelectorPreview } from "./preview/ThemeSelector";
 import { TimeFieldPreview } from "./preview/TimeField";
 import { ToolbarPreview } from "./preview/Toolbar";
 import { TooltipPreview } from "./preview/Tooltip";
+import { VideoPreview } from "./preview/Video";
 import { WavePreview } from "./preview/Wave";
 import { typography } from "./utils/typography";
 
@@ -91,12 +92,17 @@ const App = () => {
             label: "Theme Selector",
             Component: ThemeSelectorPreview,
         },
+
+        {
+            id: "video",
+            label: "Video",
+            Component: VideoPreview,
+        },
         {
             id: "audio",
             label: "Audio",
             Component: AudioPreview,
         },
-
         {
             id: "color-swatch-picker",
             label: "Color Swatch Picker",
