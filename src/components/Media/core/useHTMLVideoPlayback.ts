@@ -13,10 +13,14 @@ import { useHTMLMediaPlayback } from "./useHTMLMediaPlayback";
 /* Types (move VideoPlayback next to MediaPlayback in your types file) */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Reactive video playback state and controller actions, extending {@link MediaPlayback}
+ * with native browser fullscreen support.
+ */
 export interface VideoPlayback extends MediaPlayback {
-    /** True while the video is fullscreen (standard API or iPhone native player) */
+    /** True while the video is fullscreen (standard API or iPhone native player). */
     isFullscreen: boolean;
-    /** False when fullscreen is unavailable (unsupported browser, iframe without permission) */
+    /** False when fullscreen is unavailable (unsupported browser, iframe without permission). */
     canFullscreen: boolean;
     /** Enters browser-native fullscreen. Must be called from a user action. */
     enterFullscreen(): Promise<void>;
@@ -32,16 +36,33 @@ type WebkitVideo = HTMLVideoElement & {
 /* ------------------------------------------------------------------ */
 
 /**
- * Video playback = shared media state + native fullscreen.
+ * React hook that connects to a native `<video>` HTML element ref, providing
+ * shared {@link MediaPlayback} state and actions along with native fullscreen control.
  *
- * Fullscreen is left to the browser: the <video> itself goes fullscreen, and
- * its native controls are switched on only for the duration. This hook
- * therefore owns the element's `controls` attribute, so consumers shouldn't
- * set it themselves.
+ * Fullscreen is delegated to the browser: the `<video>` element itself enters fullscreen
+ * (via standard `requestFullscreen` or Safari/iOS `webkitEnterFullscreen`), and its native
+ * `controls` attribute is enabled only while fullscreen is active. Because this hook owns
+ * the element's `controls` attribute, consumers should not set `controls` themselves.
  *
- *   const ref = useRef<HTMLVideoElement>(null);
- *   const playback = useHTMLVideoPlayback(ref);
- *   <video ref={ref} playsInline />
+ * @param ref - Ref object pointing to the HTML `<video>` element.
+ * @returns Unified {@link VideoPlayback} state, media actions, and fullscreen helpers.
+ *
+ * @example
+ * ```tsx
+ * const videoRef = useRef<HTMLVideoElement>(null);
+ * const playback = useHTMLVideoPlayback(videoRef);
+ *
+ * return (
+ *     <div>
+ *         <video ref={videoRef} src="/video.mp4" playsInline />
+ *         {playback.canFullscreen && (
+ *             <button type="button" onClick={() => playback.enterFullscreen()}>
+ *                 Fullscreen
+ *             </button>
+ *         )}
+ *     </div>
+ * );
+ * ```
  */
 export function useHTMLVideoPlayback(
     ref: RefObject<HTMLVideoElement | null>

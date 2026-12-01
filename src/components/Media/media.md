@@ -1,10 +1,11 @@
 # Media
 
-The `Media` module provides audio and multimedia playback components, hooks, and utilities implementing Material Design 3 styling with reactive playback synchronization.
+The `Media` module provides audio and video playback components, hooks, and utilities implementing Material Design 3 styling with reactive playback synchronization.
 
 ## Components
 
 - [AudioPlayer](./AudioPlayer/audio-player.md): An all-in-one audio playback interface featuring track metadata, play/pause controls, wavy scrub slider with buffered ranges, duration displays, speed popover, and volume control.
+- [VideoPlayer](./VideoPlayer/video-player.md): An expressive video playback interface featuring optional track metadata, interactive click-to-toggle video surface, keyboard shortcuts, native fullscreen support, wavy scrub slider, speed popover, and volume control.
 - `PlayPauseButton`: Accessible playback toggle button supporting play, pause, replay, and error retry states.
 - `Seeker`: Interactive scrub slider featuring an animated wavy active track, buffered network ranges, and duration timestamps.
 - `Duration`: Compact timestamp readout displaying current playback/scrub position and total duration.
@@ -37,6 +38,37 @@ export function CustomMediaComponent() {
                 {formatTime(playback.currentTime)} /{" "}
                 {formatTime(playback.duration)}
             </span>
+        </div>
+    );
+}
+```
+
+### `useHTMLVideoPlayback`
+
+A custom React hook built on top of [`useHTMLMediaPlayback`](#usehtmlmediaplayback) that connects to an HTML `<video>` element via a React `RefObject` and adds native browser fullscreen support (`requestFullscreen` and Safari/iOS `webkitEnterFullscreen`). It automatically manages the element's `controls` attribute so native controls are shown only while fullscreen is active.
+
+```tsx
+import { useRef } from "react";
+import { useHTMLVideoPlayback } from "@adgytec/web-ui-components";
+
+export function CustomVideoComponent() {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const playback = useHTMLVideoPlayback(videoRef);
+
+    return (
+        <div>
+            <video ref={videoRef} src="/media/sample.mp4" playsInline />
+            <button type="button" onClick={() => playback.togglePlayPause()}>
+                {playback.paused ? "Play" : "Pause"}
+            </button>
+            {playback.canFullscreen && (
+                <button
+                    type="button"
+                    onClick={() => playback.enterFullscreen()}
+                >
+                    Fullscreen
+                </button>
+            )}
         </div>
     );
 }
@@ -105,6 +137,32 @@ Returns `true` when a `MediaPlaybackState["status"]` is `"loading"` or `"bufferi
 ### `MediaPlayback`
 
 Combined interface extending both `MediaPlaybackState` and `MediaPlaybackActions`.
+
+### `VideoPlayback`
+
+Extended interface inheriting all fields and actions from [`MediaPlayback`](#mediaplayback), adding native fullscreen state and control:
+
+| Field / Method      | Type                  | Description                                                                            |
+| ------------------- | --------------------- | -------------------------------------------------------------------------------------- |
+| `isFullscreen`      | `boolean`             | `true` while the video is in native fullscreen (standard API or iPhone native player). |
+| `canFullscreen`     | `boolean`             | `false` when fullscreen is unavailable (unsupported browser or restricted iframe).     |
+| `enterFullscreen()` | `() => Promise<void>` | Enters browser-native fullscreen. Must be invoked from a user interaction.             |
+
+### `MediaControlLables`
+
+Shared accessible label and tooltip configuration accepted by [`AudioPlayer`](./AudioPlayer/audio-player.md) and [`VideoPlayer`](./VideoPlayer/video-player.md) via `controlLabels`:
+
+| Field          | Type     | Description                                                                                           |
+| -------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `playPause`    | `string` | Accessible label and tooltip for the Play/Pause toggle button.                                        |
+| `replay`       | `string` | Accessible label and tooltip for the Play button when playback has ended (falls back to `playPause`). |
+| `muteUnmute`   | `string` | Accessible label and tooltip for the mute/unmute toggle button.                                       |
+| `playbackRate` | `string` | Accessible label and tooltip for the playback speed trigger button and popover options.               |
+| `seek`         | `string` | Accessible label for the scrubber slider.                                                             |
+| `volume`       | `string` | Accessible label for the volume slider.                                                               |
+| `loading`      | `string` | Accessible label for the indeterminate loading/buffering indicator.                                   |
+| `error`        | `string` | Accessible label for the error state icon (`AudioPlayer`).                                            |
+| `fullScreen`   | `string` | Accessible label and tooltip for the fullscreen button (`VideoPlayer`).                               |
 
 ---
 

@@ -1,3 +1,11 @@
+/* configurable tokens
+ *
+ * --md-audio-player-background
+ * --md-audio-player-label-color
+ * --md-audio-player-color
+ *
+ * configurable tokens end */
+
 @layer adygtec.overrides {
     .progress-indicator {
         inline-size: unset;

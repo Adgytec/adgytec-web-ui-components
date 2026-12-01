@@ -1,8 +1,9 @@
 /**
- * Accessible labels and tooltips for interactive controls in the {@link AudioPlayer}.
+ * Accessible labels and tooltips for interactive controls in media players
+ * such as {@link AudioPlayer} and {@link VideoPlayer}.
  */
 export interface MediaControlLables {
-    /** Accessible label for the play/pause button when audio is paused or playing. */
+    /** Accessible label for the play/pause button when media is paused or playing. */
     playPause?: string;
     /** Accessible label for the play button when playback has ended (replay state). Falls back to `playPause`. */
     replay?: string;
@@ -18,6 +19,7 @@ export interface MediaControlLables {
     loading?: string;
     /** Accessible label for the error state icon. */
     error?: string;
+    /** Accessible label and tooltip for the fullscreen button. */
     fullScreen?: string;
 }
 

@@ -21,6 +21,48 @@ import { Volume } from "../Volume";
 import type { VideoPlayerProps } from "./types";
 import styles from "./videoPlayer.module.css";
 
+/**
+ * An expressive, accessible video player widget implementing Material Design 3 styling.
+ *
+ * Internally composed of modular media subcomponents:
+ * - {@link PlayPauseButton}: Play/Pause and Replay states with error recovery
+ * - {@link Seeker}: Interactive seek bar with animated wave progress, buffered ranges, and {@link Duration} timestamps
+ * - {@link PlaybackRateButton}: Configurable playback speed popover selector
+ * - {@link Volume}: Granular volume slider and instant mute/unmute toggle
+ *
+ * Supports two layout modes:
+ * - **Header Layout**: Rendered when `label` or `description` is provided, featuring a top header card
+ *   with video metadata and a circular loading/buffering indicator.
+ * - **Headerless Layout**: Rendered when neither `label` nor `description` is provided, integrating an
+ *   inline linear loading indicator along the top of the controls card.
+ *
+ * Integrates {@link useHTMLVideoPlayback} for native fullscreen support (standard Fullscreen API and
+ * Safari/iOS WebKit fullscreen). Clicking/pressing the video surface toggles play/pause when native
+ * fullscreen controls are not active, and keyboard shortcuts on the focused video surface support
+ * seeking (`ArrowLeft`/`ArrowRight` by 5s), volume adjustment (`ArrowUp`/`ArrowDown` by 0.01),
+ * muting (`m`), and entering fullscreen (`f`).
+ *
+ * Employs an inversion-of-control render-prop pattern via `children`, passing a React ref to be attached
+ * to the consumer's `<video>` HTML media element.
+ *
+ * @example
+ * ```tsx
+ * <VideoPlayer
+ *     label="Elephant Dream"
+ *     description="The first Blender Open Movie from 2006"
+ * >
+ *     {(ref) => <video ref={ref} src="/video.mp4" preload="metadata" />}
+ * </VideoPlayer>
+ * ```
+ *
+ * @example
+ * ```tsx
+ * // Headerless video player
+ * <VideoPlayer>
+ *     {(ref) => <video ref={ref} src="/video.mp4" preload="metadata" />}
+ * </VideoPlayer>
+ * ```
+ */
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     label,
     description,

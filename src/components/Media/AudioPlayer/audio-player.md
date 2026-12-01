@@ -28,7 +28,7 @@ The `AudioPlayer` component is an expressive, fully-featured audio playback widg
 
 ## Props
 
-The `AudioPlayer` component accepts the following props:
+The `AudioPlayer` component extends `Omit<React.ComponentPropsWithRef<"div">, "children">`, forwarding standard `div` attributes such as `className`, `style`, and `ref` to the root container element.
 
 | Prop            | Type                                                            | Default                     | Description                                                                         |
 | --------------- | --------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------- |
@@ -36,9 +36,11 @@ The `AudioPlayer` component accepts the following props:
 | `label`         | `string`                                                        | —                           | Optional title or track name displayed in the player header.                        |
 | `description`   | `string`                                                        | —                           | Optional subtitle, artist name, or episode description displayed beneath the label. |
 | `playbackRates` | `number[]`                                                      | `[0.5, 0.75, 1, 1.25, 1.5]` | List of playback speed multiplier values available in the speed popover.            |
-| `controlLabels` | `AudioPlayerControlLabels`                                      | `{}`                        | Localized accessible labels and tooltips for player controls.                       |
+| `controlLabels` | `MediaControlLables`                                            | `{}`                        | Localized accessible labels and tooltips for player controls.                       |
 
-### `AudioPlayerControlLabels`
+### `MediaControlLables`
+
+See [`MediaControlLables`](../media.md#mediacontrollables) for all fields. `AudioPlayer` uses `playPause`, `replay`, `muteUnmute`, `playbackRate`, `seek`, `volume`, `loading`, and `error`:
 
 | Field          | Type     | Description                                                                                           |
 | -------------- | -------- | ----------------------------------------------------------------------------------------------------- |
