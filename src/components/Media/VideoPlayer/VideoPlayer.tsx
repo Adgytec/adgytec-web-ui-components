@@ -1,6 +1,7 @@
 import clsx from "clsx";
+import { Fullscreen } from "lucide-react";
 import { useRef } from "react";
-import { ButtonGroup } from "@/components/Button";
+import { ButtonGroup, IconButton } from "@/components/Button";
 import {
     CircularProgressIndicator,
     LinearProgressIndicator,
@@ -10,7 +11,7 @@ import {
     DEFAULT_PLAYBACK_RATES,
     NO_LABELS,
     showProgressIndicator,
-    useHTMLMediaPlayback,
+    useHTMLVideoPlayback,
 } from "../core";
 import { PlaybackRateButton } from "../PlaybackRateButton";
 import { PlayPauseButton } from "../PlayPauseButton";
@@ -29,7 +30,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     ...props
 }) => {
     const ref = useRef<HTMLVideoElement | null>(null);
-    const playback = useHTMLMediaPlayback(ref);
+    const playback = useHTMLVideoPlayback(ref);
 
     const showHeader = label || description;
 
@@ -83,6 +84,22 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 )}
             >
                 {children(ref)}
+
+                {playback.canFullscreen && (
+                    <div
+                        className={clsx(styles["full-screen"])}
+                        data-playing={!playback.paused || undefined}
+                    >
+                        <IconButton
+                            icon={Fullscreen}
+                            size="extra-small"
+                            color="tonal"
+                            tooltip={labels.fullScreen}
+                            aria-label={labels.fullScreen}
+                            onPress={playback.enterFullscreen}
+                        />
+                    </div>
+                )}
             </div>
 
             <div className={clsx(styles["controls"])}>

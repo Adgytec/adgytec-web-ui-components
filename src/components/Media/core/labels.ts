@@ -18,6 +18,7 @@ export interface MediaControlLables {
     loading?: string;
     /** Accessible label for the error state icon. */
     error?: string;
+    fullScreen?: string;
 }
 
 /**

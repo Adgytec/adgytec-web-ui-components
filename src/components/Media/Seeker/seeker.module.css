@@ -6,6 +6,7 @@
 
 @layer adgytec.comps {
     .seeker {
+        flex: 1;
         display: grid;
         gap: var(--md-sys-layout-space-12);
     }

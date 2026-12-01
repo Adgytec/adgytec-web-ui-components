@@ -54,13 +54,27 @@
         border-radius: var(--_md-video-player-internal-radius);
         background-color: var(--_md-video-player-background);
 
-        > * {
+        position: relative;
+
+        > video {
             inline-size: 100%;
             block-size: 100%;
 
             object-fit: cover;
 
             border-radius: inherit;
+        }
+    }
+
+    .full-screen {
+        position: absolute;
+
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        padding: var(--md-sys-layout-space-8);
+
+        &[data-playing]:not(:hover) {
+            opacity: 0.25;
         }
     }
 
@@ -79,6 +93,12 @@
         position: relative;
 
         display: grid;
+        gap: var(--md-sys-layout-space-16);
+    }
+
+    .seeker {
+        display: flex;
+        align-items: center;
         gap: var(--md-sys-layout-space-16);
     }
 
