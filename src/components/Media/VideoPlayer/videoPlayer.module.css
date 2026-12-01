@@ -55,8 +55,16 @@
         background-color: var(--_md-video-player-background);
 
         position: relative;
+    }
 
-        > video {
+    .video-button {
+        all: unset;
+
+        border-radius: inherit;
+        block-size: 100%;
+
+        > * {
+            pointer-events: none;
             inline-size: 100%;
             block-size: 100%;
 
@@ -73,7 +81,7 @@
         inset-inline-end: 0;
         padding: var(--md-sys-layout-space-8);
 
-        &[data-playing]:not(:hover) {
+        &[data-playing]:not(:hover, :focus-within) {
             opacity: 0.25;
         }
     }

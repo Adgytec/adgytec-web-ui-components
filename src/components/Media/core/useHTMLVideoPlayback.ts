@@ -47,7 +47,6 @@ export function useHTMLVideoPlayback(
     ref: RefObject<HTMLVideoElement | null>
 ): VideoPlayback {
     const media = useHTMLMediaPlayback(ref);
-    const { togglePlayPause } = media;
 
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [canFullscreen, setCanFullscreen] = useState(false);
@@ -92,21 +91,6 @@ export function useHTMLVideoPlayback(
             video.removeEventListener("webkitendfullscreen", onNativeEnd);
         };
     }, [ref]);
-
-    // Tap/click to toggle play/pause
-    useEffect(() => {
-        const video = ref.current;
-        if (!video) return;
-
-        const onClick = () => {
-            // Native controls (fullscreen) already toggle on click: avoid a double toggle
-            if (video.controls) return;
-            void togglePlayPause();
-        };
-
-        video.addEventListener("click", onClick);
-        return () => video.removeEventListener("click", onClick);
-    }, [ref, togglePlayPause]);
 
     const enterFullscreen = useCallback(async () => {
         const video = ref.current as WebkitVideo | null;

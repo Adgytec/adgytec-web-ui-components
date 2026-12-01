@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { Fullscreen } from "lucide-react";
 import { useRef } from "react";
+import { Button } from "react-aria-components";
 import { ButtonGroup, IconButton } from "@/components/Button";
 import {
     CircularProgressIndicator,
@@ -83,7 +84,44 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                     styles["video"]
                 )}
             >
-                {children(ref)}
+                <Button
+                    className={clsx(styles["video-button"])}
+                    onPress={async () => {
+                        const video = ref.current;
+                        if (!video || video.controls) return;
+
+                        await playback.togglePlayPause();
+                    }}
+                    onKeyDown={(e) => {
+                        switch (e.key) {
+                            case "ArrowRight":
+                                playback.seekTo(playback.currentTime + 5);
+                                break;
+
+                            case "ArrowLeft":
+                                playback.seekTo(playback.currentTime - 5);
+                                break;
+
+                            case "ArrowUp":
+                                playback.setVolume(playback.volume + 0.01);
+                                break;
+
+                            case "ArrowDown":
+                                playback.setVolume(playback.volume - 0.01);
+                                break;
+
+                            case "m":
+                                playback.toggleMuteUnmute();
+                                break;
+
+                            case "f":
+                                playback.enterFullscreen();
+                                break;
+                        }
+                    }}
+                >
+                    {children(ref)}
+                </Button>
 
                 {playback.canFullscreen && (
                     <div
