@@ -1,0 +1,108 @@
+@layer adygtec.overrides {
+    .progress-indicator {
+        inline-size: unset;
+    }
+}
+
+@layer adgytec.comps {
+    .player {
+        --_md-video-player-background: var(
+            --md-video-player-background,
+            var(--md-sys-color-surface-container)
+        );
+        --_md-video-player-label-color: var(
+            --md-video-player-label-color,
+            var(--md-sys-color-on-surface)
+        );
+        --_md-video-player-color: var(
+            --md-video-player-color,
+            var(--md-sys-color-on-surface-variant)
+        );
+
+        --_md-video-player-radius: var(
+            --md-sys-shape-corner-radius-large-increased
+        );
+        --_md-video-player-internal-radius: var(
+            --md-sys-shape-corner-radius-extra-small
+        );
+
+        --_md-video-player-segment-gap: calc(3 * var(--dp, 1px));
+        --_md-video-player-segment-padding: var(--md-sys-layout-space-16);
+
+        display: grid;
+        gap: var(--_md-video-player-segment-gap);
+
+        border-radius: var(--_md-video-player-radius);
+    }
+
+    .label {
+        color: var(--_md-video-player-label-color);
+    }
+
+    .header,
+    .controls {
+        border-radius: inherit;
+
+        background-color: var(--_md-video-player-background);
+        color: var(--_md-video-player-color);
+
+        padding: var(--_md-video-player-segment-padding);
+    }
+
+    .video {
+        padding: unset;
+        border-radius: var(--_md-video-player-internal-radius);
+        background-color: var(--_md-video-player-background);
+
+        > * {
+            inline-size: 100%;
+            block-size: 100%;
+
+            object-fit: cover;
+
+            border-radius: inherit;
+        }
+    }
+
+    .header,
+    .start {
+        border-radius: inherit;
+
+        border-end-start-radius: var(--_md-video-player-internal-radius);
+        border-end-end-radius: var(--_md-video-player-internal-radius);
+    }
+
+    .controls {
+        border-start-start-radius: var(--_md-video-player-internal-radius);
+        border-start-end-radius: var(--_md-video-player-internal-radius);
+
+        position: relative;
+
+        display: grid;
+        gap: var(--md-sys-layout-space-16);
+    }
+
+    .media-controls {
+        display: flex;
+        gap: var(--md-sys-layout-space-12);
+        align-items: center;
+    }
+
+    .header {
+        display: flex;
+        gap: var(--md-sys-layout-space-16);
+    }
+
+    .indicator {
+        margin-inline-start: auto;
+    }
+
+    .progress-indicator {
+        --_inset-inline: var(--_md-video-player-segment-padding);
+
+        position: absolute;
+        inset-block-end: 0;
+
+        inset-inline: var(--_inset-inline);
+    }
+}

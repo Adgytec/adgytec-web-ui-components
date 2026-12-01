@@ -1,4 +1,4 @@
-@layer adygtec.comps {
+@layer adygtec.overrides {
     .progress-indicator {
         inline-size: unset;
     }
@@ -95,11 +95,6 @@
         inset-block-end: 0;
 
         inset-inline: var(--_inset-inline);
-    }
-
-    .seeker {
-        display: grid;
-        gap: var(--md-sys-layout-space-8);
     }
 
     .media-controls {

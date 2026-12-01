@@ -14,7 +14,8 @@ export type AudioPlayerChildren = (
 /**
  * Props for the {@link AudioPlayer} component.
  */
-export interface AudioPlayerProps {
+export interface AudioPlayerProps
+    extends Omit<React.ComponentPropsWithRef<"div">, "children"> {
     /** Optional title or track name displayed in the player header. */
     label?: string;
     /** Optional secondary subtitle or description displayed below the label. */

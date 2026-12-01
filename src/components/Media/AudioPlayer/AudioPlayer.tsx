@@ -63,6 +63,8 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
     playbackRates = DEFAULT_PLAYBACK_RATES,
     controlLabels: labels = NO_LABELS,
     children,
+    className,
+    ...props
 }) => {
     const ref = useRef<HTMLAudioElement | null>(null);
     const playback = useHTMLMediaPlayback(ref);
@@ -78,7 +80,8 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
             {children(ref)}
 
             <div
-                className={clsx(styles["player"])}
+                {...props}
+                className={clsx(styles["player"], className)}
                 data-header={showHeader || undefined}
             >
                 {showHeader && (

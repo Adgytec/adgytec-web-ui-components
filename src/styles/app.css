@@ -885,3 +885,11 @@
     --md-text-area-resize: vertical;
     --md-text-area-max-block-size: 50dvh;
 }
+
+.videos {
+    justify-content: unset;
+
+    > .video {
+        inline-size: min(50dvi, 50rem);
+    }
+}
