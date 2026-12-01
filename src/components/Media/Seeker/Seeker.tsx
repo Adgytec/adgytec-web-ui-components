@@ -24,6 +24,7 @@ import type { SeekerProps } from "./types";
  */
 export const Seeker: React.FC<SeekerProps> = ({ label, playback }) => {
     const [scrubTime, setScrubTime] = useState<number | null>(null);
+    const step = Math.min(1, Math.max(0.01, playback.duration / 1000));
 
     return (
         <div className={clsx(styles["seeker"])}>
@@ -32,6 +33,7 @@ export const Seeker: React.FC<SeekerProps> = ({ label, playback }) => {
                 aria-label={label}
                 minValue={0}
                 maxValue={playback.duration || 1}
+                step={step}
                 value={scrubTime ?? playback.currentTime}
                 bufferedRanges={playback.buffered}
                 wavy={!playback.paused}
