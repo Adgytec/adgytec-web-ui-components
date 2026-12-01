@@ -8,17 +8,18 @@ import {
     LinearProgressIndicator,
 } from "@/components/ProgressIndicator";
 import { typography } from "@/utils";
-import { showProgressIndicator, useHTMLMediaPlayback } from "../core";
+import {
+    DEFAULT_PLAYBACK_RATES,
+    NO_LABELS,
+    showProgressIndicator,
+    useHTMLMediaPlayback,
+} from "../core";
 import { PlaybackRateButton } from "../PlaybackRateButton";
 import { PlayPauseButton } from "../PlayPauseButton";
 import { Seeker } from "../Seeker";
 import { Volume } from "../Volume";
 import styles from "./audioPlayer.module.css";
-import {
-    type AudioPlayerProps,
-    DEFAULT_PLAYBACK_RATES,
-    NO_LABELS,
-} from "./types";
+import type { AudioPlayerProps } from "./types";
 
 /**
  * An expressive, accessible audio player widget implementing Material Design 3 styling.
