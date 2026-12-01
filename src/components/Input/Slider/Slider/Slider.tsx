@@ -121,7 +121,7 @@ export const Slider = <T extends number>({
                                         className={clsx(styles["active-track"])}
                                         data-orientation={orientation}
                                         style={{
-                                            flexGrow: state.getThumbPercent(0),
+                                            flexGrow: thumbValue,
                                         }}
                                     />
 
@@ -130,8 +130,7 @@ export const Slider = <T extends number>({
                                             styles["inactive-track"]
                                         )}
                                         style={{
-                                            flexGrow:
-                                                1 - state.getThumbPercent(0),
+                                            flexGrow: 1 - thumbValue,
                                         }}
                                         data-orientation={orientation}
                                     />
