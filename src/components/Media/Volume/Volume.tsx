@@ -38,7 +38,6 @@ export const Volume: React.FC<VolumeProps> = ({
                 isSelected={!playback.muted}
                 onPress={() => playback.toggleMuteUnmute()}
                 size="extra-small"
-                width="wide"
                 tooltip={buttonLabel}
                 aria-label={buttonLabel ?? "Mute / Unmute"}
             />

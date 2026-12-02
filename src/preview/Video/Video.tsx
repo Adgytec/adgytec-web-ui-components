@@ -2,7 +2,7 @@ import { VideoPlayer } from "@/components/Media";
 
 export const VideoPreview = () => {
     return (
-        <div className="items videos">
+        <div className="items">
             <VideoPlayer
                 className="video"
                 label="Elephant Dream"

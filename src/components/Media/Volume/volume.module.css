@@ -1,6 +1,6 @@
 @layer adgytec.overrides {
     .volume-slider {
-        inline-size: var(--md-sys-layout-space-128);
+        inline-size: var(--md-sys-layout-space-96);
     }
 }
 
