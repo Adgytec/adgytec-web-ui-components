@@ -15,9 +15,9 @@ The `VideoPlayer` component is an expressive, accessible video playback widget a
 - **Inversion of Control**: Uses a render-prop child `(ref) => ReactNode` to bind directly to a native `<video>` element, giving full control over sources, posters, `playsInline`, preloading, and `<track>` elements.
 - **Modular & Composable Subcomponents**: Internally composed of standalone subcomponents ([`PlayPauseButton`](../media.md#playpausebutton), [`Seeker`](../media.md#seeker), [`PlaybackRateButton`](../media.md#playbackratebutton), [`Volume`](../media.md#volume), and [`Duration`](../media.md#duration)) that can also be used independently for custom player layouts.
 - **Adaptive Headerless Layout**: When neither `label` nor `description` is provided, `VideoPlayer` omits the top header card, rounds the upper corners of the video surface, and renders an inline [`LinearProgressIndicator`](../../ProgressIndicator/progress-indicator.md) at the bottom edge of the controls card during loading or buffering. When `label` or `description` is present, loading/buffering displays a [`CircularProgressIndicator`](../../ProgressIndicator/progress-indicator.md) in the header.
-- **Interactive Video Surface**: Pressing or clicking the video container toggles play/pause (when native fullscreen controls are not active).
+- **Interactive Video Surface**: Pressing or clicking the video surface toggles play/pause (or retries loading on error) when native fullscreen controls are inactive.
 - **Native Fullscreen Support**: Uses [`useHTMLVideoPlayback`](../media.md#usehtmlvideoplayback) to detect fullscreen availability (`requestFullscreen` or Safari/iOS `webkitEnterFullscreen`), display an overlay fullscreen [`IconButton`](../../Button/IconButton/icon-button.md) in the bottom-right corner of the video surface (dimmed to `0.25` opacity while playing unless hovered or focused), and automatically enable native `<video>` controls while fullscreen.
-- **Keyboard Shortcuts**: Supports seeking, volume adjustment, mute toggling, and fullscreen activation directly from the focused video surface.
+- **Keyboard Shortcuts**: Supports play/pause, seeking, volume adjustment, mute toggling, and fullscreen activation directly from the focused player container.
 - **Wavy Progress Seeker & Buffered Ranges**: Incorporates the expressive [`ProgressSlider`](../../ProgressSlider/progress-slider.md) seeker with animated sine waves during playback, a flat bar when paused, and buffered range visualization.
 - **Speed Multiplier Popover & Volume Control**: Provides a playback speed selector and an instant mute/unmute toggle alongside a granular volume slider.
 - **Accessibility & Custom Labels**: Supports localized ARIA labels and tooltips via `controlLabels` (`MediaControlLabels`), including `error` and `fullScreen`.
@@ -44,17 +44,17 @@ See [`MediaControlLabels`](../media.md#mediacontrollabels) for the full field re
 
 ## Keyboard Shortcuts
 
-When the interactive video surface button has focus, the following keyboard shortcuts are available:
+When the `VideoPlayer` container has focus, the following keyboard shortcuts are available:
 
-| Key               | Action                                                   |
-| ----------------- | -------------------------------------------------------- |
-| `Space` / `Enter` | Toggle play / pause (when native controls are inactive). |
-| `ArrowRight`      | Seek forward by 5 seconds (`currentTime + 5`).           |
-| `ArrowLeft`       | Seek backward by 5 seconds (`currentTime - 5`).          |
-| `ArrowUp`         | Increase volume by `0.01` (`volume + 0.01`).             |
-| `ArrowDown`       | Decrease volume by `0.01` (`volume - 0.01`).             |
-| `m`               | Toggle mute / unmute.                                    |
-| `f`               | Enter native fullscreen (when supported).                |
+| Key               | Action                                           |
+| ----------------- | ------------------------------------------------ |
+| `Space` / `Enter` | Toggle play / pause (or retry loading on error). |
+| `ArrowRight`      | Seek forward by 5 seconds (`currentTime + 5`).   |
+| `ArrowLeft`       | Seek backward by 5 seconds (`currentTime - 5`).  |
+| `ArrowUp`         | Increase volume by `0.01` (`volume + 0.01`).     |
+| `ArrowDown`       | Decrease volume by `0.01` (`volume - 0.01`).     |
+| `m`               | Toggle mute / unmute.                            |
+| `f`               | Enter native fullscreen (when supported).        |
 
 ---
 

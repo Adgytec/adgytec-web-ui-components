@@ -55,6 +55,21 @@ See [`MediaControlLabels`](../media.md#mediacontrollabels) for all fields. `Audi
 
 ---
 
+## Keyboard Shortcuts
+
+When the `AudioPlayer` container has focus, the following keyboard shortcuts are available:
+
+| Key               | Action                                           |
+| ----------------- | ------------------------------------------------ |
+| `Space` / `Enter` | Toggle play / pause (or retry loading on error). |
+| `ArrowRight`      | Seek forward by 5 seconds (`currentTime + 5`).   |
+| `ArrowLeft`       | Seek backward by 5 seconds (`currentTime - 5`).  |
+| `ArrowUp`         | Increase volume by `0.01` (`volume + 0.01`).     |
+| `ArrowDown`       | Decrease volume by `0.01` (`volume - 0.01`).     |
+| `m`               | Toggle mute / unmute.                            |
+
+---
+
 ## Usage
 
 ### Compact Usage (Headerless)

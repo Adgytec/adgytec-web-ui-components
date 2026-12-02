@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { AudioLinesX } from "lucide-react";
 import { useRef } from "react";
+import { Focusable } from "react-aria";
 import { ButtonGroup } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import {
@@ -14,6 +15,7 @@ import {
     showProgressIndicator,
     useHTMLMediaPlayback,
 } from "../core";
+import { handleMediaKeyDown } from "../core/keyboard";
 import { PlaybackRateButton } from "../PlaybackRateButton";
 import { PlayPauseButton } from "../PlayPauseButton";
 import { Seeker } from "../Seeker";
@@ -76,112 +78,132 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
         : labels.playPause;
 
     return (
-        <div
-            {...props}
-            className={clsx(styles["player"], className)}
-            data-header={showHeader || undefined}
+        <Focusable
+            onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) {
+                    e.continuePropagation();
+                    return;
+                }
+
+                if (!handleMediaKeyDown(e, playback)) {
+                    e.continuePropagation();
+                }
+            }}
         >
-            {children(ref)}
+            <div
+                role="application"
+                aria-label={
+                    props["aria-label"] ??
+                    (props["aria-labelledby"]
+                        ? undefined
+                        : (label ?? "Audio player"))
+                }
+                {...props}
+                className={clsx(styles["player"], className)}
+                data-header={showHeader || undefined}
+            >
+                {children(ref)}
 
-            {showHeader && (
-                <div className={clsx(styles["header"])}>
-                    <ButtonGroup size="medium">
-                        <PlayPauseButton
-                            label={playPauseLabel}
-                            size="medium"
-                            width="narrow"
-                            playback={playback}
-                        />
-                    </ButtonGroup>
-
-                    <div className={clsx(styles["info"])}>
-                        {label && (
-                            <p
-                                className={clsx(
-                                    styles["label"],
-                                    typography.titleMediumEmphasized
-                                )}
-                            >
-                                {label}
-                            </p>
-                        )}
-
-                        {description && (
-                            <p className={clsx(typography.bodyMedium)}>
-                                {description}
-                            </p>
-                        )}
-                    </div>
-
-                    {showProgressIndicator(playback.status) && (
-                        <CircularProgressIndicator
-                            wavy={false}
-                            isIndeterminate
-                            size={32}
-                            aria-label={labels.loading ?? "Loading"}
-                            className={clsx(styles["indicator"])}
-                        />
-                    )}
-
-                    {playback.status === "error" && (
-                        <Icon
-                            className={clsx(styles["indicator"])}
-                            icon={AudioLinesX}
-                            data-error
-                            {...(labels.error
-                                ? {
-                                      role: "img",
-                                      "aria-label": labels.error,
-                                  }
-                                : {})}
-                        />
-                    )}
-                </div>
-            )}
-
-            <div className={clsx(styles["actions"])}>
-                {!showHeader && showProgressIndicator(playback.status) && (
-                    <LinearProgressIndicator
-                        isIndeterminate
-                        wavy={false}
-                        aria-label={labels.loading ?? "Loading"}
-                        className={clsx(styles["progress-indicator"])}
-                    />
-                )}
-
-                <Seeker label={labels.seek} playback={playback} />
-
-                <div className={clsx(styles["media-controls"])}>
-                    {showHeader ? (
-                        <PlaybackRateButton
-                            label={labels.playbackRate}
-                            playbackRates={playbackRates}
-                            playback={playback}
-                        />
-                    ) : (
-                        <ButtonGroup size="extra-small">
+                {showHeader && (
+                    <div className={clsx(styles["header"])}>
+                        <ButtonGroup size="medium">
                             <PlayPauseButton
                                 label={playPauseLabel}
-                                size="extra-small"
+                                size="medium"
+                                width="narrow"
                                 playback={playback}
-                                width="wide"
                             />
+                        </ButtonGroup>
 
+                        <div className={clsx(styles["info"])}>
+                            {label && (
+                                <p
+                                    className={clsx(
+                                        styles["label"],
+                                        typography.titleMediumEmphasized
+                                    )}
+                                >
+                                    {label}
+                                </p>
+                            )}
+
+                            {description && (
+                                <p className={clsx(typography.bodyMedium)}>
+                                    {description}
+                                </p>
+                            )}
+                        </div>
+
+                        {showProgressIndicator(playback.status) && (
+                            <CircularProgressIndicator
+                                wavy={false}
+                                isIndeterminate
+                                size={32}
+                                aria-label={labels.loading ?? "Loading"}
+                                className={clsx(styles["indicator"])}
+                            />
+                        )}
+
+                        {playback.status === "error" && (
+                            <Icon
+                                className={clsx(styles["indicator"])}
+                                icon={AudioLinesX}
+                                data-error
+                                {...(labels.error
+                                    ? {
+                                          role: "img",
+                                          "aria-label": labels.error,
+                                      }
+                                    : {})}
+                            />
+                        )}
+                    </div>
+                )}
+
+                <div className={clsx(styles["actions"])}>
+                    {!showHeader && showProgressIndicator(playback.status) && (
+                        <LinearProgressIndicator
+                            isIndeterminate
+                            wavy={false}
+                            aria-label={labels.loading ?? "Loading"}
+                            className={clsx(styles["progress-indicator"])}
+                        />
+                    )}
+
+                    <Seeker label={labels.seek} playback={playback} />
+
+                    <div className={clsx(styles["media-controls"])}>
+                        {showHeader ? (
                             <PlaybackRateButton
                                 label={labels.playbackRate}
                                 playbackRates={playbackRates}
                                 playback={playback}
                             />
-                        </ButtonGroup>
-                    )}
+                        ) : (
+                            <ButtonGroup size="extra-small">
+                                <PlayPauseButton
+                                    label={playPauseLabel}
+                                    size="extra-small"
+                                    playback={playback}
+                                    width="wide"
+                                />
 
-                    <Volume
-                        playback={playback}
-                        buttonLabel={labels.muteUnmute}
-                        sliderLabel={labels.volume}
-                    />
+                                <PlaybackRateButton
+                                    label={labels.playbackRate}
+                                    playbackRates={playbackRates}
+                                    playback={playback}
+                                />
+                            </ButtonGroup>
+                        )}
+
+                        <Volume
+                            playback={playback}
+                            buttonLabel={labels.muteUnmute}
+                            sliderLabel={labels.volume}
+                        />
+                    </div>
                 </div>
             </div>
-        </div>
+        </Focusable>
     );
 };

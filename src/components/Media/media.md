@@ -5,7 +5,7 @@ The `Media` module provides audio and video playback components, hooks, and util
 ## Components
 
 - [AudioPlayer](./AudioPlayer/audio-player.md): An all-in-one audio playback interface featuring track metadata, play/pause controls, wavy scrub slider with buffered ranges, duration displays, speed popover, and volume control.
-- [VideoPlayer](./VideoPlayer/video-player.md): An expressive video playback interface featuring optional track metadata, interactive click-to-toggle video surface, keyboard shortcuts, native fullscreen support, wavy scrub slider, speed popover, and volume control.
+- [VideoPlayer](./VideoPlayer/video-player.md): An expressive video playback interface featuring optional track metadata, interactive press-to-toggle video surface, keyboard shortcuts, native fullscreen support, wavy scrub slider, speed popover, and volume control.
 - `PlayPauseButton`: Accessible playback toggle button supporting play, pause, replay, and error retry states.
 - `Seeker`: Interactive scrub slider featuring an animated wavy active track, buffered network ranges, and duration timestamps.
 - `Duration`: Compact timestamp readout displaying current playback/scrub position and total duration.
