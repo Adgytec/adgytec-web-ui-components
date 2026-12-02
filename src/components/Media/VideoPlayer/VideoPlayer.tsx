@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { Fullscreen, VideoOff } from "lucide-react";
-import { useRef } from "react";
-import { Focusable, Pressable } from "react-aria";
+import { useEffect, useRef } from "react";
+import { Focusable, useObjectRef, usePress } from "react-aria";
 import { ButtonGroup, IconButton } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import {
@@ -72,11 +72,35 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     controlLabels: labels = NO_LABELS,
     children,
     className,
+    ref: forwardedRef,
     ...props
 }) => {
     const ref = useRef<HTMLVideoElement | null>(null);
-    const videoSurfaceRef = useRef<HTMLDivElement | null>(null);
+    const playerRef = useObjectRef(forwardedRef);
+    const wasFullscreenRef = useRef(false);
     const playback = useHTMLVideoPlayback(ref);
+
+    useEffect(() => {
+        if (wasFullscreenRef.current && !playback.isFullscreen) {
+            playerRef.current?.focus({ preventScroll: true });
+        }
+
+        wasFullscreenRef.current = playback.isFullscreen;
+    }, [playback.isFullscreen, playerRef]);
+
+    const { pressProps } = usePress({
+        onPress: async () => {
+            const video = ref.current;
+            if (!video || video.controls) return;
+
+            if (playback.status === "error") {
+                playback.load();
+                return;
+            }
+
+            await playback.togglePlayPause();
+        },
+    });
 
     const showHeader = Boolean(label || description);
 
@@ -87,10 +111,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     return (
         <Focusable
             onKeyDown={(e) => {
-                if (
-                    e.target !== e.currentTarget &&
-                    e.target !== videoSurfaceRef.current
-                ) {
+                if (e.target !== e.currentTarget) {
                     e.continuePropagation();
                     return;
                 }
@@ -106,6 +127,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             }}
         >
             <div
+                ref={playerRef}
                 role="application"
                 aria-label={
                     props["aria-label"] ??
@@ -170,39 +192,17 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                         styles["video"]
                     )}
                 >
-                    <Pressable
-                        onPress={async () => {
-                            const video = ref.current;
-                            if (!video || video.controls) return;
-
-                            if (playback.status === "error") {
-                                playback.load();
-                                return;
-                            }
-
-                            await playback.togglePlayPause();
-                        }}
+                    <div
+                        {...pressProps}
+                        className={clsx(styles["video-surface"])}
                     >
-                        {/* biome-ignore lint/a11y/useSemanticElements: React Aria Pressable wraps the video container instead of a native button. */}
                         <div
-                            ref={videoSurfaceRef}
-                            tabIndex={0}
-                            role="button"
-                            aria-label={
-                                playback.status === "error"
-                                    ? (labels.error ?? "Retry")
-                                    : (playPauseLabel ?? "Play / Pause")
-                            }
-                            className={clsx(styles["video-surface"])}
+                            className={clsx(styles["video-media"])}
+                            inert={!playback.isFullscreen}
                         >
-                            <div
-                                className={clsx(styles["video-media"])}
-                                inert={!playback.isFullscreen}
-                            >
-                                {children(ref)}
-                            </div>
+                            {children(ref)}
                         </div>
-                    </Pressable>
+                    </div>
 
                     {playback.canFullscreen && (
                         <div
