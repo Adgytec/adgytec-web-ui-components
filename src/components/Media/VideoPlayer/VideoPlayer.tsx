@@ -1,8 +1,9 @@
 import clsx from "clsx";
-import { Fullscreen } from "lucide-react";
+import { Fullscreen, VideoOff } from "lucide-react";
 import { useRef } from "react";
 import { Button } from "react-aria-components";
 import { ButtonGroup, IconButton } from "@/components/Button";
+import { Icon } from "@/components/Icon";
 import {
     CircularProgressIndicator,
     LinearProgressIndicator,
@@ -34,7 +35,7 @@ import styles from "./videoPlayer.module.css";
  * - **Header Layout**: Rendered when `label` or `description` is provided, featuring a top header card
  *   with video metadata and a circular loading/buffering indicator.
  * - **Headerless Layout**: Rendered when neither `label` nor `description` is provided, integrating an
- *   inline linear loading indicator along the top of the controls card.
+ *   inline linear loading indicator along the bottom of the controls card.
  *
  * Integrates {@link useHTMLVideoPlayback} for native fullscreen support (standard Fullscreen API and
  * Safari/iOS WebKit fullscreen). Clicking/pressing the video surface toggles play/pause when native
@@ -75,7 +76,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     const ref = useRef<HTMLVideoElement | null>(null);
     const playback = useHTMLVideoPlayback(ref);
 
-    const showHeader = label || description;
+    const showHeader = Boolean(label || description);
 
     const playPauseLabel = playback.ended
         ? (labels.replay ?? labels.playPause)
@@ -113,8 +114,22 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                             wavy={false}
                             isIndeterminate
                             size={32}
-                            aria-label={labels.loading}
+                            aria-label={labels.loading ?? "Loading"}
                             className={clsx(styles["indicator"])}
+                        />
+                    )}
+
+                    {playback.status === "error" && (
+                        <Icon
+                            className={clsx(styles["indicator"])}
+                            icon={VideoOff}
+                            data-error
+                            {...(labels.error
+                                ? {
+                                      role: "img",
+                                      "aria-label": labels.error,
+                                  }
+                                : {})}
                         />
                     )}
                 </div>
@@ -128,27 +143,41 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             >
                 <Button
                     className={clsx(styles["video-button"])}
+                    aria-label={
+                        playback.status === "error"
+                            ? (labels.error ?? "Retry")
+                            : (playPauseLabel ?? "Play / Pause")
+                    }
                     onPress={async () => {
                         const video = ref.current;
                         if (!video || video.controls) return;
 
+                        if (playback.status === "error") {
+                            playback.load();
+                            return;
+                        }
+
                         await playback.togglePlayPause();
                     }}
                     onKeyDown={(e) => {
-                        switch (e.key) {
-                            case "ArrowRight":
+                        switch (e.key.toLowerCase()) {
+                            case "arrowright":
+                                e.preventDefault();
                                 playback.seekTo(playback.currentTime + 5);
                                 break;
 
-                            case "ArrowLeft":
+                            case "arrowleft":
+                                e.preventDefault();
                                 playback.seekTo(playback.currentTime - 5);
                                 break;
 
-                            case "ArrowUp":
+                            case "arrowup":
+                                e.preventDefault();
                                 playback.setVolume(playback.volume + 0.01);
                                 break;
 
-                            case "ArrowDown":
+                            case "arrowdown":
+                                e.preventDefault();
                                 playback.setVolume(playback.volume - 0.01);
                                 break;
 
@@ -157,7 +186,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                                 break;
 
                             case "f":
-                                playback.enterFullscreen();
+                                if (playback.canFullscreen) {
+                                    playback.enterFullscreen();
+                                }
                                 break;
                         }
                     }}
@@ -175,7 +206,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                             size="extra-small"
                             color="tonal"
                             tooltip={labels.fullScreen}
-                            aria-label={labels.fullScreen}
+                            aria-label={labels.fullScreen ?? "Fullscreen"}
                             onPress={playback.enterFullscreen}
                         />
                     </div>
@@ -187,6 +218,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                     <LinearProgressIndicator
                         isIndeterminate
                         wavy={false}
+                        aria-label={labels.loading ?? "Loading"}
                         className={clsx(styles["progress-indicator"])}
                     />
                 )}
@@ -194,7 +226,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 <Seeker label={labels.seek} playback={playback} />
 
                 <div className={clsx(styles["media-controls"])}>
-                    <ButtonGroup>
+                    <ButtonGroup size="extra-small">
                         <PlayPauseButton
                             label={playPauseLabel}
                             size="extra-small"

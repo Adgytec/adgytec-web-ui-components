@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { MediaControlLables } from "../core/labels";
+import type { MediaControlLabels } from "../core/labels";
 
 /**
  * Render prop function providing a React ref to attach to the consumer's `<audio>` media element.
@@ -21,7 +21,7 @@ export interface AudioPlayerProps
     /** Optional secondary subtitle or description displayed below the label. */
     description?: string;
     /** Optional localized accessible labels for controls and screen reader cues. */
-    controlLabels?: MediaControlLables;
+    controlLabels?: MediaControlLabels;
     /** Render prop function providing the ref to attach to the underlying `<audio>` element. */
     children: AudioPlayerChildren;
     /**

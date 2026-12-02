@@ -84,6 +84,19 @@ export interface MediaPlayback
         MediaPlaybackActions {}
 
 /**
+ * Reactive video playback state and controller actions, extending {@link MediaPlayback}
+ * with native browser fullscreen support.
+ */
+export interface VideoPlayback extends MediaPlayback {
+    /** True while the video is fullscreen (standard API or iPhone native player). */
+    isFullscreen: boolean;
+    /** False when fullscreen is unavailable (unsupported browser, iframe without permission). */
+    canFullscreen: boolean;
+    /** Enters browser-native fullscreen. Must be called from a user action. */
+    enterFullscreen(): Promise<void>;
+}
+
+/**
  * Determines whether a progress indicator (spinner) should be displayed
  * given the current media playback status.
  *

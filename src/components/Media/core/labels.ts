@@ -2,7 +2,7 @@
  * Accessible labels and tooltips for interactive controls in media players
  * such as {@link AudioPlayer} and {@link VideoPlayer}.
  */
-export interface MediaControlLables {
+export interface MediaControlLabels {
     /** Accessible label for the play/pause button when media is paused or playing. */
     playPause?: string;
     /** Accessible label for the play button when playback has ended (replay state). Falls back to `playPause`. */
@@ -26,4 +26,4 @@ export interface MediaControlLables {
 /**
  * Fallback empty control labels object.
  */
-export const NO_LABELS: MediaControlLables = {};
+export const NO_LABELS: MediaControlLabels = {};

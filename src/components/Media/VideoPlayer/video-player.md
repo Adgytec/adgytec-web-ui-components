@@ -20,7 +20,7 @@ The `VideoPlayer` component is an expressive, accessible video playback widget a
 - **Keyboard Shortcuts**: Supports seeking, volume adjustment, mute toggling, and fullscreen activation directly from the focused video surface.
 - **Wavy Progress Seeker & Buffered Ranges**: Incorporates the expressive [`ProgressSlider`](../../ProgressSlider/progress-slider.md) seeker with animated sine waves during playback, a flat bar when paused, and buffered range visualization.
 - **Speed Multiplier Popover & Volume Control**: Provides a playback speed selector and an instant mute/unmute toggle alongside a granular volume slider.
-- **Accessibility & Custom Labels**: Supports localized ARIA labels and tooltips via `controlLabels` (`MediaControlLables`), including `fullScreen`.
+- **Accessibility & Custom Labels**: Supports localized ARIA labels and tooltips via `controlLabels` (`MediaControlLabels`), including `error` and `fullScreen`.
 
 ---
 
@@ -34,11 +34,11 @@ The `VideoPlayer` component extends `Omit<React.ComponentPropsWithRef<"div">, "c
 | `label`         | `string`                                                        | —                           | Optional title or video name displayed in the player header.                  |
 | `description`   | `string`                                                        | —                           | Optional subtitle or description displayed beneath the label.                 |
 | `playbackRates` | `number[]`                                                      | `[0.5, 0.75, 1, 1.25, 1.5]` | List of playback speed multiplier values available in the speed popover.      |
-| `controlLabels` | `MediaControlLables`                                            | `{}`                        | Localized accessible labels and tooltips for player controls.                 |
+| `controlLabels` | `MediaControlLabels`                                            | `{}`                        | Localized accessible labels and tooltips for player controls.                 |
 
-### `MediaControlLables`
+### `MediaControlLabels`
 
-See [`MediaControlLables`](../media.md#mediacontrollables) for the full field reference, including `playPause`, `replay`, `muteUnmute`, `playbackRate`, `seek`, `volume`, `loading`, and `fullScreen`.
+See [`MediaControlLabels`](../media.md#mediacontrollabels) for the full field reference, including `playPause`, `replay`, `muteUnmute`, `playbackRate`, `seek`, `volume`, `loading`, `error`, and `fullScreen`.
 
 ---
 
@@ -54,7 +54,7 @@ When the interactive video surface button has focus, the following keyboard shor
 | `ArrowUp`         | Increase volume by `0.01` (`volume + 0.01`).             |
 | `ArrowDown`       | Decrease volume by `0.01` (`volume - 0.01`).             |
 | `m`               | Toggle mute / unmute.                                    |
-| `f`               | Enter native fullscreen.                                 |
+| `f`               | Enter native fullscreen (when supported).                |
 
 ---
 

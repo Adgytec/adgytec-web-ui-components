@@ -5,10 +5,7 @@ import type { MediaPlaybackActions, MediaPlaybackState } from "../core";
  */
 export interface VolumePlayback
     extends Pick<MediaPlaybackState, "muted" | "volume">,
-        Pick<
-            MediaPlaybackActions,
-            "setVolume" | "toggleMuteUnmute" | "mute" | "unmute"
-        > {}
+        Pick<MediaPlaybackActions, "setVolume" | "toggleMuteUnmute"> {}
 
 /**
  * Props for the [`Volume`](src/components/Media/Volume/Volume.tsx) component.

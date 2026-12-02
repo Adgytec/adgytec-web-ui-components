@@ -148,7 +148,7 @@ Extended interface inheriting all fields and actions from [`MediaPlayback`](#med
 | `canFullscreen`     | `boolean`             | `false` when fullscreen is unavailable (unsupported browser or restricted iframe).     |
 | `enterFullscreen()` | `() => Promise<void>` | Enters browser-native fullscreen. Must be invoked from a user interaction.             |
 
-### `MediaControlLables`
+### `MediaControlLabels`
 
 Shared accessible label and tooltip configuration accepted by [`AudioPlayer`](./AudioPlayer/audio-player.md) and [`VideoPlayer`](./VideoPlayer/video-player.md) via `controlLabels`:
 
@@ -161,7 +161,7 @@ Shared accessible label and tooltip configuration accepted by [`AudioPlayer`](./
 | `seek`         | `string` | Accessible label for the scrubber slider.                                                             |
 | `volume`       | `string` | Accessible label for the volume slider.                                                               |
 | `loading`      | `string` | Accessible label for the indeterminate loading/buffering indicator.                                   |
-| `error`        | `string` | Accessible label for the error state icon (`AudioPlayer`).                                            |
+| `error`        | `string` | Accessible label for the error state icon (`AudioPlayer` and `VideoPlayer`).                          |
 | `fullScreen`   | `string` | Accessible label and tooltip for the fullscreen button (`VideoPlayer`).                               |
 
 ---

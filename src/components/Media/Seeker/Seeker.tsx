@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ProgressSlider } from "@/components/ProgressSlider";
 import { Duration } from "../Duration";
 import styles from "./seeker.module.css";
@@ -24,20 +24,32 @@ import type { SeekerProps } from "./types";
  */
 export const Seeker: React.FC<SeekerProps> = ({ label, playback }) => {
     const [scrubTime, setScrubTime] = useState<number | null>(null);
-    const step = Math.min(1, Math.max(0.01, playback.duration / 1000));
+    const hasDuration =
+        Number.isFinite(playback.duration) && playback.duration > 0;
+    const isDisabled = !hasDuration || playback.status === "error";
+    const activeScrubTime = isDisabled ? null : scrubTime;
+    const step = hasDuration
+        ? Math.min(1, Math.max(0.01, playback.duration / 1000))
+        : 1;
+
+    useEffect(() => {
+        if (isDisabled) setScrubTime(null);
+    }, [isDisabled]);
 
     return (
         <div className={clsx(styles["seeker"])}>
             <ProgressSlider
                 className={clsx(styles["slider"])}
-                aria-label={label}
+                aria-label={label ?? "Seek"}
                 minValue={0}
-                maxValue={playback.duration || 1}
+                maxValue={hasDuration ? playback.duration : 1}
                 step={step}
-                value={scrubTime ?? playback.currentTime}
+                value={
+                    hasDuration ? (activeScrubTime ?? playback.currentTime) : 0
+                }
                 bufferedRanges={playback.buffered}
                 wavy={!playback.paused}
-                isDisabled={!playback.duration || playback.status === "error"}
+                isDisabled={isDisabled}
                 onChange={setScrubTime}
                 onChangeEnd={(time) => {
                     playback.seekTo(time);
@@ -51,7 +63,7 @@ export const Seeker: React.FC<SeekerProps> = ({ label, playback }) => {
                 }}
             />
 
-            <Duration scrubTime={scrubTime} playback={playback} />
+            <Duration scrubTime={activeScrubTime} playback={playback} />
         </div>
     );
 };

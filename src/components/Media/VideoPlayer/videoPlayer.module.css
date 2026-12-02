@@ -6,7 +6,7 @@
  *
  * configurable tokens end */
 
-@layer adygtec.overrides {
+@layer adgytec.overrides {
     .progress-indicator {
         inline-size: unset;
     }
@@ -67,11 +67,26 @@
 
     .video-button {
         all: unset;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        cursor: pointer;
 
         border-radius: inherit;
-        block-size: 100%;
+
+        &[data-focus-visible] {
+            --focus-indicator-thickness: calc(3 * var(--dp, 1px));
+            --focus-indicator-offset: calc(2 * var(--dp, 1px));
+            --focus-indicator-color: var(--md-sys-color-secondary);
+
+            outline-width: var(--focus-indicator-thickness);
+            outline-style: solid;
+            outline-offset: var(--focus-indicator-offset);
+            outline-color: var(--focus-indicator-color);
+        }
 
         > * {
+            display: block;
             inline-size: 100%;
             block-size: 100%;
 
@@ -119,17 +134,24 @@
 
     .media-controls {
         display: flex;
+        flex-wrap: wrap;
         gap: var(--md-sys-layout-space-12);
         align-items: center;
+        justify-content: space-between;
     }
 
     .header {
         display: flex;
         gap: var(--md-sys-layout-space-16);
+        align-items: center;
     }
 
     .indicator {
         margin-inline-start: auto;
+
+        &[data-error] {
+            color: var(--md-sys-color-error);
+        }
     }
 
     .progress-indicator {

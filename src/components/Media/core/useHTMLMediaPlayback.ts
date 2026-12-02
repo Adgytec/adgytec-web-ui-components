@@ -1,5 +1,4 @@
 import { type RefObject, useEffect, useMemo, useState } from "react";
-// adjust these import paths to your repo
 import type { BufferRange } from "@/components/ProgressSlider";
 import type {
     MediaPlayback,
@@ -96,7 +95,11 @@ function readStatus(el: HTMLMediaElement): MediaPlaybackState["status"] {
     ) {
         return "idle";
     }
-    if (el.readyState === HTMLMediaElement.HAVE_NOTHING) return "loading";
+    if (el.readyState === HTMLMediaElement.HAVE_NOTHING) {
+        return el.networkState === HTMLMediaElement.NETWORK_LOADING
+            ? "loading"
+            : "idle";
+    }
     if (
         !el.paused &&
         !el.ended &&
@@ -247,7 +250,9 @@ export function useHTMLMediaPlayback(
             },
             setPlaybackRate: (rate) => {
                 const el = ref.current;
-                if (el) el.playbackRate = rate;
+                if (!el || !Number.isFinite(rate) || rate <= 0) return;
+
+                el.playbackRate = rate;
             },
 
             mute,

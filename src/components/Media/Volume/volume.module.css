@@ -6,8 +6,6 @@
 
 @layer adgytec.comps {
     .volume {
-        margin-inline-start: auto;
-
         display: flex;
         gap: var(--md-sys-layout-space-12);
         align-items: center;

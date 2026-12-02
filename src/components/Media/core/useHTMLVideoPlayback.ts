@@ -5,26 +5,8 @@ import {
     useMemo,
     useState,
 } from "react";
-// adjust these import paths to your repo
-import type { MediaPlayback } from "./media";
+import type { VideoPlayback } from "./media";
 import { useHTMLMediaPlayback } from "./useHTMLMediaPlayback";
-
-/* ------------------------------------------------------------------ */
-/* Types (move VideoPlayback next to MediaPlayback in your types file) */
-/* ------------------------------------------------------------------ */
-
-/**
- * Reactive video playback state and controller actions, extending {@link MediaPlayback}
- * with native browser fullscreen support.
- */
-export interface VideoPlayback extends MediaPlayback {
-    /** True while the video is fullscreen (standard API or iPhone native player). */
-    isFullscreen: boolean;
-    /** False when fullscreen is unavailable (unsupported browser, iframe without permission). */
-    canFullscreen: boolean;
-    /** Enters browser-native fullscreen. Must be called from a user action. */
-    enterFullscreen(): Promise<void>;
-}
 
 // Safari/iOS-only members missing from the DOM typings
 type WebkitVideo = HTMLVideoElement & {

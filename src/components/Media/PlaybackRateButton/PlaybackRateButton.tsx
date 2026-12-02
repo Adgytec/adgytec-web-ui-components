@@ -38,7 +38,9 @@ export const PlaybackRateButton: React.FC<PlaybackRateButtonProps> = ({
                 icon={Gauge}
                 color="text"
                 tooltip={label}
-                aria-label={label}
+                aria-label={
+                    label ? `${label}, ${playback.playbackRate}x` : undefined
+                }
             >
                 {playback.playbackRate}x
             </Button>
@@ -46,6 +48,7 @@ export const PlaybackRateButton: React.FC<PlaybackRateButtonProps> = ({
             <Popover className={clsx(styles["playback"])}>
                 <FocusScope autoFocus>
                     <ConnectedButtonGroup
+                        aria-label={label ?? "Playback speed"}
                         disallowEmptySelection
                         selectedKeys={[playback.playbackRate]}
                         onSelectionChange={(keys) => {

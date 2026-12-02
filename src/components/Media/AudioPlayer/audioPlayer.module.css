@@ -6,7 +6,7 @@
  *
  * configurable tokens end */
 
-@layer adygtec.overrides {
+@layer adgytec.overrides {
     .progress-indicator {
         inline-size: unset;
     }
@@ -107,8 +107,10 @@
 
     .media-controls {
         display: flex;
+        flex-wrap: wrap;
         gap: var(--md-sys-layout-space-12);
         align-items: center;
+        justify-content: space-between;
     }
 
     .label {

@@ -45,7 +45,7 @@ export const PlayPauseButton: React.FC<PlayPauseButtonProps> = ({
             }}
             width={width}
             tooltip={label}
-            aria-label={label}
+            aria-label={label ?? (playback.ended ? "Replay" : "Play / Pause")}
         />
     );
 };

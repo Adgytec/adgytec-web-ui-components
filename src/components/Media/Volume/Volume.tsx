@@ -40,12 +40,12 @@ export const Volume: React.FC<VolumeProps> = ({
                 size="extra-small"
                 width="wide"
                 tooltip={buttonLabel}
-                aria-label={buttonLabel}
+                aria-label={buttonLabel ?? "Mute / Unmute"}
             />
 
             {volumeSettable && (
                 <Slider
-                    aria-label={sliderLabel}
+                    aria-label={sliderLabel ?? "Volume"}
                     isDisabled={playback.muted}
                     className={clsx(styles["volume-slider"])}
                     size="extra-small"

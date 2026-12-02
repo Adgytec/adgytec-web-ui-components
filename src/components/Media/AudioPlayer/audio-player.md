@@ -14,7 +14,7 @@ The `AudioPlayer` component is an expressive, fully-featured audio playback widg
 
 - **Inversion of Control**: Uses a render-prop child `(ref) => ReactNode` to bind directly to a native `<audio>` element, giving full control over media sources, formats, preloading, and track elements.
 - **Modular & Composable Subcomponents**: Internally composed of standalone subcomponents ([`PlayPauseButton`](../media.md#playpausebutton), [`Seeker`](../media.md#seeker), [`PlaybackRateButton`](../media.md#playbackratebutton), [`Volume`](../media.md#volume), and [`Duration`](../media.md#duration)) that can also be used independently for custom player layouts.
-- **Adaptive Headerless Layout**: When neither `label` nor `description` is provided, `AudioPlayer` renders in a compact single-card actions layout with an inline [`LinearProgressIndicator`](../../ProgressIndicator/progress-indicator.md) along the top during loading or buffering.
+- **Adaptive Headerless Layout**: When neither `label` nor `description` is provided, `AudioPlayer` renders in a compact single-card actions layout with an inline [`LinearProgressIndicator`](../../ProgressIndicator/progress-indicator.md) along the bottom during loading or buffering.
 - **Reactive Playback State**: Automatically stays synchronized with native HTML media events through the [`useHTMLMediaPlayback`](../media.md#usehtmlmediaplayback) hook.
 - **Wavy Progress Seeker**: Incorporates the expressive [`ProgressSlider`](../../ProgressSlider/progress-slider.md) seeker, showcasing animated sine waves during playback and a solid flat bar when paused.
 - **Buffered Range Visualization**: Displays loaded/buffered network data behind the active progress track.
@@ -36,11 +36,11 @@ The `AudioPlayer` component extends `Omit<React.ComponentPropsWithRef<"div">, "c
 | `label`         | `string`                                                        | —                           | Optional title or track name displayed in the player header.                        |
 | `description`   | `string`                                                        | —                           | Optional subtitle, artist name, or episode description displayed beneath the label. |
 | `playbackRates` | `number[]`                                                      | `[0.5, 0.75, 1, 1.25, 1.5]` | List of playback speed multiplier values available in the speed popover.            |
-| `controlLabels` | `MediaControlLables`                                            | `{}`                        | Localized accessible labels and tooltips for player controls.                       |
+| `controlLabels` | `MediaControlLabels`                                            | `{}`                        | Localized accessible labels and tooltips for player controls.                       |
 
-### `MediaControlLables`
+### `MediaControlLabels`
 
-See [`MediaControlLables`](../media.md#mediacontrollables) for all fields. `AudioPlayer` uses `playPause`, `replay`, `muteUnmute`, `playbackRate`, `seek`, `volume`, `loading`, and `error`:
+See [`MediaControlLabels`](../media.md#mediacontrollabels) for all fields. `AudioPlayer` uses `playPause`, `replay`, `muteUnmute`, `playbackRate`, `seek`, `volume`, `loading`, and `error`:
 
 | Field          | Type     | Description                                                                                           |
 | -------------- | -------- | ----------------------------------------------------------------------------------------------------- |
@@ -59,7 +59,7 @@ See [`MediaControlLables`](../media.md#mediacontrollables) for all fields. `Audi
 
 ### Compact Usage (Headerless)
 
-When `label` and `description` are omitted, `AudioPlayer` renders in a streamlined single-card layout without the top header, placing an inline linear progress indicator along the top during loading or buffering:
+When `label` and `description` are omitted, `AudioPlayer` renders in a streamlined single-card layout without the top header, placing an inline linear progress indicator along the bottom during loading or buffering:
 
 ```tsx
 import { AudioPlayer } from "@adgytec/web-ui-components";
