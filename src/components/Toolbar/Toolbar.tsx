@@ -1,8 +1,10 @@
 import clsx from "clsx";
+import { mergeRefs } from "react-aria";
 import {
     Toolbar as AriaToolbar,
     composeRenderProps,
 } from "react-aria-components";
+import { useSize } from "@/utils";
 import styles from "./toolbar.module.css";
 import type { ToolbarProps } from "./types";
 
@@ -56,14 +58,28 @@ import type { ToolbarProps } from "./types";
 export const Toolbar: React.FC<ToolbarProps> = ({
     variant = "docked",
     color = "standard",
+    ref: consumerRef,
     ...props
 }) => {
+    const { ref, width, height } = useSize();
+    const toolbarRef = mergeRefs(ref, consumerRef);
+
     return (
         <AriaToolbar
             {...props}
+            ref={toolbarRef}
             className={composeRenderProps(props.className, (className) =>
                 clsx(styles["toolbar"], className)
             )}
+            style={composeRenderProps(props.style, (style, { orientation }) => {
+                const radiusFull =
+                    orientation === "horizontal" ? height / 2 : width / 2;
+
+                return {
+                    ...style,
+                    "--md-sys-shape-corner-radius-full": `calc(${radiusFull} * var(--dp, 1px))`,
+                } as React.CSSProperties;
+            })}
             data-variant={variant}
             data-color={color}
         />

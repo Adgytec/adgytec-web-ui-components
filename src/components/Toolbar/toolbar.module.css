@@ -45,28 +45,18 @@
 
         --md-divider-color: var(--_md-toolbar-button-color);
 
-        --_md-toolbar-space-between-actions: var(--md-sys-layout-space-4);
+        --_md-toolbar-shape: var(--md-sys-shape-corner-radius-full);
+        --_md-toolbar-internal-shape: var(
+            --md-sys-shape-corner-radius-extra-small
+        );
 
-        padding: var(--md-sys-layout-space-8);
+        --_md-toolbar-action-gap: var(--md-sys-layout-space-4);
+        --_md-toolbar-section-gap: var(--md-sys-layout-space-4);
 
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--_md-toolbar-space-between-actions);
+        gap: var(--_md-toolbar-action-gap);
 
-        background-color: var(--_md-toolbar-background);
-
-        .section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--_md-toolbar-space-between-actions);
-        }
-
-        &[data-variant="floating"] {
-            box-shadow: var(--md-sys-elevation-shadow-3);
-            border-radius: var(--md-sys-shape-corner-radius-full);
-        }
+        border-radius: var(--_md-toolbar-shape);
 
         &[data-orientation="vertical"] {
             flex-direction: column;
@@ -74,6 +64,25 @@
             .section {
                 flex-direction: column;
             }
+        }
+    }
+
+    .section {
+        padding: var(--md-sys-layout-space-8);
+
+        display: flex;
+        gap: var(--_md-toolbar-section-gap);
+
+        align-items: center;
+        justify-content: space-between;
+
+        background-color: var(--_md-toolbar-background);
+        border-radius: var(--_md-toolbar-internal-shape);
+    }
+
+    .toolbar[data-variant="floating"] {
+        > .section {
+            box-shadow: var(--md-sys-elevation-shadow-3);
         }
     }
 
@@ -135,6 +144,30 @@
 }
 
 @layer adgytec.overrides {
+    .toolbar[data-orientation="horizontal"] {
+        > .section:first-child {
+            border-start-start-radius: var(--_md-toolbar-shape);
+            border-end-start-radius: var(--_md-toolbar-shape);
+        }
+
+        > .section:last-child {
+            border-start-end-radius: var(--_md-toolbar-shape);
+            border-end-end-radius: var(--_md-toolbar-shape);
+        }
+    }
+
+    .toolbar[data-orientation="vertical"] {
+        > .section:first-child {
+            border-start-start-radius: var(--_md-toolbar-shape);
+            border-start-end-radius: var(--_md-toolbar-shape);
+        }
+
+        > .section:last-child {
+            border-end-start-radius: var(--_md-toolbar-shape);
+            border-end-end-radius: var(--_md-toolbar-shape);
+        }
+    }
+
     .toolbar[data-orientation="horizontal"] [data-divider] {
         block-size: auto;
         align-self: stretch;

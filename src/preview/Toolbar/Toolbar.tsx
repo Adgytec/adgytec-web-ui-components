@@ -11,13 +11,14 @@ import { Divider } from "../../components/Divider";
 import {
     Toolbar,
     type ToolbarColor,
+    ToolbarGroup,
     ToolbarToggleButtonGroup,
     type ToolbarVariant,
 } from "../../components/Toolbar";
 
 export const RenderToolbar = ({
     color,
-    variant,
+    variant = "docked",
     orientation = "horizontal",
     isDisabled,
 }: {
@@ -34,25 +35,27 @@ export const RenderToolbar = ({
                     variant={variant}
                     orientation={orientation}
                 >
-                    <IconButton
-                        icon={Armchair}
-                        isDisabled={isDisabled}
-                        color="outlined"
-                    />
+                    <ToolbarGroup>
+                        <IconButton
+                            icon={Armchair}
+                            isDisabled={isDisabled}
+                            color="outlined"
+                        />
 
-                    <IconButton icon={Armchair} isDisabled={isDisabled} />
+                        <IconButton icon={Armchair} isDisabled={isDisabled} />
 
-                    <IconButton
-                        icon={Armchair}
-                        color="standard"
-                        isDisabled={isDisabled}
-                    />
+                        <IconButton
+                            icon={Armchair}
+                            color="standard"
+                            isDisabled={isDisabled}
+                        />
 
-                    <IconButton
-                        icon={Armchair}
-                        color="tonal"
-                        isDisabled={isDisabled}
-                    />
+                        <IconButton
+                            icon={Armchair}
+                            color="tonal"
+                            isDisabled={isDisabled}
+                        />
+                    </ToolbarGroup>
                 </Toolbar>
 
                 <Toolbar
@@ -60,32 +63,34 @@ export const RenderToolbar = ({
                     variant={variant}
                     orientation={orientation}
                 >
-                    <ToggleIconButton
-                        icon={Globe}
-                        isDisabled={isDisabled}
-                        selectedIcon={GlobeOff}
-                    />
+                    <ToolbarGroup>
+                        <ToggleIconButton
+                            icon={Globe}
+                            isDisabled={isDisabled}
+                            selectedIcon={GlobeOff}
+                        />
 
-                    <ToggleIconButton
-                        icon={Globe}
-                        selectedIcon={GlobeOff}
-                        color="outlined"
-                        isDisabled={isDisabled}
-                    />
+                        <ToggleIconButton
+                            icon={Globe}
+                            selectedIcon={GlobeOff}
+                            color="outlined"
+                            isDisabled={isDisabled}
+                        />
 
-                    <ToggleIconButton
-                        icon={Globe}
-                        selectedIcon={GlobeOff}
-                        color="standard"
-                        isDisabled={isDisabled}
-                    />
+                        <ToggleIconButton
+                            icon={Globe}
+                            selectedIcon={GlobeOff}
+                            color="standard"
+                            isDisabled={isDisabled}
+                        />
 
-                    <ToggleIconButton
-                        icon={Globe}
-                        selectedIcon={GlobeOff}
-                        color="tonal"
-                        isDisabled={isDisabled}
-                    />
+                        <ToggleIconButton
+                            icon={Globe}
+                            selectedIcon={GlobeOff}
+                            color="tonal"
+                            isDisabled={isDisabled}
+                        />
+                    </ToolbarGroup>
                 </Toolbar>
 
                 <Toolbar
@@ -126,14 +131,6 @@ export const RenderToolbar = ({
                         />
                     </ToolbarToggleButtonGroup>
 
-                    <Divider
-                        orientation={
-                            orientation === "vertical"
-                                ? "horizontal"
-                                : "vertical"
-                        }
-                    />
-
                     <ToolbarToggleButtonGroup>
                         <ToggleIconButton
                             id={1}
@@ -168,7 +165,7 @@ export const RenderToolbar = ({
                     </ToolbarToggleButtonGroup>
                 </Toolbar>
 
-                {orientation === "horizontal" && (
+                {orientation === "horizontal" && variant === "docked" && (
                     <>
                         <Toolbar
                             color={color}
@@ -176,40 +173,42 @@ export const RenderToolbar = ({
                             orientation={orientation}
                             className="toolbar-overflow"
                         >
-                            <Button
-                                icon={Armchair}
-                                color="outlined"
-                                isDisabled={isDisabled}
-                            >
-                                Chair
-                            </Button>
-                            <Button
-                                icon={Armchair}
-                                color="text"
-                                isDisabled={isDisabled}
-                            >
-                                Chair
-                            </Button>
+                            <ToolbarGroup>
+                                <Button
+                                    icon={Armchair}
+                                    color="outlined"
+                                    isDisabled={isDisabled}
+                                >
+                                    Chair
+                                </Button>
+                                <Button
+                                    icon={Armchair}
+                                    color="text"
+                                    isDisabled={isDisabled}
+                                >
+                                    Chair
+                                </Button>
 
-                            <Button icon={Armchair} isDisabled={isDisabled}>
-                                Chair
-                            </Button>
+                                <Button icon={Armchair} isDisabled={isDisabled}>
+                                    Chair
+                                </Button>
 
-                            <Button
-                                icon={Armchair}
-                                color="tonal"
-                                isDisabled={isDisabled}
-                            >
-                                Chair
-                            </Button>
+                                <Button
+                                    icon={Armchair}
+                                    color="tonal"
+                                    isDisabled={isDisabled}
+                                >
+                                    Chair
+                                </Button>
 
-                            <Button
-                                icon={Armchair}
-                                color="elevated"
-                                isDisabled={isDisabled}
-                            >
-                                Chair
-                            </Button>
+                                <Button
+                                    icon={Armchair}
+                                    color="elevated"
+                                    isDisabled={isDisabled}
+                                >
+                                    Chair
+                                </Button>
+                            </ToolbarGroup>
                         </Toolbar>
 
                         <Toolbar
@@ -218,40 +217,42 @@ export const RenderToolbar = ({
                             orientation={orientation}
                             className="toolbar-overflow"
                         >
-                            <ToggleButton
-                                icon={Globe}
-                                selectedIcon={GlobeOff}
-                                isDisabled={isDisabled}
-                            >
-                                Globe
-                            </ToggleButton>
+                            <ToolbarGroup>
+                                <ToggleButton
+                                    icon={Globe}
+                                    selectedIcon={GlobeOff}
+                                    isDisabled={isDisabled}
+                                >
+                                    Globe
+                                </ToggleButton>
 
-                            <ToggleButton
-                                icon={Globe}
-                                selectedIcon={GlobeOff}
-                                color="outlined"
-                                isDisabled={isDisabled}
-                            >
-                                Globe
-                            </ToggleButton>
+                                <ToggleButton
+                                    icon={Globe}
+                                    selectedIcon={GlobeOff}
+                                    color="outlined"
+                                    isDisabled={isDisabled}
+                                >
+                                    Globe
+                                </ToggleButton>
 
-                            <ToggleButton
-                                icon={Globe}
-                                selectedIcon={GlobeOff}
-                                color="tonal"
-                                isDisabled={isDisabled}
-                            >
-                                Globe
-                            </ToggleButton>
+                                <ToggleButton
+                                    icon={Globe}
+                                    selectedIcon={GlobeOff}
+                                    color="tonal"
+                                    isDisabled={isDisabled}
+                                >
+                                    Globe
+                                </ToggleButton>
 
-                            <ToggleButton
-                                icon={Globe}
-                                selectedIcon={GlobeOff}
-                                color="elevated"
-                                isDisabled={isDisabled}
-                            >
-                                Globe
-                            </ToggleButton>
+                                <ToggleButton
+                                    icon={Globe}
+                                    selectedIcon={GlobeOff}
+                                    color="elevated"
+                                    isDisabled={isDisabled}
+                                >
+                                    Globe
+                                </ToggleButton>
+                            </ToolbarGroup>
                         </Toolbar>
                     </>
                 )}
@@ -266,7 +267,7 @@ export const ToolbarPreview = () => {
     const orientation: Orientation[] = ["horizontal", "vertical"];
 
     return (
-        <div className="items-grid toolbar">
+        <div className="items-grid">
             {orientation.map((o) => (
                 <Fragment key={o}>
                     <RenderToolbar orientation={o} />
