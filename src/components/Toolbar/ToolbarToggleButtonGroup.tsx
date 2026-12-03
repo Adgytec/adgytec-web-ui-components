@@ -10,11 +10,12 @@ export interface ToolbarToggleButtonGroupProps
     extends React.ComponentPropsWithRef<typeof ToggleButtonGroup> {}
 
 /**
- * Section wrapper for grouping toggle buttons inside a {@link Toolbar}.
+ * Segment wrapper for grouping selectable toggle buttons inside a {@link Toolbar}.
  *
  * Extends React Aria Components `ToggleButtonGroup` to arrange grouped toggle buttons
- * (e.g. alignment choices, text format styles) with appropriate toolbar spacing,
- * selection handling, and orientation alignment.
+ * (e.g. alignment choices, text format styles) into a styled toolbar section with surface background,
+ * selection handling, floating elevation (when `variant="floating"`), orientation alignment, and
+ * segmented corner rounding.
  *
  * @example
  * ```tsx

@@ -9,18 +9,22 @@ import styles from "./toolbar.module.css";
 import type { ToolbarProps } from "./types";
 
 /**
- * Container for a set of related action buttons, toggle buttons, and dividers, following
+ * Segmented container for related action buttons, toggle buttons, and dividers, following
  * [Material 3 Toolbar](https://m3.material.io/) design patterns.
  *
  * Extends React Aria Components `Toolbar` with Material 3 styling and interactive behaviors:
  * - Manages single-tab-stop keyboard navigation across action items using arrow keys.
+ * - Arranges child sections ({@link ToolbarGroup} and {@link ToolbarToggleButtonGroup}) into connected
+ *   segmented pills with outer pill end-caps and inner `extra-small` corners.
+ * - Dynamically tracks the toolbar's cross-axis size via `useSize` to scale `--md-sys-shape-corner-radius-full`
+ *   proportionally for horizontal and vertical orientations.
  * - Supports horizontal and vertical orientations via the `orientation` prop.
- * - Supports docked and elevated floating display variants via `variant`.
+ * - Supports `"docked"` and elevated `"floating"` display variants via `variant` (elevation applies to segments).
  * - Provides `"standard"` (surface container) and `"vibrant"` (primary container) color themes via `color`.
  * - Automatically adjusts button borders, shadows, and colors to seamlessly fit the toolbar surface.
  *
  * Configurable CSS tokens:
- * - `--md-toolbar-background`: Background color of the toolbar.
+ * - `--md-toolbar-background`: Background color of toolbar segments.
  * - `--md-toolbar-button-background`: Background color for buttons within the toolbar.
  * - `--md-toolbar-toggle-button-background`: Background color for toggle buttons.
  * - `--md-toolbar-toggle-button-selected-background`: Background color for selected toggle buttons.
@@ -35,6 +39,7 @@ import type { ToolbarProps } from "./types";
  *     IconButton,
  *     ToggleIconButton,
  *     Toolbar,
+ *     ToolbarGroup,
  *     ToolbarToggleButtonGroup,
  * } from "@adgytec/web-ui-components";
  * import { AlignCenter, AlignLeft, AlignRight, Bold, Italic } from "lucide-react";
@@ -47,9 +52,11 @@ import type { ToolbarProps } from "./types";
  *                 <ToggleIconButton id="center" icon={AlignCenter} aria-label="Align center" />
  *                 <ToggleIconButton id="right" icon={AlignRight} aria-label="Align right" />
  *             </ToolbarToggleButtonGroup>
- *             <Divider orientation="vertical" />
- *             <IconButton icon={Bold} aria-label="Bold" />
- *             <IconButton icon={Italic} aria-label="Italic" />
+ *             <ToolbarGroup>
+ *                 <IconButton icon={Bold} aria-label="Bold" />
+ *                 <Divider orientation="vertical" />
+ *                 <IconButton icon={Italic} aria-label="Italic" />
+ *             </ToolbarGroup>
  *         </Toolbar>
  *     );
  * }

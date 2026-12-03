@@ -58,10 +58,15 @@
 
         border-radius: var(--_md-toolbar-shape);
 
+        &[data-orientation="horizontal"] .section {
+            align-items: center;
+        }
+
         &[data-orientation="vertical"] {
             flex-direction: column;
 
             .section {
+                justify-content: center;
                 flex-direction: column;
             }
         }
@@ -72,9 +77,6 @@
 
         display: flex;
         gap: var(--_md-toolbar-section-gap);
-
-        align-items: center;
-        justify-content: space-between;
 
         background-color: var(--_md-toolbar-background);
         border-radius: var(--_md-toolbar-internal-shape);
