@@ -1,7 +1,12 @@
 import { clsx } from "clsx";
 import { useObjectRef } from "react-aria";
-import { ColorField as AriaColorField, Input } from "react-aria-components";
 import {
+    ColorField as AriaColorField,
+    composeRenderProps,
+    Input,
+} from "react-aria-components";
+import {
+    FieldAutoSizeStyles,
     FieldEditorColorStyles,
     FieldTypography,
     focusOnPointerDown,
@@ -63,7 +68,12 @@ export const ColorField: React.FC<ColorFieldProps> = ({
     const ref = useObjectRef(inputRef);
 
     return (
-        <AriaColorField {...props}>
+        <AriaColorField
+            {...props}
+            className={composeRenderProps(props.className, (className) =>
+                clsx(FieldAutoSizeStyles, className)
+            )}
+        >
             {({ isInvalid, isDisabled }) => (
                 <FieldGroup
                     label={label}
