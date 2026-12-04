@@ -16,12 +16,5 @@
         border-end-start-radius: var(--_shape-end-start);
         border-start-end-radius: var(--_shape-start-end);
         border-end-end-radius: var(--_shape-end-end);
-
-        &[data-selected] {
-            --_shape-start-start: var(--_selected-shape);
-            --_shape-end-start: var(--_selected-shape);
-            --_shape-start-end: var(--_selected-shape);
-            --_shape-end-end: var(--_selected-shape);
-        }
     }
 }

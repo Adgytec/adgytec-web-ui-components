@@ -1,3 +1,25 @@
+@layer adgytec.overrides {
+    .group > [data-connected-button]:first-child {
+        --_shape-start-start: var(--_outer-shape);
+        --_shape-end-start: var(--_outer-shape);
+
+        &[data-selected] {
+            --_shape-start-start: var(--_selected-shape);
+            --_shape-end-start: var(--_selected-shape);
+        }
+    }
+
+    .group > [data-connected-button]:last-child {
+        --_shape-start-end: var(--_outer-shape);
+        --_shape-end-end: var(--_outer-shape);
+
+        &[data-selected] {
+            --_shape-start-end: var(--_selected-shape);
+            --_shape-end-end: var(--_selected-shape);
+        }
+    }
+}
+
 @layer adgytec.comps {
     .group {
         /* shape */
@@ -11,21 +33,18 @@
         gap: calc(2 * var(--dp, 1px));
     }
 
+    .group > [data-selected] {
+        --_shape-start-start: var(--_selected-shape);
+        --_shape-end-start: var(--_selected-shape);
+        --_shape-start-end: var(--_selected-shape);
+        --_shape-end-end: var(--_selected-shape);
+    }
+
     .group > [data-pressed] {
         --_shape-start-start: var(--_pressed-shape);
         --_shape-end-start: var(--_pressed-shape);
         --_shape-start-end: var(--_pressed-shape);
         --_shape-end-end: var(--_pressed-shape);
-    }
-
-    .group > [data-connected-button]:first-child {
-        --_shape-start-start: var(--_outer-shape);
-        --_shape-end-start: var(--_outer-shape);
-    }
-
-    .group > [data-connected-button]:last-child {
-        --_shape-start-end: var(--_outer-shape);
-        --_shape-end-end: var(--_outer-shape);
     }
 
     .extra-small {
