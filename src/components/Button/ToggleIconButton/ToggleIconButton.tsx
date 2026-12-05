@@ -70,6 +70,7 @@ export const ToggleIconButton: React.FC<ToggleIconButtonProps> = ({
         size,
         shape,
         color,
+        defaultColor: "standard",
     });
 
     const { splashInfo, handlePress } = useSplash(onPress);

@@ -15,6 +15,8 @@ type ButtonConfigOptions<C extends string> = {
     color?: C;
     /** Explicit icon placement override relative to label. */
     iconPlacement?: ButtonIconPlacement;
+    /** Fallback button color style when neither the button nor its group specifies a color. Defaults to `"filled"` when omitted. */
+    defaultColor?: C;
 };
 
 /**
@@ -40,7 +42,10 @@ export function useButtonConfig<C extends string>({
     shape,
     color,
     iconPlacement,
+    defaultColor,
 }: ButtonConfigOptions<C>) {
+    const resolvedDefaultColor = defaultColor ?? "filled";
+
     const {
         size: buttonGroupSize,
         shape: buttonGroupShape,
@@ -50,7 +55,7 @@ export function useButtonConfig<C extends string>({
 
     const buttonSize = size ?? buttonGroupSize ?? "small";
     const buttonShape = shape ?? buttonGroupShape ?? "round";
-    const buttonColor = color ?? buttonGroupColor ?? "filled";
+    const buttonColor = color ?? buttonGroupColor ?? resolvedDefaultColor;
     const buttonIconPlacement =
         iconPlacement ?? buttonGroupIconPlacement ?? "start";
 

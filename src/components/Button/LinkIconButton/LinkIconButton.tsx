@@ -65,6 +65,7 @@ export const LinkIconButton: React.FC<LinkIconButtonProps> = ({
         size,
         shape,
         color,
+        defaultColor: "standard",
     });
 
     const { splashInfo, handlePress } = useSplash(onPress);

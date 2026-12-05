@@ -70,6 +70,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
         size,
         shape,
         color,
+        defaultColor: "standard",
     });
 
     const { splashInfo, handlePress } = useSplash(onPress);
