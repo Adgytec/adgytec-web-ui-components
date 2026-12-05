@@ -35,4 +35,7 @@ export interface SineWaveCircularProps extends SineWaveBaseProps {
      * @default 1
      */
     end?: number;
+
+    /** easing rate in 1/s for changes to start and end; 0 = jump instantly */
+    smoothing?: number;
 }

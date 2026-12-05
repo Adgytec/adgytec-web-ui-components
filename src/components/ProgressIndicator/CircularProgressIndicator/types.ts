@@ -96,6 +96,7 @@ export const CircularProgressIndicatorSineWaveProps = (
         size,
         strokeWidth,
         maxAmplitude: RESERVED_AMPLITUDE, // keeps flat and wavy rings the same size
+        smoothing: isIndeterminate ? 0 : 12,
     };
 
     return {

@@ -35,4 +35,7 @@ export interface SineLinearProps extends SineWaveBaseProps {
      * @default 1
      */
     end?: number;
+
+    /** easing rate in 1/s for changes to start, end and amplitude; 0 = jump instantly */
+    smoothing?: number;
 }

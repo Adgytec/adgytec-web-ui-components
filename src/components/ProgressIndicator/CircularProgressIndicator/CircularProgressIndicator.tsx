@@ -111,21 +111,14 @@ const Ring: React.FC<RingProps> = ({
           }
         : track;
 
-    const showTrack = isIndeterminate || percentage < 100;
-    const showActive = isIndeterminate || percentage > 0;
-
     return (
         <div className={styles["ring"]} style={{ width: size, height: size }}>
-            {showTrack && (
-                <div className={styles["layer"]}>
-                    <SineCircular {...trackProps} />
-                </div>
-            )}
-            {showActive && (
-                <div className={styles["layer"]}>
-                    <SineCircular {...activeProps} />
-                </div>
-            )}
+            <div className={styles["layer"]}>
+                <SineCircular {...trackProps} />
+            </div>
+            <div className={styles["layer"]}>
+                <SineCircular {...activeProps} />
+            </div>
         </div>
     );
 };

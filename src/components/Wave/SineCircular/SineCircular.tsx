@@ -1,5 +1,5 @@
 import type React from "react";
-import { usePhase } from "../core";
+import { usePhase, useSmoothed } from "../core";
 import type { SineWaveCircularProps } from "./types";
 
 /**
@@ -44,10 +44,13 @@ export const SineCircular: React.FC<SineWaveCircularProps> = ({
     strokeColor = "currentColor",
     size = 48,
     speed = 10 * wavelength,
-    start = 0,
-    end = 1,
+    start: startProp = 0,
+    end: endProp = 1,
+    smoothing = 0,
 }) => {
     const phase = usePhase(speed);
+    const start = useSmoothed(startProp, smoothing);
+    const end = useSmoothed(endProp, smoothing);
 
     const c = size / 2;
     const R = ringRadius(size, strokeWidth, maxAmplitude);

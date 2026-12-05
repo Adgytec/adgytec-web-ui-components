@@ -1,5 +1,5 @@
 import type React from "react";
-import { usePhase } from "../core";
+import { usePhase, useSmoothed } from "../core";
 import type { SineLinearProps } from "./types";
 
 /**
@@ -54,10 +54,13 @@ export const SineLinear: React.FC<SineLinearProps> = ({
     strokeColor = "currentColor",
     speed = wavelength,
     width,
-    start = 0,
-    end = 1,
+    start: startProp = 0,
+    end: endProp = 1,
+    smoothing = 0,
 }) => {
     const phase = usePhase(speed);
+    const start = useSmoothed(startProp, smoothing);
+    const end = useSmoothed(endProp, smoothing);
 
     const height = 2 * maxAmplitude + strokeWidth;
     const cy = height / 2;

@@ -64,12 +64,15 @@ export const DeterminateTrack: React.FC<
     TrackProps & { percentage: number }
 > = ({ percentage, thickness, wavy }) => {
     const { ref, width } = useWidth();
-    const wave = LinearProgressIndicatorSineWaveProps(
-        percentage,
-        thickness,
-        false,
-        wavy
-    );
+    const wave = {
+        ...LinearProgressIndicatorSineWaveProps(
+            percentage,
+            thickness,
+            false,
+            wavy
+        ),
+        smoothing: 12,
+    };
     const { inL, inR } = gapFractions(width, wave.strokeWidth ?? 4);
     const p = clamp01(percentage / 100);
 
