@@ -25,6 +25,7 @@ export default defineConfig({
             "@": resolve(import.meta.dirname, "./src"),
         },
     },
+    base: "./",
     build: {
         sourcemap: true,
         outDir: "dist",
