@@ -40,6 +40,7 @@
         max-block-size: var(--_md-text-area-max-block-size);
 
         min-inline-size: var(--md-sys-layout-space-128);
+        inline-size: 100%;
         max-inline-size: var(--_md-text-area-max-inline-size);
 
         &[data-disabled] {
