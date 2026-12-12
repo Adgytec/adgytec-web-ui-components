@@ -99,7 +99,7 @@ export const TextField: React.FC<TextFieldProps> = ({
                     description={
                         showCharacterCount ? (
                             <span className={clsx(styles["supporting-group"])}>
-                                <span>{description}</span>
+                                {description && <span>{description}</span>}
 
                                 <CharacterCount
                                     className={clsx(styles["character-count"])}
@@ -119,11 +119,14 @@ export const TextField: React.FC<TextFieldProps> = ({
                                           styles["supporting-group"]
                                       )}
                                   >
-                                      <span>
-                                          {typeof errorMessage === "function"
-                                              ? errorMessage(validation)
-                                              : errorMessage}
-                                      </span>
+                                      {errorMessage && (
+                                          <span>
+                                              {typeof errorMessage ===
+                                              "function"
+                                                  ? errorMessage(validation)
+                                                  : errorMessage}
+                                          </span>
+                                      )}
 
                                       <CharacterCount
                                           className={clsx(

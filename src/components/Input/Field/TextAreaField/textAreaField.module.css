@@ -8,10 +8,10 @@
 
 @layer adgytec.comps {
     .supporting-group {
-        display: inline-flex;
+        display: flex;
         gap: var(--md-sys-layout-space-16);
 
-        align-items: flex-start;
+        align-items: start;
         justify-content: space-between;
 
         inline-size: 100%;
