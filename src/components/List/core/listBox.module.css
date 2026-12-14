@@ -1,10 +1,12 @@
 @layer adgytec.overrides {
-    .list-box > [data-list-item]:first-child {
+    .list-box > [data-list-item]:first-child,
+    .list-box [data-list-item][data-list-first] {
         border-start-start-radius: var(--_md-list-shape);
         border-start-end-radius: var(--_md-list-shape);
     }
 
-    .list-box > [data-list-item]:last-child {
+    .list-box > [data-list-item]:last-child,
+    .list-box [data-list-item][data-list-last] {
         border-end-start-radius: var(--_md-list-shape);
         border-end-end-radius: var(--_md-list-shape);
     }
