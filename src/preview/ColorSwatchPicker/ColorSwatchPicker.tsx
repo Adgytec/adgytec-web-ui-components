@@ -84,9 +84,7 @@ export const ColorSwatchPickerPreview = () => {
                                     key={color}
                                     color={color}
                                     aria-label={`Color ${color}`}
-                                >
-                                    <ColorSwatch />
-                                </ColorSwatchPickerItem>
+                                />
                             ))}
                         </ColorSwatchPicker>
                     </div>
@@ -109,9 +107,7 @@ export const ColorSwatchPickerPreview = () => {
                                     key={color}
                                     color={color}
                                     aria-label={`Color ${color}`}
-                                >
-                                    <ColorSwatch />
-                                </ColorSwatchPickerItem>
+                                />
                             ))}
                         </ColorSwatchPicker>
                     </div>
@@ -141,9 +137,7 @@ export const ColorSwatchPickerPreview = () => {
                                         key={color}
                                         color={color}
                                         aria-label={`Color ${color}`}
-                                    >
-                                        <ColorSwatch />
-                                    </ColorSwatchPickerItem>
+                                    />
                                 ))}
                             </ColorSwatchPicker>
                         </div>
@@ -173,9 +167,7 @@ export const ColorSwatchPickerPreview = () => {
                                 key={color}
                                 color={color}
                                 aria-label={`Color ${color}`}
-                            >
-                                <ColorSwatch />
-                            </ColorSwatchPickerItem>
+                            />
                         ))}
                     </ColorSwatchPicker>
 
@@ -230,9 +222,7 @@ export const ColorSwatchPickerPreview = () => {
                                     key={color}
                                     color={color}
                                     aria-label={`Color ${color}`}
-                                >
-                                    <ColorSwatch />
-                                </ColorSwatchPickerItem>
+                                />
                             ))}
                         </ColorSwatchPicker>
                     </div>
@@ -256,9 +246,7 @@ export const ColorSwatchPickerPreview = () => {
                                     key={color}
                                     color={color}
                                     aria-label={`Color ${color}`}
-                                >
-                                    <ColorSwatch />
-                                </ColorSwatchPickerItem>
+                                />
                             ))}
                         </ColorSwatchPicker>
                     </div>
@@ -290,9 +278,7 @@ export const ColorSwatchPickerPreview = () => {
                                     color={color}
                                     isDisabled
                                     aria-label={`Color ${color}`}
-                                >
-                                    <ColorSwatch />
-                                </ColorSwatchPickerItem>
+                                />
                             ))}
                         </ColorSwatchPicker>
                     </div>
@@ -315,9 +301,7 @@ export const ColorSwatchPickerPreview = () => {
                                     color={color}
                                     isDisabled={index === 1 || index === 4}
                                     aria-label={`Color ${color}`}
-                                >
-                                    <ColorSwatch />
-                                </ColorSwatchPickerItem>
+                                />
                             ))}
                         </ColorSwatchPicker>
                     </div>
@@ -341,9 +325,7 @@ export const ColorSwatchPickerPreview = () => {
                             key={color}
                             color={color}
                             aria-label={`Color ${color}`}
-                        >
-                            <ColorSwatch />
-                        </ColorSwatchPickerItem>
+                        />
                     ))}
                 </ColorSwatchPicker>
             </div>
@@ -379,9 +361,7 @@ export const ColorSwatchPickerPreview = () => {
                                     key={color}
                                     color={color}
                                     aria-label={`Color ${color}`}
-                                >
-                                    <ColorSwatch />
-                                </ColorSwatchPickerItem>
+                                />
                             ))}
                         </ColorSwatchPicker>
                     </div>

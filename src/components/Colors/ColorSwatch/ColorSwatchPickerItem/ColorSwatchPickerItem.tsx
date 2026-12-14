@@ -2,10 +2,19 @@ import { clsx } from "clsx";
 import { Check } from "lucide-react";
 import {
     ColorSwatchPickerItem as AriaColorSwatchPickerItem,
+    ColorSwatch,
     composeRenderProps,
 } from "react-aria-components";
 import { Icon } from "@/components/Icon";
 import { TapTarget } from "@/utils";
+import {
+    ColorSwatchIconSize,
+    colorSwatchCoreStyle,
+    colorSwatchShapeStyle,
+    colorSwatchSizeStyle,
+    colorSwatchStyle,
+    useColorSwatchConfig,
+} from "../core";
 import styles from "./colorSwatchPickerItem.module.css";
 import type { ColorSwatchPickerItemProps } from "./types";
 
@@ -35,30 +44,44 @@ import type { ColorSwatchPickerItemProps } from "./types";
  * </ColorSwatchPickerItem>
  * ```
  */
-export const ColorSwatchPickerItem: React.FC<ColorSwatchPickerItemProps> = (
-    props
-) => {
+export const ColorSwatchPickerItem: React.FC<ColorSwatchPickerItemProps> = ({
+    shape,
+    size,
+    ...props
+}) => {
+    const { swatchShape, swatchSize } = useColorSwatchConfig({ size, shape });
     return (
         <AriaColorSwatchPickerItem
             {...props}
             className={composeRenderProps(props.className, (className) =>
-                clsx(styles["item"], TapTarget, className)
+                clsx(
+                    styles["item"],
+                    colorSwatchCoreStyle,
+                    colorSwatchSizeStyle(swatchSize),
+                    colorSwatchShapeStyle(swatchShape),
+                    TapTarget,
+                    className
+                )
             )}
         >
-            {composeRenderProps(props.children, (children, { isSelected }) => (
+            {({ isSelected }) => (
                 <>
                     {isSelected && (
-                        <Icon
-                            className={clsx(styles["selection"])}
-                            icon={Check}
-                            size={18}
-                            strokeWidth={4}
-                        />
+                        <span className={clsx(styles["selection"])}>
+                            <Icon
+                                className={clsx(styles["icon"])}
+                                icon={Check}
+                                size={ColorSwatchIconSize[swatchSize]}
+                                strokeWidth={4}
+                            />
+                        </span>
                     )}
 
-                    {children}
+                    <ColorSwatch
+                        className={clsx(colorSwatchStyle, styles["swatch"])}
+                    />
                 </>
-            ))}
+            )}
         </AriaColorSwatchPickerItem>
     );
 };

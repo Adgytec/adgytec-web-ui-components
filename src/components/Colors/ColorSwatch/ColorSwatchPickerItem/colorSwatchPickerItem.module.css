@@ -1,21 +1,21 @@
 @layer adgytec.comps {
     .item {
-        --_state-scale: 0;
+        --_state-layer-opacity: 0;
 
         cursor: pointer;
         outline: none;
         position: relative;
 
         &[data-hovered] {
-            --_state-scale: var(--md-sys-state-hover);
+            --_state-layer-opacity: var(--md-sys-state-hover);
         }
 
         &[data-focus-visible] {
-            --_state-scale: var(--md-sys-state-focus);
+            --_state-layer-opacity: var(--md-sys-state-focus);
         }
 
         &[data-pressed] {
-            --_state-scale: var(--md-sys-state-pressed);
+            --_state-layer-opacity: var(--md-sys-state-pressed);
         }
 
         &[data-disabled] {
@@ -25,21 +25,31 @@
                 opacity: var(--md-sys-state-disabled-content);
             }
         }
+    }
 
-        > [data-color-swatch] {
-            scale: calc(1 + var(--_state-scale));
+    /* state layer */
+    .item::before {
+        content: "";
 
-            transition: scale var(--md-sys-motion-expressive-fast-spatial)
-                var(--md-sys-motion-expressive-fast-spatial-duration);
+        position: absolute;
+        inset: calc(-3 * var(--dp, 1px));
 
-            @media (prefers-reduced-motion) {
-                transition: none;
-            }
+        pointer-events: none;
+        border-radius: var(--_md-color-swatch-usable-shape);
+
+        background-color: var(--md-sys-color-on-surface);
+        opacity: var(--_state-layer-opacity);
+
+        transition: opacity var(--md-sys-motion-expressive-fast-effects)
+            var(--md-sys-motion-expressive-fast-effects-duration);
+
+        @media (prefers-reduced-motion) {
+            transition: none;
         }
     }
 
     /* focus indicator */
-    .item[data-focus-visible] > [data-color-swatch] {
+    .item[data-focus-visible] > .swatch {
         --focus-indicator-thickness: calc(3 * var(--dp, 1px));
         --focus-indicator-offset: calc(2 * var(--dp, 1px));
         --focus-indicator-color: var(--md-sys-color-secondary);
@@ -51,15 +61,19 @@
     }
 
     .selection {
+        background-color: var(--md-sys-color-primary);
         position: absolute;
 
-        inset-inline-start: 50%;
-        inset-block-start: 50%;
+        inset: calc(2 * var(--dp, 1px));
+        z-index: 1;
 
-        translate: -50% -50%;
+        display: grid;
+        place-items: center;
 
-        color: white;
-        mix-blend-mode: difference;
-        z-index: 10;
+        border-radius: var(--_md-color-swatch-usable-shape);
+    }
+
+    .icon {
+        color: var(--md-sys-color-on-primary);
     }
 }

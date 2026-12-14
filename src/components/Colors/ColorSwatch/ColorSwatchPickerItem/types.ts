@@ -1,4 +1,5 @@
 import type { ColorSwatchPickerItem as AriaColorSwatchPickerItem } from "react-aria-components";
+import type { BaseColorSwatchProps } from "../core";
 
 /**
  * Props for the {@link ColorSwatchPickerItem} component.
@@ -6,4 +7,8 @@ import type { ColorSwatchPickerItem as AriaColorSwatchPickerItem } from "react-a
  * animations, accessible focus indicators, and dynamic high-contrast selection checkmark rendering.
  */
 export interface ColorSwatchPickerItemProps
-    extends React.ComponentPropsWithRef<typeof AriaColorSwatchPickerItem> {}
+    extends Omit<
+            React.ComponentPropsWithRef<typeof AriaColorSwatchPickerItem>,
+            "children"
+        >,
+        BaseColorSwatchProps {}

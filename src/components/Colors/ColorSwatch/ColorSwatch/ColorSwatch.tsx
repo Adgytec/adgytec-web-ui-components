@@ -3,8 +3,12 @@ import {
     ColorSwatch as AriaColorSwatch,
     composeRenderProps,
 } from "react-aria-components";
-import { useColorSwatchConfig } from "../core";
-import styles from "./colorSwatch.module.css";
+import {
+    colorSwatchCoreStyle,
+    colorSwatchShapeStyle,
+    colorSwatchSizeStyle,
+    colorSwatchStyle,
+} from "../core";
 import type { ColorSwatchProps } from "./types";
 
 /**
@@ -44,19 +48,19 @@ import type { ColorSwatchProps } from "./types";
  * ```
  */
 export const ColorSwatch: React.FC<ColorSwatchProps> = ({
-    size,
-    shape,
+    size = "small",
+    shape = "round",
     ...props
 }) => {
-    const { swatchShape, swatchSize } = useColorSwatchConfig({ size, shape });
     return (
         <AriaColorSwatch
             {...props}
             className={composeRenderProps(props.className, (className) =>
                 clsx(
-                    styles["swatch"],
-                    styles[swatchShape],
-                    styles[swatchSize],
+                    colorSwatchStyle,
+                    colorSwatchCoreStyle,
+                    colorSwatchSizeStyle(size),
+                    colorSwatchShapeStyle(shape),
                     className
                 )
             )}

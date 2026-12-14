@@ -6,14 +6,18 @@
 * configurable tokens end */
 
 @layer adgytec.comps {
+    .swatch-core {
+        --_md-color-swatch-usable-shape: var(
+            --md-color-swatch-shape,
+            var(--_md-color-swatch-shape)
+        );
+    }
+
     .swatch {
         inline-size: var(--md-color-swatch-size, var(--_md-color-swatch-size));
         aspect-ratio: 1 / 1;
 
-        border-radius: var(
-            --md-color-swatch-shape,
-            var(--_md-color-swatch-shape)
-        );
+        border-radius: var(--_md-color-swatch-usable-shape);
     }
 
     .square {
