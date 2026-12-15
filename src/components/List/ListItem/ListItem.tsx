@@ -28,6 +28,7 @@ import type { ListItemProps } from "./types";
  * and automatic synchronization with nested selection controls (`Checkbox` with `slot="selection"`).
  *
  * Built on React Aria Components' `ListBoxItem` for use inside a [`ListBox`](src/components/List/ListBox/ListBox.tsx).
+ * When used inside a `Virtualizer`, pass `data-list-first` on the first item and `data-list-last` on the last item to preserve rounded list bounds.
  * For lists with nested interactive elements (such as buttons or switches) and two-dimensional keyboard navigation,
  * see [`GridListItem`](src/components/List/GridListItem/GridListItem.tsx) within a [`GridListBox`](src/components/List/GridListBox/GridListBox.tsx).
  *

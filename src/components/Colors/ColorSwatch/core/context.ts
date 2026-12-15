@@ -3,7 +3,7 @@ import type { ColorSwatchShape } from "./shape";
 import type { ColorSwatchSize } from "./size";
 
 /**
- * Context configuration passed from {@link ColorSwatchPicker} to descendant {@link ColorSwatch} components.
+ * Context configuration passed from {@link ColorSwatchPicker} to descendant {@link ColorSwatchPickerItem} components.
  */
 export type ColorSwatchConfigContextType = {
     /** The active size preset for swatches within this context. */
@@ -13,7 +13,7 @@ export type ColorSwatchConfigContextType = {
 };
 
 /**
- * React context used by {@link ColorSwatchPicker} to broadcast shape and size configurations to descendant swatches.
+ * React context used by {@link ColorSwatchPicker} to broadcast shape and size configurations to descendant swatch items.
  */
 export const ColorSwatchConfigContext =
     createContext<ColorSwatchConfigContextType | null>(null);
@@ -36,7 +36,7 @@ export type UseColorSwatchConfigOptions = {
 };
 
 /**
- * Resolves the effective size and shape for a {@link ColorSwatch}, combining explicit props
+ * Resolves the effective size and shape for a {@link ColorSwatchPickerItem}, combining explicit props
  * and inherited values from {@link ColorSwatchConfigContext}.
  *
  * Sizing fallbacks:

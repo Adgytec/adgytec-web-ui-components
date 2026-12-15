@@ -12,12 +12,12 @@ import type { ColorSwatchPickerProps } from "./types";
  *
  * Implements Material Design 3 guidelines built on top of React Aria's `ColorSwatchPicker`.
  * Automatically provides shape (`round` or `square`) and size presets (`extra-small` to `extra-large`)
- * to all descendant {@link ColorSwatch} components via {@link ColorSwatchConfigContext}.
+ * to all descendant {@link ColorSwatchPickerItem} components via {@link ColorSwatchConfigContext}.
  * Supports both horizontal/grid wrapping and vertical column stack layouts.
  *
  * @example
  * ```tsx
- * import { ColorSwatch, ColorSwatchPicker, ColorSwatchPickerItem } from "@adgytec/web-ui-components";
+ * import { ColorSwatchPicker, ColorSwatchPickerItem } from "@adgytec/web-ui-components";
  *
  * <ColorSwatchPicker
  *     defaultValue="#6750a4"
@@ -25,15 +25,9 @@ import type { ColorSwatchPickerProps } from "./types";
  *     shape="round"
  *     aria-label="Brand colors"
  * >
- *     <ColorSwatchPickerItem color="#6750a4">
- *         <ColorSwatch />
- *     </ColorSwatchPickerItem>
- *     <ColorSwatchPickerItem color="#ba1a1a">
- *         <ColorSwatch />
- *     </ColorSwatchPickerItem>
- *     <ColorSwatchPickerItem color="#2e6c31">
- *         <ColorSwatch />
- *     </ColorSwatchPickerItem>
+ *     <ColorSwatchPickerItem color="#6750a4" aria-label="Purple" />
+ *     <ColorSwatchPickerItem color="#ba1a1a" aria-label="Red" />
+ *     <ColorSwatchPickerItem color="#2e6c31" aria-label="Green" />
  * </ColorSwatchPicker>
  * ```
  *
@@ -42,7 +36,7 @@ import type { ColorSwatchPickerProps } from "./types";
  * // Controlled selection with square shape and stack layout
  * import { useState } from "react";
  * import { parseColor, type Color } from "react-aria-components";
- * import { ColorSwatch, ColorSwatchPicker, ColorSwatchPickerItem } from "@adgytec/web-ui-components";
+ * import { ColorSwatchPicker, ColorSwatchPickerItem } from "@adgytec/web-ui-components";
  *
  * const [color, setColor] = useState<Color>(() => parseColor("#0055ff"));
  *
@@ -53,12 +47,8 @@ import type { ColorSwatchPickerProps } from "./types";
  *     layout="stack"
  *     aria-label="Color options"
  * >
- *     <ColorSwatchPickerItem color="#0055ff">
- *         <ColorSwatch />
- *     </ColorSwatchPickerItem>
- *     <ColorSwatchPickerItem color="#ffcc00">
- *         <ColorSwatch />
- *     </ColorSwatchPickerItem>
+ *     <ColorSwatchPickerItem color="#0055ff" aria-label="Blue" />
+ *     <ColorSwatchPickerItem color="#ffcc00" aria-label="Yellow" />
  * </ColorSwatchPicker>
  * ```
  */

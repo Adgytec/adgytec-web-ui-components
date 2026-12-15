@@ -25,6 +25,7 @@ import type { GridListItemProps } from "./types";
  * and automatic synchronization with nested selection controls (`Checkbox` with `slot="selection"`).
  *
  * Built on React Aria Components' `GridListItem` for use within a [`GridListBox`](src/components/List/GridListBox/GridListBox.tsx).
+ * When used inside a `Virtualizer`, pass `data-list-first` on the first item and `data-list-last` on the last item to preserve rounded list bounds.
  * Supports keyboard navigation across interactive row elements (e.g. action buttons, switches) and row-level actions (`onAction`).
  *
  * @example

@@ -58,7 +58,7 @@ Extends the [React Aria ListBox](https://react-spectrum.adobe.com/react-aria/Lis
 ### Layout & Shape Behavior
 
 - **Item spacing**: List items are spaced with a gap of `2px` (`calc(2 * var(--dp, 1px))`).
-- **Rounded bounds**: The first and last items in the `ListBox` automatically inherit the list shape corner radius (`var(--md-sys-shape-corner-radius-large)`).
+- **Rounded bounds**: The first and last items in the `ListBox` (or `GridListBox`) automatically inherit the list shape corner radius (`var(--md-sys-shape-corner-radius-large)`). When rendered inside a `Virtualizer` where items are not direct `:first-child` / `:last-child` elements, pass `data-list-first` on the first item and `data-list-last` on the last item to apply the rounded bounds.
 - **Responsive vertical alignment**: Controls `--md-list-align-y`, allowing elements to align to top (`start`), middle (`center`), or bottom (`end`).
 
 ---

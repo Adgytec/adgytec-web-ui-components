@@ -21,27 +21,24 @@ import type { ColorSwatchPickerItemProps } from "./types";
 /**
  * An interactive item within a {@link ColorSwatchPicker} representing an individual selectable color.
  *
- * Wraps a {@link ColorSwatch} child element and provides:
- * - Material Design 3 state layers (hover, focus-visible, and pressed scaling animations)
+ * Renders an internal `ColorSwatch` and provides:
+ * - Material Design 3 state layers (hover, focus-visible, and pressed state overlays)
  * - Calibrated focus ring indicator
- * - Automatic high-contrast selection checkmark with `mix-blend-mode: difference`
+ * - Selection checkmark indicator styled with primary surface and on-primary icon colors
  * - Disabled item state styling
+ * - Optional `size` and `shape` overrides for the parent {@link ColorSwatchPicker} context
  *
  * @example
  * ```tsx
- * import { ColorSwatch, ColorSwatchPickerItem } from "@adgytec/web-ui-components";
+ * import { ColorSwatchPickerItem } from "@adgytec/web-ui-components";
  *
- * <ColorSwatchPickerItem color="#6750a4" aria-label="Purple">
- *     <ColorSwatch />
- * </ColorSwatchPickerItem>
+ * <ColorSwatchPickerItem color="#6750a4" aria-label="Purple" />
  * ```
  *
  * @example
  * ```tsx
  * // Disabled item
- * <ColorSwatchPickerItem color="#ba1a1a" isDisabled aria-label="Unavailable red">
- *     <ColorSwatch />
- * </ColorSwatchPickerItem>
+ * <ColorSwatchPickerItem color="#ba1a1a" isDisabled aria-label="Unavailable red" />
  * ```
  */
 export const ColorSwatchPickerItem: React.FC<ColorSwatchPickerItemProps> = ({

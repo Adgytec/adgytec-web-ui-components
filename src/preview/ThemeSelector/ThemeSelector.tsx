@@ -1,11 +1,7 @@
 import { Variant } from "@material/material-color-utilities";
 import type { TernaryDarkMode } from "usehooks-ts";
 import { ConnectedButton, ConnectedButtonGroup } from "@/components/Button";
-import {
-    ColorSwatch,
-    ColorSwatchPicker,
-    ColorSwatchPickerItem,
-} from "@/components/Colors";
+import { ColorSwatchPicker, ColorSwatchPickerItem } from "@/components/Colors";
 import {
     CenteredSlider,
     Select,
@@ -74,9 +70,7 @@ export const ThemeSelectorPreview = () => {
                             key={c.value}
                             color={c.value}
                             aria-label={c.label}
-                        >
-                            <ColorSwatch />
-                        </ColorSwatchPickerItem>
+                        />
                     ))}
                 </ColorSwatchPicker>
             </div>
