@@ -55,8 +55,20 @@
         }
     }
 
+    /* the glow moves in the container, so that the container keeps covering the page */
+    .container::before {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        @media (prefers-reduced-motion) {
+            animation: none !important;
+        }
+    }
+
     /* DEFAULT / AMBIENT */
-    .container[data-variant="default"] {
+    .container[data-variant="default"]::before {
         background-image:
             radial-gradient(
                 circle 45vmax at 15% 15%,
@@ -93,7 +105,7 @@
     }
 
     /* SPLIT */
-    .container[data-variant="split"] {
+    .container[data-variant="split"]::before {
         background-image:
             radial-gradient(
                 circle 50vmax at 0% 50%,
@@ -119,7 +131,7 @@
     }
 
     /* TOP-BAR */
-    .container[data-variant="top-bar"] {
+    .container[data-variant="top-bar"]::before {
         background-image:
             radial-gradient(
                 ellipse 50vmax 25vmax at 50% 0%,
@@ -156,7 +168,7 @@
     }
 
     /* CORNERS */
-    .container[data-variant="corners"] {
+    .container[data-variant="corners"]::before {
         background-image:
             radial-gradient(
                 circle 35vmax at 0% 0%,
@@ -203,7 +215,7 @@
     }
 
     /* SPOTLIGHT */
-    .container[data-variant="spotlight"] {
+    .container[data-variant="spotlight"]::before {
         background-image:
             radial-gradient(
                 circle 35vmax at 50% 35%,
@@ -241,7 +253,7 @@
     }
 
     /* HORIZON */
-    .container[data-variant="horizon"] {
+    .container[data-variant="horizon"]::before {
         background-image:
             radial-gradient(
                 ellipse 60vmax 25vmax at 50% 100%,
@@ -278,7 +290,7 @@
     }
 
     /* AURORA */
-    .container[data-variant="aurora"] {
+    .container[data-variant="aurora"]::before {
         background-image:
             radial-gradient(
                 ellipse 50vmax 35vmax at 25% 20%,
@@ -316,7 +328,7 @@
     }
 
     /* NEBULA */
-    .container[data-variant="nebula"] {
+    .container[data-variant="nebula"]::before {
         background-image:
             radial-gradient(
                 circle 40vmax at 40% 40%,
@@ -354,7 +366,7 @@
     }
 
     /* SPIRAL */
-    .container[data-variant="spiral"] {
+    .container[data-variant="spiral"]::before {
         background-image:
             radial-gradient(
                 circle 40vmax at 30% 35%,
@@ -391,7 +403,11 @@
         animation: spiral-orbit 28s ease-in-out infinite alternate;
     }
 
-    /* ANIMATIONS */
+    /* ANIMATIONS
+     *
+     * A layer that moves by 3% needs a scale of more than 1.06 (3% at each side), or its
+     * edge is visible as a straight line on the page.
+     */
     @keyframes glow-pulse {
         0% {
             transform: scale(1);
@@ -399,7 +415,7 @@
         }
         100% {
             transform: scale(1.06);
-            opacity: 1.05;
+            opacity: 1;
         }
     }
 
@@ -408,10 +424,10 @@
             transform: translate3d(0, 0, 0) scale(1);
         }
         50% {
-            transform: translate3d(-2%, 3%, 0) scale(1.05);
+            transform: translate3d(-2%, 3%, 0) scale(1.08);
         }
         100% {
-            transform: translate3d(3%, -2%, 0) scale(1.02);
+            transform: translate3d(3%, -2%, 0) scale(1.07);
         }
     }
 
@@ -420,10 +436,10 @@
             transform: translate3d(0, 0, 0) scale(1);
         }
         50% {
-            transform: translate3d(3%, -2%, 0) scale(1.06);
+            transform: translate3d(3%, -2%, 0) scale(1.08);
         }
         100% {
-            transform: translate3d(-2%, 2%, 0) scale(0.98);
+            transform: translate3d(-2%, 2%, 0) scale(1.05);
         }
     }
 
@@ -435,7 +451,7 @@
             transform: translate3d(1%, -1%, 0) scale(1.04);
         }
         100% {
-            transform: translate3d(-1%, 2%, 0) scale(1.02);
+            transform: translate3d(-1%, 2%, 0) scale(1.05);
         }
     }
 }
