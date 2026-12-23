@@ -1,7 +1,7 @@
-import { type ReactNode, useLayoutEffect } from "react";
-import { I18nProvider } from "react-aria";
+import type { ReactNode } from "react";
 import { useLocalStorage } from "usehooks-ts";
 import { ConnectedButton, ConnectedButtonGroup } from "@/components/Button";
+import { LocaleProvider } from "@/components/Locale";
 
 type Direction = "ltr" | "rtl";
 
@@ -11,20 +11,13 @@ const LOCALES: Record<Direction, string> = { ltr: "en-US", rtl: "ar" };
 const useDirection = () =>
     useLocalStorage<Direction>("preview-direction", "ltr");
 
-/**
- * Runs the previews in the chosen direction. It is set on the document, not
- * around the previews, because popovers and snackbars are rendered in the body.
- */
+/** Runs the previews in the chosen direction. */
 export const PreviewDirection = ({ children }: { children: ReactNode }) => {
     const [direction] = useDirection();
-    const locale = LOCALES[direction];
 
-    useLayoutEffect(() => {
-        document.documentElement.dir = direction;
-        document.documentElement.lang = locale;
-    }, [direction, locale]);
-
-    return <I18nProvider locale={locale}>{children}</I18nProvider>;
+    return (
+        <LocaleProvider locale={LOCALES[direction]}>{children}</LocaleProvider>
+    );
 };
 
 /** Switches all previews between left-to-right and right-to-left. */

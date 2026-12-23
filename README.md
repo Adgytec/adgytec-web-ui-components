@@ -53,16 +53,18 @@ A robust, accessible, and highly customizable React component library implementi
 
 ### 1. Wrap your application
 
-To enable theme management and global styles, wrap your root component with the `ThemeProvider`:
+Wrap your root component with the `ThemeProvider` for the theme, and the `LocaleProvider` for the language and the direction (left to right or right to left):
 
 ```tsx
-import { ThemeProvider } from "@adgytec/web-ui-components";
+import { LocaleProvider, ThemeProvider } from "@adgytec/web-ui-components";
 
 function App() {
     return (
-        <ThemeProvider>
-            <MyContent />
-        </ThemeProvider>
+        <LocaleProvider locale="en-IN">
+            <ThemeProvider themeOptions={{ defaultSourceColor: "#6750a4" }}>
+                <MyContent />
+            </ThemeProvider>
+        </LocaleProvider>
     );
 }
 ```
