@@ -94,7 +94,8 @@ export const SnackbarRegion: React.FC<SnackbarRegionProps> = ({
                     >
                         <ToastContent className={styles["snackbar-content"]}>
                             <Text
-                                slot="description"
+                                // names the snackbar, which has no other title
+                                slot="title"
                                 className={clsx(
                                     styles["text"],
                                     typography.bodyMedium

@@ -35,7 +35,7 @@ export const SnackbarQueueContext =
  *                     </Button>
  *                 ),
  *             },
- *             { timeout: 4000 }
+ *             { timeout: 5000 }
  *         );
  *     };
  *
