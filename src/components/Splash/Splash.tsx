@@ -14,8 +14,9 @@ export const Splash: React.FC<SplashProps> = ({ id, x, y, onAnimationEnd }) => {
             key={`${id}`}
             className={clsx(styles["splash"])}
             style={{
-                insetInlineStart: x,
-                insetBlockStart: y,
+                // x is measured from the left edge in both directions
+                left: x,
+                top: y,
                 translate: "-50% -50%",
             }}
             onAnimationEnd={onAnimationEnd}
