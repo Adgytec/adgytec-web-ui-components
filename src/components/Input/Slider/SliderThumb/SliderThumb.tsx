@@ -1,5 +1,6 @@
 import clsx from "clsx";
-import type { Orientation } from "react-aria";
+import { type RefObject, useLayoutEffect } from "react";
+import { type Orientation, useObjectRef } from "react-aria";
 import {
     SliderThumb as AriaSliderThumb,
     composeRenderProps,
@@ -30,7 +31,33 @@ export interface SliderThumbProps
      * @default undefined (renders default SliderOutput)
      */
     outputRenderer?: OutputRenderer;
+    /**
+     * Returns the text of a value, shown in the default bubble and read by screen readers.
+     */
+    getValueText?: (value: number, thumbIndex: number) => string;
 }
+
+/**
+ * Sets the value text of the thumb. React Aria makes it with a number format, which can't
+ * say things such as "1 minute, 5 seconds", and takes no other.
+ */
+const ThumbValueText = ({
+    inputRef,
+    text,
+    defaultText,
+}: {
+    inputRef: RefObject<HTMLInputElement | null>;
+    text: string;
+    /** The text React Aria sets, which has to be replaced again when it changes. */
+    defaultText: string;
+}) => {
+    // biome-ignore lint/correctness/useExhaustiveDependencies: see defaultText
+    useLayoutEffect(() => {
+        inputRef.current?.setAttribute("aria-valuetext", text);
+    }, [inputRef, text, defaultText]);
+
+    return null;
+};
 
 /**
  * Draggable handle component within a slider track.
@@ -54,40 +81,60 @@ export const SliderThumb: React.FC<SliderThumbProps> = ({
     orientation,
     size,
     outputRenderer,
+    getValueText,
+    inputRef: forwardedInputRef,
     ...props
 }) => {
+    const inputRef = useObjectRef(forwardedInputRef);
+
     return (
         <AriaSliderThumb
             index={index}
             {...props}
+            inputRef={inputRef}
             className={composeRenderProps(props.className, (className) =>
                 clsx(styles["thumb"], styles[size], className)
             )}
             data-orientation={orientation}
             data-slider-thumb
         >
-            {composeRenderProps(props.children, (children, renderProp) => (
-                <>
-                    <SliderThumbStateContext value={renderProp}>
-                        {outputRenderer !== undefined ? (
-                            typeof outputRenderer === "function" ? (
-                                outputRenderer({
-                                    ...renderProp,
-                                    thumbIndex: index,
-                                })
-                            ) : (
-                                outputRenderer
-                            )
-                        ) : (
-                            <SliderOutput>
-                                {({ state }) => state.getThumbValueLabel(index)}
-                            </SliderOutput>
-                        )}
-                    </SliderThumbStateContext>
+            {composeRenderProps(props.children, (children, renderProps) => {
+                const { state } = renderProps;
+                const defaultText = state.getThumbValueLabel(index);
+                const valueText =
+                    getValueText?.(state.getThumbValue(index), index) ??
+                    defaultText;
 
-                    {children}
-                </>
-            ))}
+                const custom =
+                    typeof outputRenderer === "function"
+                        ? outputRenderer({ ...renderProps, thumbIndex: index })
+                        : outputRenderer;
+                const output = custom === undefined ? valueText : custom;
+                const isText =
+                    typeof output === "string" || typeof output === "number";
+
+                return (
+                    <>
+                        <SliderThumbStateContext value={renderProps}>
+                            {isText ? (
+                                <SliderOutput>{output}</SliderOutput>
+                            ) : (
+                                output
+                            )}
+                        </SliderThumbStateContext>
+
+                        {getValueText && (
+                            <ThumbValueText
+                                inputRef={inputRef}
+                                text={valueText}
+                                defaultText={`${state.getThumbValue(index)} ${defaultText}`}
+                            />
+                        )}
+
+                        {children}
+                    </>
+                );
+            })}
         </AriaSliderThumb>
     );
 };

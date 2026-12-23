@@ -30,6 +30,7 @@ export const SliderPreview = () => {
                         {sizes.map((size) => (
                             <Fragment key={size}>
                                 <Slider
+                                    aria-label={`${o} ${size}`}
                                     orientation={o}
                                     size={size}
                                     insetIcon={DollarSign}
@@ -41,6 +42,7 @@ export const SliderPreview = () => {
                                 />
 
                                 <Slider
+                                    aria-label={`${o} ${size}`}
                                     orientation={o}
                                     size={size}
                                     insetIcon={DollarSign}
@@ -72,6 +74,7 @@ export const SliderPreview = () => {
                                 />
 
                                 <Slider
+                                    aria-label={`${o} ${size}`}
                                     outputRenderer={null}
                                     orientation={o}
                                     size={size}
@@ -84,6 +87,7 @@ export const SliderPreview = () => {
                                 />
 
                                 <Slider
+                                    aria-label={`${o} ${size}`}
                                     orientation={o}
                                     size={size}
                                     minValue={0}
@@ -97,6 +101,7 @@ export const SliderPreview = () => {
                                 />
 
                                 <Slider
+                                    aria-label={`${o} ${size}`}
                                     orientation={o}
                                     size={size}
                                     minValue={0}
@@ -109,6 +114,7 @@ export const SliderPreview = () => {
                                 />
 
                                 <Slider
+                                    aria-label={`${o} ${size}`}
                                     step={5}
                                     defaultValue={33}
                                     isDisabled

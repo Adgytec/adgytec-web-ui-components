@@ -1,24 +1,11 @@
 import clsx from "clsx";
-import {
-    Slider as AriaSlider,
-    composeRenderProps,
-    SliderTrack,
-} from "react-aria-components";
-import { Label } from "../../Field";
-import {
-    ActiveTrackStyles,
-    InactiveTrackStyles,
-    SliderColors,
-    SliderSizeStyles,
-    SliderStyles,
-    TrackContainerStyles,
-    TrackStyles,
-    VisualTrackStyles,
-} from "../core";
-import { SliderStops } from "../SliderStops";
-import { SliderThumb } from "../SliderThumb";
-import styles from "./centerdSlider.module.css";
+import { ActiveTrackStyles, InactiveTrackStyles } from "../core";
+import { SliderBase } from "../SliderBase";
+import { isSameValue } from "../SliderStops/core";
+import styles from "./centeredSlider.module.css";
 import type { CenteredSliderProps } from "./types";
+
+const CENTER = 0.5;
 
 /**
  * Material Design 3 centered slider component.
@@ -26,7 +13,7 @@ import type { CenteredSliderProps } from "./types";
  * Visualizes deviation from a central neutral point (the midpoint between `minValue` and `maxValue`).
  * The active track fills outward from the center towards the thumb in either direction,
  * making it ideal for balance, pan, exposure, or plus/minus adjustments.
- * Supports configurable sizes, step indicators, and an enforced minimum track size of 128px.
+ * Supports configurable sizes, step indicators, and an enforced minimum track size of 48px.
  *
  * @example
  * ```tsx
@@ -44,139 +31,82 @@ import type { CenteredSliderProps } from "./types";
  * ```
  */
 export const CenteredSlider = <T extends number>({
-    label,
     thumbLabel,
-    size = "small",
+    name,
     minValue = 0,
     maxValue = 100,
     step = 1,
     defaultValue = ((minValue + maxValue) / 2) as T,
-    showInBetweenSteps,
-    maxStops,
-    outputRenderer,
     ...props
 }: CenteredSliderProps<T>) => {
     return (
-        <AriaSlider
+        <SliderBase
+            {...props}
+            variant="centered"
             minValue={minValue}
             maxValue={maxValue}
             step={step}
             defaultValue={defaultValue}
-            {...props}
-            className={composeRenderProps(props.className, (className) =>
-                clsx(SliderStyles, SliderColors, className)
-            )}
-        >
-            {({ orientation, state, isDisabled }) => {
-                const thumbValue = state.getThumbPercent(0);
+            thumbs={[{ label: thumbLabel, name }]}
+            renderTrack={({ orientation, state, isDisabled }) => {
+                const percent = state.getThumbPercent(0);
+                const thumbValue = isSameValue(percent, CENTER)
+                    ? CENTER
+                    : percent;
                 const sizeKey =
                     orientation === "horizontal" ? "inlineSize" : "blockSize";
 
-                const center = 0.5;
-
-                const mid = Math.abs(thumbValue - center) * 100;
-                const start = Math.min(thumbValue, center) * 100;
-                const end = Math.min(1 - thumbValue, center) * 100;
-
                 const activeDirection =
-                    thumbValue < 0.5
+                    thumbValue < CENTER
                         ? "start"
-                        : thumbValue > 0.5
+                        : thumbValue > CENTER
                           ? "end"
                           : undefined;
 
+                const inactiveTrack = (track: "start" | "end") => {
+                    const length =
+                        track === "start" ? thumbValue : 1 - thumbValue;
+
+                    return (
+                        <div
+                            className={clsx(
+                                InactiveTrackStyles,
+                                styles["inactive-track"]
+                            )}
+                            data-active-direction={
+                                activeDirection === track || undefined
+                            }
+                            data-track={track}
+                            data-orientation={orientation}
+                            data-mid={!activeDirection || undefined}
+                            data-disabled={isDisabled || undefined}
+                            style={{
+                                [sizeKey]: `${Math.min(length, CENTER) * 100}%`,
+                            }}
+                        />
+                    );
+                };
+
                 return (
                     <>
-                        {label && <Label>{label}</Label>}
+                        {inactiveTrack("start")}
 
                         <div
-                            className={clsx(TrackContainerStyles)}
+                            className={clsx(ActiveTrackStyles)}
                             data-orientation={orientation}
+                            data-track="mid"
+                            data-disabled={isDisabled || undefined}
+                            style={{
+                                [sizeKey]: `${Math.abs(thumbValue - CENTER) * 100}%`,
+                            }}
                         >
-                            <SliderTrack
-                                className={clsx(
-                                    TrackStyles,
-                                    SliderSizeStyles(size)
-                                )}
-                            >
-                                <div
-                                    className={clsx(VisualTrackStyles)}
-                                    data-orientation={orientation}
-                                >
-                                    <div
-                                        className={clsx(
-                                            InactiveTrackStyles,
-                                            styles["inactive-track"]
-                                        )}
-                                        data-active-direction={
-                                            activeDirection === "start" ||
-                                            undefined
-                                        }
-                                        data-track="start"
-                                        data-orientation={orientation}
-                                        data-mid={
-                                            thumbValue === center || undefined
-                                        }
-                                        data-disabled={isDisabled || undefined}
-                                        style={{
-                                            [sizeKey]: `${start}%`,
-                                        }}
-                                    />
-
-                                    <div
-                                        className={clsx(ActiveTrackStyles)}
-                                        data-orientation={orientation}
-                                        data-track="mid"
-                                        data-disabled={isDisabled || undefined}
-                                        style={{
-                                            [sizeKey]: `${mid}%`,
-                                        }}
-                                    >
-                                        <div data-direction={activeDirection} />
-                                    </div>
-
-                                    <div
-                                        className={clsx(
-                                            InactiveTrackStyles,
-                                            styles["inactive-track"]
-                                        )}
-                                        data-orientation={orientation}
-                                        data-track="end"
-                                        data-active-direction={
-                                            activeDirection === "end" ||
-                                            undefined
-                                        }
-                                        data-mid={
-                                            thumbValue === center || undefined
-                                        }
-                                        data-disabled={isDisabled || undefined}
-                                        style={{
-                                            [sizeKey]: `${end}%`,
-                                        }}
-                                    />
-                                </div>
-
-                                <SliderThumb
-                                    size={size}
-                                    orientation={orientation}
-                                    aria-label={thumbLabel}
-                                    outputRenderer={outputRenderer}
-                                />
-
-                                <SliderStops
-                                    slider="centered"
-                                    minValue={minValue}
-                                    maxValue={maxValue}
-                                    step={step}
-                                    orientation={orientation}
-                                    showInBetweenSteps={showInBetweenSteps}
-                                    maxStops={maxStops}
-                                />
-                            </SliderTrack>
+                            <div data-direction={activeDirection} />
                         </div>
+
+                        {inactiveTrack("end")}
                     </>
                 );
             }}
-        </AriaSlider>
+        />
     );
 };

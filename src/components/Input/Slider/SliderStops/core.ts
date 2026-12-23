@@ -1,8 +1,8 @@
 import type { SliderVariant } from "../core";
 import type { CalculateStops, Stop } from "./types";
 
-/** Default maximum number of stop indicators to render along the slider track. */
-const DEFAULT_MAX_STOPS = 10;
+/** Default maximum number of stop indicators, enough for ten steps. */
+const DEFAULT_MAX_STOPS = 11;
 
 /**
  * Clamps a numeric value between minimum and maximum bounds.
@@ -160,11 +160,17 @@ export const calcStops: CalculateStops = ({
         percent: range === 0 ? 0 : (stopValue - minValue) / range,
     });
 
+    // A range smaller than one step has a single valid value
+    const boundaries =
+        lastStopValue === minValue
+            ? [createStop(minValue)]
+            : [createStop(minValue), createStop(lastStopValue)];
+
     /**
      * Reduced stop rendering mode.
      */
     if (!showInBetweenSteps) {
-        return [createStop(minValue), createStop(lastStopValue)];
+        return boundaries;
     }
 
     const stops: Stop[] = [];
@@ -173,6 +179,13 @@ export const calcStops: CalculateStops = ({
 
     while (value <= lastStopValue) {
         stops.push(createStop(value));
+
+        /**
+         * DOM safety guard.
+         */
+        if (stops.length > maxStops) {
+            return boundaries;
+        }
 
         const nextValue = snapValueToStep({
             value: value + step,
@@ -190,17 +203,18 @@ export const calcStops: CalculateStops = ({
         }
 
         value = nextValue;
-
-        /**
-         * DOM safety guard.
-         */
-        if (stops.length > maxStops) {
-            return [createStop(minValue), createStop(lastStopValue)];
-        }
     }
 
     return stops;
 };
+
+/**
+ * Whether two values are the same, apart from the rounding errors of decimals: the
+ * middle of 0.1 and 0.3 is not exactly 0.2.
+ */
+export const isSameValue = (a: number, b: number): boolean =>
+    Math.abs(a - b) <=
+    Number.EPSILON * 8 * Math.max(1, Math.abs(a), Math.abs(b));
 
 const checkInActiveRangeStandardSlider = ({
     thumbValue,
@@ -236,7 +250,7 @@ const checkInActiveRangeCenteredSlider = ({
     return (
         (stopValue < midValue && stopValue > thumbValue) ||
         (stopValue > midValue && stopValue < thumbValue) ||
-        stopValue === midValue
+        isSameValue(stopValue, midValue)
     );
 };
 
@@ -326,5 +340,5 @@ export const shouldHide = ({
         return false;
     }
 
-    return stopValue === midValue;
+    return isSameValue(stopValue, midValue);
 };

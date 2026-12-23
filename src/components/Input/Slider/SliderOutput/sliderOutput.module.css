@@ -8,6 +8,7 @@
         background-color: var(--_md-slider-output-background);
         color: var(--_md-slider-output-color);
         border-radius: var(--md-sys-shape-corner-radius-full);
+        white-space: nowrap;
 
         &[data-orientation="horizontal"] {
             inset-block-end: 100%;
@@ -27,6 +28,11 @@
             translate: calc(-4 * var(--dp, 1px)) -50%;
 
             transform-origin: right;
+
+            &:dir(rtl) {
+                translate: calc(4 * var(--dp, 1px)) -50%;
+                transform-origin: left;
+            }
         }
 
         scale: 0;

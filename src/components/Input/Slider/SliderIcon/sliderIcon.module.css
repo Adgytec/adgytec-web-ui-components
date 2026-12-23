@@ -29,7 +29,7 @@
 
         &[data-orientation="vertical"] {
             inset-block-end: 0;
-            inset-inline-start: 50%;
+            left: 50%;
             translate: -50% 0;
         }
     }
@@ -52,6 +52,10 @@
 
         &[data-orientation="horizontal"] {
             translate: var(--_icon-orientation-translate) -50%;
+
+            &:dir(rtl) {
+                translate: calc(-1 * var(--_icon-orientation-translate)) -50%;
+            }
         }
 
         &[data-orientation="vertical"] {

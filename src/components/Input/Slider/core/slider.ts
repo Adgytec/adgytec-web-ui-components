@@ -10,15 +10,18 @@ import type { SliderSize } from "./size";
  * - A static {@link ReactNode} to render inside the thumb
  * - Explicit `null` to disable and suppress rendering the slider output badge entirely
  *
+ * Text is put in the standard {@link SliderOutput} bubble. An element is rendered as it is, so wrap
+ * its content in a {@link SliderOutput} to get the bubble. Screen readers get the text of
+ * {@link BaseSliderProps.getValueText}, not this one.
+ *
  * When `undefined` or omitted, defaults to rendering the standard {@link SliderOutput} bubble displaying
  * `state.getThumbValueLabel(index)`.
  *
  * @example
  * ```tsx
  * // Custom formatting
- * const formatPercent: OutputRenderer = ({ state, thumbIndex }) => (
- *     <span>{state.values[thumbIndex]}%</span>
- * );
+ * const formatPercent: OutputRenderer = ({ state, thumbIndex }) =>
+ *     `${state.values[thumbIndex]}%`;
  *
  * // Suppress output bubble entirely
  * <Slider outputRenderer={null} />
@@ -57,7 +60,7 @@ export interface BaseSliderProps {
      * If the total number of steps exceeds this limit, intermediate tick marks are hidden
      * to avoid overcrowding and DOM bloat.
      *
-     * @default 20
+     * @default 11
      */
     maxStops?: number;
 
@@ -90,4 +93,18 @@ export interface BaseSliderProps {
      * ```
      */
     outputRenderer?: OutputRenderer;
+
+    /**
+     * Returns the text of a value, shown in the default bubble and read by screen readers.
+     * Without it, the value is formatted with `formatOptions`.
+     *
+     * @param value - The value of the thumb.
+     * @param thumbIndex - Which thumb it is: `0`, or `1` for the end thumb of a range.
+     *
+     * @example
+     * ```tsx
+     * <Slider getValueText={(value) => (value < 50 ? "Quiet" : "Loud")} />
+     * ```
+     */
+    getValueText?: (value: number, thumbIndex: number) => string;
 }

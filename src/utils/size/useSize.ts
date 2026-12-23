@@ -17,7 +17,7 @@ export interface Size {
 const ZERO: Size = { width: 0, height: 0 };
 
 /**
- * Hook that tracks the rendered client width and height of a container element via `ResizeObserver`.
+ * Hook that tracks the content width and height, without padding, of a container element via `ResizeObserver`.
  *
  * Automatically measures initial dimensions upon mounting using `useLayoutEffect`, and subsequently
  * monitors dimension changes with a `ResizeObserver`. Re-renders are skipped if neither dimension changed.
@@ -59,7 +59,16 @@ export function useSize<T extends HTMLElement = HTMLDivElement>() {
                     : { width, height }
             );
 
-        update(el.clientWidth, el.clientHeight);
+        // without the padding, as the observer reports it
+        const style = getComputedStyle(el);
+        update(
+            el.clientWidth -
+                Number.parseFloat(style.paddingLeft) -
+                Number.parseFloat(style.paddingRight),
+            el.clientHeight -
+                Number.parseFloat(style.paddingTop) -
+                Number.parseFloat(style.paddingBottom)
+        );
 
         const ro = new ResizeObserver(([entry]) =>
             update(entry.contentRect.width, entry.contentRect.height)

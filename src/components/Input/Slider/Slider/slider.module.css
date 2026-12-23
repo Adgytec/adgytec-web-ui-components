@@ -1,24 +1,4 @@
 @layer adgytec.comps {
-    .visual-track {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-
-        border-radius: var(--_md-slider-track-shape);
-
-        display: flex;
-        gap: var(--_track-gap);
-
-        &[data-orientation="horizontal"] {
-            inset-inline: var(--_orientation-inset);
-        }
-
-        &[data-orientation="vertical"] {
-            flex-direction: column-reverse;
-            inset-block: var(--_orientation-inset);
-        }
-    }
-
     .active-track {
         background-color: var(--_active-track-color);
         border-radius: var(--_md-slider-track-shape);
@@ -31,21 +11,6 @@
         &[data-orientation="vertical"] {
             border-start-end-radius: var(--_md-slider-track-inner-shape);
             border-start-start-radius: var(--_md-slider-track-inner-shape);
-        }
-    }
-
-    .inactive-track {
-        background-color: var(--_inactive-track-color);
-        border-radius: var(--_md-slider-track-shape);
-
-        &[data-orientation="horizontal"] {
-            border-start-start-radius: var(--_md-slider-track-inner-shape);
-            border-end-start-radius: var(--_md-slider-track-inner-shape);
-        }
-
-        &[data-orientation="vertical"] {
-            border-end-end-radius: var(--_md-slider-track-inner-shape);
-            border-end-start-radius: var(--_md-slider-track-inner-shape);
         }
     }
 }

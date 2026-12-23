@@ -1,22 +1,6 @@
 import clsx from "clsx";
-import {
-    Slider as AriaSlider,
-    composeRenderProps,
-    SliderTrack,
-} from "react-aria-components";
-import { Label } from "../../Field";
-import {
-    ActiveTrackStyles,
-    InactiveTrackStyles,
-    SliderColors,
-    SliderSizeStyles,
-    SliderStyles,
-    TrackContainerStyles,
-    TrackStyles,
-    VisualTrackStyles,
-} from "../core";
-import { SliderStops } from "../SliderStops";
-import { SliderThumb } from "../SliderThumb";
+import { ActiveTrackStyles, InactiveTrackStyles } from "../core";
+import { SliderBase } from "../SliderBase";
 import type { RangeSliderProps, RangeSliderType } from "./types";
 
 /**
@@ -25,7 +9,7 @@ import type { RangeSliderProps, RangeSliderType } from "./types";
  * Allows users to choose a numeric range `[start, end]` using two independently draggable
  * thumbs. Displays an active filled track between the thumbs, supports step indicators
  * via [`SliderStops`](src/components/Input/Slider/SliderStops/SliderStops.tsx),
- * thumb overlap transitions, and an enforced minimum track size of 128px.
+ * and an enforced minimum track size of 48px.
  *
  * @example
  * ```tsx
@@ -43,122 +27,60 @@ import type { RangeSliderProps, RangeSliderType } from "./types";
  * ```
  */
 export const RangeSlider = <T extends RangeSliderType>({
-    label,
-    thumbLabels,
-    size = "small",
+    thumbLabels = ["Start", "End"],
+    startName,
+    endName,
     minValue = 0,
     maxValue = 100,
     step = 1,
     defaultValue = [minValue, minValue] as T,
-    showInBetweenSteps,
-    maxStops,
-    outputRenderer,
     ...props
 }: RangeSliderProps<T>) => {
     return (
-        <AriaSlider
+        <SliderBase
+            {...props}
+            variant="range"
             minValue={minValue}
             maxValue={maxValue}
             step={step}
             defaultValue={defaultValue}
-            {...props}
-            className={composeRenderProps(props.className, (className) =>
-                clsx(SliderStyles, SliderColors, className)
-            )}
-        >
-            {({ orientation, state }) => {
-                const startThumbValue = state.getThumbPercent(0);
-                const endThumbValue = state.getThumbPercent(1);
-
-                const start = startThumbValue * 100;
-                const mid = (endThumbValue - startThumbValue) * 100;
-                const end = (1 - endThumbValue) * 100;
-
+            thumbs={[
+                { label: thumbLabels[0], name: startName },
+                { label: thumbLabels[1], name: endName },
+            ]}
+            renderTrack={({ orientation, state }) => {
+                const start = state.getThumbPercent(0);
+                const end = state.getThumbPercent(1);
                 const sizeKey =
                     orientation === "horizontal" ? "inlineSize" : "blockSize";
 
                 return (
                     <>
-                        {label && <Label>{label}</Label>}
+                        <div
+                            className={clsx(InactiveTrackStyles)}
+                            data-orientation={orientation}
+                            data-track="start"
+                            style={{ [sizeKey]: `${start * 100}%` }}
+                        />
 
                         <div
-                            className={clsx(TrackContainerStyles)}
+                            className={clsx(ActiveTrackStyles)}
                             data-orientation={orientation}
+                            data-track="mid"
+                            style={{ [sizeKey]: `${(end - start) * 100}%` }}
                         >
-                            <SliderTrack
-                                className={clsx(
-                                    TrackStyles,
-                                    SliderSizeStyles(size)
-                                )}
-                            >
-                                <div
-                                    className={clsx(VisualTrackStyles)}
-                                    data-orientation={orientation}
-                                >
-                                    <div
-                                        className={clsx(InactiveTrackStyles)}
-                                        data-orientation={orientation}
-                                        data-track="start"
-                                        style={{
-                                            [sizeKey]: `${start}%`,
-                                        }}
-                                    />
-
-                                    <div
-                                        className={clsx(ActiveTrackStyles)}
-                                        data-orientation={orientation}
-                                        data-track="mid"
-                                        style={{
-                                            [sizeKey]: `${mid}%`,
-                                        }}
-                                    >
-                                        <div />
-                                    </div>
-
-                                    <div
-                                        className={clsx(InactiveTrackStyles)}
-                                        data-orientation={orientation}
-                                        data-track="end"
-                                        style={{
-                                            [sizeKey]: `${end}%`,
-                                        }}
-                                    />
-                                </div>
-
-                                <SliderStops
-                                    minValue={minValue}
-                                    maxValue={maxValue}
-                                    step={step}
-                                    orientation={orientation}
-                                    slider="range"
-                                    showInBetweenSteps={showInBetweenSteps}
-                                    maxStops={maxStops}
-                                />
-
-                                {state.values.map((_, i) => {
-                                    const increaseZindex =
-                                        i === 0 &&
-                                        state.getThumbValue(i) === maxValue;
-                                    return (
-                                        <SliderThumb
-                                            // biome-ignore lint: index is stable here
-                                            key={i}
-                                            index={i}
-                                            size={size}
-                                            orientation={orientation}
-                                            aria-label={thumbLabels?.[i]}
-                                            data-z-index-increase={
-                                                increaseZindex || undefined
-                                            }
-                                            outputRenderer={outputRenderer}
-                                        />
-                                    );
-                                })}
-                            </SliderTrack>
+                            <div />
                         </div>
+
+                        <div
+                            className={clsx(InactiveTrackStyles)}
+                            data-orientation={orientation}
+                            data-track="end"
+                            style={{ [sizeKey]: `${(1 - end) * 100}%` }}
+                        />
                     </>
                 );
             }}
-        </AriaSlider>
+        />
     );
 };

@@ -18,8 +18,7 @@ export const TrackContainerStyles = styles["track-container"];
 
 /**
  * CSS class for the interactive slider track.
- * Enforces minimum track dimensions of 128px (`min-inline-size: 128px` for horizontal,
- * `min-block-size: 128px` for vertical) to prevent collapsing in dense layouts.
+ * It is at least 48px long, set on the slider container, to prevent collapsing in dense layouts.
  */
 export const TrackStyles = styles["track"];
 

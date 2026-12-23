@@ -1,21 +1,10 @@
 import clsx from "clsx";
-import {
-    Slider as AriaSlider,
-    composeRenderProps,
-    SliderTrack,
-} from "react-aria-components";
+import type { SliderRenderProps } from "react-aria-components";
 import { useSize } from "@/utils";
-import { Label } from "../../Field";
-import {
-    SliderColors,
-    SliderSizeStyles,
-    SliderStyles,
-    TrackContainerStyles,
-    TrackStyles,
-} from "../core";
+import { InactiveTrackStyles } from "../core";
+import { SliderBase } from "../SliderBase";
 import { SliderIcon } from "../SliderIcon";
-import { SliderStops } from "../SliderStops";
-import { SliderThumb } from "../SliderThumb";
+import { getIconPlacement } from "./iconPlacement";
 import styles from "./slider.module.css";
 import type { SliderProps } from "./types";
 
@@ -46,162 +35,109 @@ import type { SliderProps } from "./types";
  * ```
  */
 export const Slider = <T extends number>({
-    label,
     thumbLabel,
+    name,
     size = "small",
     step = 1,
     minValue = 0,
     maxValue = 100,
-    showInBetweenSteps,
     insetIcon,
     minInsetIcon,
-    maxStops,
-    outputRenderer,
-    orientation = "horizontal",
     ...props
 }: SliderProps<T>) => {
     const { ref, width, height } = useSize();
 
-    const sizeSupportsIcon = size !== "extra-small" && size !== "small";
     const iconSize = size === "extra-large" ? 32 : 24;
+    const fitsIcon = size !== "extra-small" && size !== "small";
 
-    const trackGap = 16;
-    const dimension = orientation === "horizontal" ? width : height;
-    const safeThumbValue =
-        1 - (dimension - (iconSize + trackGap / 2)) / dimension;
+    const placeIcon = ({
+        state,
+        orientation,
+    }: Pick<SliderRenderProps, "state" | "orientation">) => {
+        const thumbPercent = state.getThumbPercent(0);
+        const isMin = thumbPercent === 0 && minInsetIcon !== undefined;
+        if (!fitsIcon || !(isMin || insetIcon)) return undefined;
 
-    // Minimum track dimension required to render an icon without sticking to edges or colliding with the thumb
-    // (72px for medium/large, 88px for extra-large, including a trackGap / 2 edge offset).
-    const minSizeForIcon = 2 * (iconSize + trackGap / 2) + trackGap / 2;
+        const placement = getIconPlacement({
+            thumbPercent,
+            iconSize,
+            trackLength: orientation === "horizontal" ? width : height,
+        });
+        return placement && { ...placement, isMin };
+    };
 
     return (
-        <AriaSlider
+        <SliderBase
+            {...props}
+            variant="standard"
+            size={size}
             minValue={minValue}
             maxValue={maxValue}
             step={step}
-            orientation={orientation}
-            {...props}
-            className={composeRenderProps(props.className, (className) =>
-                clsx(SliderStyles, SliderColors, className)
-            )}
-        >
-            {({ orientation, state, isDisabled }) => {
-                const thumbValue = state.getThumbPercent(0);
-
-                let visibleIcon = insetIcon;
-                if (thumbValue === 0 && minInsetIcon) {
-                    visibleIcon = minInsetIcon;
-                }
-
-                if (dimension < minSizeForIcon) visibleIcon = undefined;
-
-                const canRenderIcon = sizeSupportsIcon && visibleIcon;
-                const safelyShowIcon = thumbValue > safeThumbValue;
+            thumbs={[{ label: thumbLabel, name }]}
+            trackContainerRef={ref}
+            renderTrack={({ orientation, state }) => {
+                const thumbPercent = state.getThumbPercent(0);
 
                 return (
                     <>
-                        {label && <Label>{label}</Label>}
+                        <div
+                            className={clsx(styles["active-track"])}
+                            data-orientation={orientation}
+                            style={{ flexGrow: thumbPercent }}
+                        />
 
                         <div
-                            className={clsx(TrackContainerStyles)}
+                            className={clsx(InactiveTrackStyles)}
                             data-orientation={orientation}
-                            ref={ref}
-                        >
-                            <SliderTrack
-                                className={clsx(
-                                    TrackStyles,
-                                    SliderSizeStyles(size)
-                                )}
-                            >
-                                <div
-                                    className={clsx(styles["visual-track"])}
-                                    data-orientation={orientation}
-                                >
-                                    <div
-                                        className={clsx(styles["active-track"])}
-                                        data-orientation={orientation}
-                                        style={{
-                                            flexGrow: thumbValue,
-                                        }}
-                                    />
-
-                                    <div
-                                        className={clsx(
-                                            styles["inactive-track"]
-                                        )}
-                                        style={{
-                                            flexGrow: 1 - thumbValue,
-                                        }}
-                                        data-orientation={orientation}
-                                    />
-                                </div>
-
-                                {/* active track icon */}
-                                {visibleIcon && (
-                                    <SliderIcon
-                                        icon={visibleIcon}
-                                        size={iconSize}
-                                        isDisabled={isDisabled}
-                                        sliderOrientation={orientation}
-                                        isVisible={
-                                            canRenderIcon && safelyShowIcon
-                                        }
-                                    />
-                                )}
-
-                                <SliderThumb
-                                    size={size}
-                                    orientation={orientation}
-                                    aria-label={thumbLabel}
-                                    outputRenderer={outputRenderer}
-                                >
-                                    {/* default icon */}
-                                    {visibleIcon && (
-                                        <SliderIcon
-                                            icon={visibleIcon}
-                                            size={iconSize}
-                                            isDisabled={isDisabled}
-                                            sliderOrientation={orientation}
-                                            isVisible={
-                                                canRenderIcon &&
-                                                !safelyShowIcon &&
-                                                (!minInsetIcon ||
-                                                    thumbValue > 0)
-                                            }
-                                            thumbIcon
-                                        />
-                                    )}
-
-                                    {/* min inset icon */}
-                                    {minInsetIcon && visibleIcon && (
-                                        <SliderIcon
-                                            icon={visibleIcon}
-                                            size={iconSize}
-                                            isDisabled={isDisabled}
-                                            sliderOrientation={orientation}
-                                            isVisible={
-                                                canRenderIcon &&
-                                                !safelyShowIcon &&
-                                                thumbValue === 0
-                                            }
-                                            thumbIcon
-                                        />
-                                    )}
-                                </SliderThumb>
-
-                                <SliderStops
-                                    minValue={minValue}
-                                    maxValue={maxValue}
-                                    step={step}
-                                    orientation={orientation}
-                                    showInBetweenSteps={showInBetweenSteps}
-                                    maxStops={maxStops}
-                                />
-                            </SliderTrack>
-                        </div>
+                            data-track="end"
+                            style={{ flexGrow: 1 - thumbPercent }}
+                        />
                     </>
                 );
             }}
-        </AriaSlider>
+            getCoveredRange={placeIcon}
+            renderTrackContent={(renderProps) =>
+                insetIcon && (
+                    <SliderIcon
+                        icon={insetIcon}
+                        size={iconSize}
+                        isDisabled={renderProps.isDisabled}
+                        sliderOrientation={renderProps.orientation}
+                        isVisible={placeIcon(renderProps)?.place === "track"}
+                    />
+                )
+            }
+            renderThumbContent={(renderProps) => {
+                const icon = placeIcon(renderProps);
+                const onThumb = icon?.place === "thumb";
+                const iconProps = {
+                    size: iconSize,
+                    isDisabled: renderProps.isDisabled,
+                    sliderOrientation: renderProps.orientation,
+                    thumbIcon: true,
+                };
+
+                return (
+                    <>
+                        {insetIcon && (
+                            <SliderIcon
+                                {...iconProps}
+                                icon={insetIcon}
+                                isVisible={onThumb && !icon.isMin}
+                            />
+                        )}
+
+                        {minInsetIcon && (
+                            <SliderIcon
+                                {...iconProps}
+                                icon={minInsetIcon}
+                                isVisible={onThumb && icon.isMin}
+                            />
+                        )}
+                    </>
+                );
+            }}
+        />
     );
 };

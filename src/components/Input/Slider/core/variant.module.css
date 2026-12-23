@@ -11,6 +11,11 @@
         display: flex;
         gap: var(--_range-gap);
 
+        /* no middle part, so the gap of both its sides is between the two */
+        &[data-variant="standard"] {
+            gap: var(--_track-gap);
+        }
+
         &[data-orientation="horizontal"] {
             inset-inline: var(--_orientation-inset);
         }

@@ -2,6 +2,13 @@
     .inactive-track {
         position: relative;
 
+        /* the way the inline axis runs */
+        --_direction: 1;
+
+        &:dir(rtl) {
+            --_direction: -1;
+        }
+
         &[data-orientation="horizontal"] {
             --_inline-size: var(--_range-gap-half);
             --_block-size: var(--_md-slider-track-size);
@@ -31,7 +38,7 @@
 
                     &::before {
                         inset-inline-end: 0;
-                        translate: 100%;
+                        translate: calc(100% * var(--_direction));
 
                         border-start-end-radius: var(
                             --_md-slider-track-inner-shape
@@ -43,7 +50,7 @@
 
                     &::after {
                         inset-inline-end: 0;
-                        translate: 50%;
+                        translate: calc(50% * var(--_direction));
                     }
                 }
 
@@ -77,7 +84,7 @@
 
                     &::before {
                         inset-inline-start: 0;
-                        translate: -100%;
+                        translate: calc(-100% * var(--_direction));
 
                         border-start-start-radius: var(
                             --_md-slider-track-inner-shape
@@ -89,7 +96,7 @@
 
                     &::after {
                         inset-inline-start: 0;
-                        translate: -50%;
+                        translate: calc(-50% * var(--_direction));
                     }
                 }
 

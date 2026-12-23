@@ -11,4 +11,9 @@ export interface CenteredSliderProps<T extends number>
      * Accessible label (`aria-label`) for the slider thumb.
      */
     thumbLabel?: string;
+
+    /**
+     * Name of the value in a form.
+     */
+    name?: string;
 }

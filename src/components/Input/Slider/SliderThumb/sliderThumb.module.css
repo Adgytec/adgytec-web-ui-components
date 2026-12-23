@@ -44,7 +44,7 @@
             --_thumb-block-size: var(--_md-slider-thumb-thickness);
             --_thumb-inline-size: var(--_md-slider-thumb-size);
 
-            inset-inline-start: 50%;
+            left: 50%;
         }
 
         inline-size: var(--_thumb-inline-size);
@@ -65,8 +65,48 @@
             transition: none;
         }
 
-        &[data-z-index-increase] {
-            z-index: 1;
+        /* two thumbs at the same value: each is pressed on its own side */
+        &[data-hit-area] {
+            pointer-events: none;
+        }
+
+        &[data-hit-area="start"]::after,
+        &[data-hit-area="end"]::after {
+            --_hit-area: var(--md-sys-layout-space-12);
+
+            content: "";
+            position: absolute;
+            pointer-events: auto;
+        }
+
+        &[data-orientation="horizontal"] {
+            &::after {
+                inset-block: 0;
+                inline-size: var(--_hit-area);
+            }
+
+            &[data-hit-area="start"]::after {
+                inset-inline-end: 50%;
+            }
+
+            &[data-hit-area="end"]::after {
+                inset-inline-start: 50%;
+            }
+        }
+
+        &[data-orientation="vertical"] {
+            &::after {
+                inset-inline: 0;
+                block-size: var(--_hit-area);
+            }
+
+            &[data-hit-area="start"]::after {
+                inset-block-start: 50%;
+            }
+
+            &[data-hit-area="end"]::after {
+                inset-block-end: 50%;
+            }
         }
 
         &[data-focus-visible]::before {

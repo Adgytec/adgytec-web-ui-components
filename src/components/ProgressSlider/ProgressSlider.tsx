@@ -1,7 +1,6 @@
 // visual inspiration from dux shell media player seeker
 
 import clsx from "clsx";
-import { type RefObject, useLayoutEffect, useRef } from "react";
 import { useLocale } from "react-aria";
 import { composeRenderProps, Slider, SliderTrack } from "react-aria-components";
 import { SineLinear } from "@/components/Wave";
@@ -54,26 +53,6 @@ function getBufferSegments(
             .filter((s) => (s.end - s.start) * L >= minLength)
     );
 }
-
-/**
- * Sets the value text of the thumb. React Aria makes it with a number format, which can't
- * say things such as "1 minute, 5 seconds", and takes no other.
- */
-const ThumbValueText = ({
-    inputRef,
-    value,
-    getValueText,
-}: {
-    inputRef: RefObject<HTMLInputElement | null>;
-    value: number;
-    getValueText: (value: number) => string;
-}) => {
-    useLayoutEffect(() => {
-        inputRef.current?.setAttribute("aria-valuetext", getValueText(value));
-    }, [inputRef, value, getValueText]);
-
-    return null;
-};
 
 /**
  * Expressive progress slider component inspired by modern media player seekers
@@ -130,7 +109,6 @@ export const ProgressSlider = <T extends number>({
     ...props
 }: ProgressSliderProps<T>) => {
     const { width, ref } = useWidth();
-    const inputRef = useRef<HTMLInputElement>(null);
     // Same source as the thumb's position, which is not the dir attribute
     const isRTL = useLocale().direction === "rtl";
     const useWaves = !isDisabled && wavy;
@@ -227,16 +205,8 @@ export const ProgressSlider = <T extends number>({
                             size="extra-small"
                             outputRenderer={null}
                             className={clsx(styles["thumb"])}
-                            inputRef={inputRef}
+                            getValueText={getValueText}
                         />
-
-                        {getValueText && (
-                            <ThumbValueText
-                                inputRef={inputRef}
-                                value={state.getThumbValue(0)}
-                                getValueText={getValueText}
-                            />
-                        )}
                     </SliderTrack>
                 );
             }}

@@ -29,6 +29,7 @@ export const RangeSliderPreview = () => {
                         {sizes.map((size) => (
                             <Fragment key={size}>
                                 <RangeSlider
+                                    aria-label={`${o} ${size}`}
                                     orientation={o}
                                     size={size}
                                     formatOptions={{
@@ -38,6 +39,7 @@ export const RangeSliderPreview = () => {
                                 />
 
                                 <RangeSlider
+                                    aria-label={`${o} ${size}`}
                                     orientation={o}
                                     size={size}
                                     step={10}
@@ -48,6 +50,7 @@ export const RangeSliderPreview = () => {
                                 />
 
                                 <RangeSlider
+                                    aria-label={`${o} ${size}`}
                                     isDisabled
                                     orientation={o}
                                     step={5}

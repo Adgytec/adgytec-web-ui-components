@@ -28,33 +28,38 @@ All components extend [React Aria Components Slider](https://react-spectrum.adob
 
 ### Common Props
 
-| Prop                 | Type                                                               | Default   | Description                                                                                                                                                                                                 |
-| -------------------- | ------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`              | `ReactNode`                                                        | —         | The label for the slider.                                                                                                                                                                                   |
-| `size`               | `"extra-small" \| "small" \| "medium" \| "large" \| "extra-large"` | `"small"` | The thickness of the track and size of the thumb.                                                                                                                                                           |
-| `showInBetweenSteps` | `boolean`                                                          | `true`    | Whether to display indicators for each step.                                                                                                                                                                |
-| `maxStops`           | `number`                                                           | 10        | Maximum number of step indicators to show (prevents overcrowding).                                                                                                                                          |
-| `outputRenderer`     | `OutputRenderer`                                                   | —         | Custom renderer or node for the floating value bubble badge. Accepts a render function `({ state, thumbIndex }) => ReactNode`, a static `ReactNode`, or explicit `null` to hide the output bubble entirely. |
+| Prop                 | Type                                                               | Default   | Description                                                                                                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`              | `ReactNode`                                                        | —         | The label for the slider.                                                                                                                                                                                                             |
+| `size`               | `"extra-small" \| "small" \| "medium" \| "large" \| "extra-large"` | `"small"` | The thickness of the track and size of the thumb.                                                                                                                                                                                     |
+| `showInBetweenSteps` | `boolean`                                                          | `true`    | Whether to display indicators for each step.                                                                                                                                                                                          |
+| `maxStops`           | `number`                                                           | `11`      | Maximum number of step indicators. With more steps, only the first and last are shown.                                                                                                                                                |
+| `outputRenderer`     | `OutputRenderer`                                                   | —         | Custom content of the value bubble: a render function `({ state, thumbIndex }) => ReactNode`, a `ReactNode`, or `null` to hide it. Text is put in the bubble. An element is rendered as it is, so wrap its content in `SliderOutput`. |
+| `getValueText`       | `(value: number, thumbIndex: number) => string`                    | —         | Text of a value, shown in the bubble and read by screen readers. Without it, `formatOptions` applies.                                                                                                                                 |
 
 ### `Slider` Specific Props
 
 | Prop           | Type         | Description                                                                                                                                                                                                                                |
 | -------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`         | `string`     | Name of the value in a form.                                                                                                                                                                                                               |
 | `thumbLabel`   | `string`     | Accessibility label for the thumb.                                                                                                                                                                                                         |
 | `insetIcon`    | `LucideIcon` | An icon displayed within the track (supports `medium`, `large`, and `extra-large` sizes). Dynamically transitions to the thumb handle when space is constrained. Automatically hidden if track dimension < `minSizeForIcon` (72px / 88px). |
 | `minInsetIcon` | `LucideIcon` | An alternative icon displayed when the slider is at its minimum value (e.g. a muted icon for a volume control). Automatically hidden if track dimension < `minSizeForIcon` (72px / 88px).                                                  |
 
 ### `RangeSlider` Specific Props
 
-| Prop          | Type               | Description                                        |
-| ------------- | ------------------ | -------------------------------------------------- |
-| `thumbLabels` | `[string, string]` | Accessibility labels for the start and end thumbs. |
+| Prop          | Type               | Description                                                                                                                                    |
+| ------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `thumbLabels` | `[string, string]` | Accessibility labels for the start and end thumbs, read with the label of the slider. Defaults to `["Start", "End"]`, so pass translated ones. |
+| `startName`   | `string`           | Name of the start value in a form.                                                                                                             |
+| `endName`     | `string`           | Name of the end value in a form.                                                                                                               |
 
 ### `CenteredSlider` Specific Props
 
 | Prop         | Type     | Description                        |
 | ------------ | -------- | ---------------------------------- |
 | `thumbLabel` | `string` | Accessibility label for the thumb. |
+| `name`       | `string` | Name of the value in a form.       |
 
 ## Layout & Sizing
 
@@ -132,19 +137,27 @@ import { Slider } from "@adgytec/web-ui-components";
 <Slider label="Volume" defaultValue={50} outputRenderer={null} />;
 ```
 
-### Custom Output Formatting
+### Custom Value Text
 
-Pass a render function to customize the value displayed inside the thumb tooltip:
+Pass `getValueText` to say something other than a formatted number. It is shown in the bubble and read by screen readers:
 
 ```tsx
-import { Slider, SliderOutput } from "@adgytec/web-ui-components";
+import { Slider } from "@adgytec/web-ui-components";
 
 <Slider
     label="Volume"
     defaultValue={50}
-    outputRenderer={({ state, thumbIndex }) => (
-        <SliderOutput>{state.getThumbValueLabel(thumbIndex)}%</SliderOutput>
-    )}
+    getValueText={(value) => (value < 50 ? "Quiet" : "Loud")}
+/>;
+```
+
+To change only what the bubble shows, use `outputRenderer`. Screen readers still get the text of `getValueText` or `formatOptions`:
+
+```tsx
+<Slider
+    label="Volume"
+    defaultValue={50}
+    outputRenderer={({ state, thumbIndex }) => `${state.values[thumbIndex]} dB`}
 />;
 ```
 

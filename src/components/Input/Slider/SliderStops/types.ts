@@ -35,6 +35,18 @@ export type SliderStopsProps = {
      * Maximum number of step ticks to render before reverting to min/max only.
      */
     maxStops?: number;
+    /**
+     * The part of the track that something covers, such as an icon. Its stops are hidden.
+     */
+    coveredRange?: CoveredRange;
+};
+
+/**
+ * A part of the slider track, as offsets (0 to 1) along it.
+ */
+export type CoveredRange = {
+    start: number;
+    end: number;
 };
 
 /**
@@ -55,5 +67,5 @@ export type Stop = {
  * Function signature for generating the list of tick stops along a slider track.
  */
 export type CalculateStops = (
-    values: Omit<SliderStopsProps, "orientation" | "thumbCount">
+    values: Omit<SliderStopsProps, "orientation" | "coveredRange">
 ) => Stop[];

@@ -36,6 +36,7 @@ export const SliderStops: React.FC<SliderStopsProps> = ({
     step,
     showInBetweenSteps,
     maxStops,
+    coveredRange,
 }) => {
     const stops = useMemo(() => {
         const stops = calcStops({
@@ -59,7 +60,7 @@ export const SliderStops: React.FC<SliderStopsProps> = ({
     const firstThumbValue = sliderState.getThumbValue(0);
     const secondThumbValue = sliderState.getThumbValue(1) ?? NaN;
 
-    const shouldHideActive = stops.length === 2;
+    const shouldHideActive = stops.length <= 2;
 
     return (
         <div
@@ -82,7 +83,12 @@ export const SliderStops: React.FC<SliderStopsProps> = ({
                     stopValue,
                 });
 
-                const hide = shouldHide({ slider, midValue, stopValue });
+                const covered =
+                    coveredRange !== undefined &&
+                    percent >= coveredRange.start &&
+                    percent <= coveredRange.end;
+                const hide =
+                    covered || shouldHide({ slider, midValue, stopValue });
 
                 const style =
                     orientation === "horizontal"
