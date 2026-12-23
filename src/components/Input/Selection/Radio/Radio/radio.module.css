@@ -60,7 +60,7 @@
             --_md-radio-selected-state-layer-color
         );
         --_md-radio-pressed-selected-state-layer-color: var(
-            --md-radio-state-layer-color
+            --_md-radio-state-layer-color
         );
 
         --_state-layer-opacity: 0;
@@ -81,6 +81,10 @@
         }
 
         &[data-disabled] {
+            color: rgb(
+                from currentColor r g b /
+                var(--md-sys-state-disabled-content)
+            );
             cursor: default;
         }
 
@@ -123,6 +127,7 @@
 
         position: relative;
 
+        flex-shrink: 0;
         inline-size: var(--_md-radio-size);
         aspect-ratio: 1 / 1;
         border-radius: var(--md-sys-shape-corner-radius-full);
@@ -182,7 +187,7 @@
 
         position: absolute;
         inset-block-start: 50%;
-        inset-inline-start: 50%;
+        left: 50%;
         transform: translate(-50%, -50%);
 
         inline-size: var(--_md-radio-state-layer-size);
@@ -209,7 +214,7 @@
         inline-size: var(--_md-radio-icon-size);
         aspect-ratio: 1 / 1;
 
-        inset-inline-start: 50%;
+        left: 50%;
         inset-block-start: 50%;
         translate: -50% -50%;
 

@@ -35,15 +35,14 @@ Extends [React Aria Components RadioField](https://react-spectrum.adobe.com/reac
 
 ### `RadioGroup`
 
-Extends [React Aria Components RadioGroup](https://react-spectrum.adobe.com/react-aria/RadioGroup.html) (omitting `children` and `orientation`) and [`CoreInputProps`](../core/types.ts). Accepts all standard group props (e.g., `value`, `defaultValue`, `onChange`, `name`, `isDisabled`, `isReadOnly`, `isRequired`, `isInvalid`).
+Extends [React Aria Components RadioGroup](https://react-spectrum.adobe.com/react-aria/RadioGroup.html) (omitting `children` and `orientation`) and [`CoreSelectionGroupProps`](../core/selection.ts). Accepts all standard group props (e.g., `value`, `defaultValue`, `onChange`, `name`, `isDisabled`, `isReadOnly`, `isRequired`, `isInvalid`).
 
-| Prop                       | Type                                                | Default | Description                                                                                   |
-| -------------------------- | --------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| `label`                    | `ReactNode`                                         | —       | The primary label displayed above the radio group.                                            |
-| `description`              | `ReactNode`                                         | —       | Secondary helper text displayed below the group.                                              |
-| `errorMessage`             | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —       | Error message displayed when validation fails or `isInvalid` is true.                         |
-| `labelPlacement`           | `"start" \| "end"`                                  | `"end"` | Default label placement applied to all child `Radio` items in the group.                      |
-| `showDescriptionOnInvalid` | `boolean`                                           | `false` | When `true`, preserves helper description display even when the group is in an invalid state. |
+| Prop             | Type                                                | Default | Description                                                              |
+| ---------------- | --------------------------------------------------- | ------- | ------------------------------------------------------------------------ |
+| `label`          | `ReactNode`                                         | —       | The primary label displayed above the radio group.                       |
+| `description`    | `ReactNode`                                         | —       | Secondary helper text displayed below the group.                         |
+| `errorMessage`   | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —       | Error message displayed when validation fails or `isInvalid` is true.    |
+| `labelPlacement` | `"start" \| "end"`                                  | `"end"` | Default label placement applied to all child `Radio` items in the group. |
 
 ---
 

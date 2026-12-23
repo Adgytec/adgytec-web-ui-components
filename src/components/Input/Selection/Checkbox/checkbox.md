@@ -35,15 +35,14 @@ Extends [React Aria Components CheckboxField](https://react-spectrum.adobe.com/r
 
 ### `CheckboxGroup`
 
-Extends [React Aria Components CheckboxGroup](https://react-spectrum.adobe.com/react-aria/CheckboxGroup.html) (omitting `children`) and [`CoreInputProps`](../core/types.ts). Accepts all standard group props (e.g., `value`, `defaultValue`, `onChange`, `name`, `isDisabled`, `isReadOnly`, `isRequired`, `isInvalid`).
+Extends [React Aria Components CheckboxGroup](https://react-spectrum.adobe.com/react-aria/CheckboxGroup.html) (omitting `children`) and [`CoreSelectionGroupProps`](../core/selection.ts). Accepts all standard group props (e.g., `value`, `defaultValue`, `onChange`, `name`, `isDisabled`, `isReadOnly`, `isRequired`, `isInvalid`).
 
-| Prop                       | Type                                                | Default | Description                                                                                   |
-| -------------------------- | --------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| `label`                    | `ReactNode`                                         | —       | The primary label displayed above the checkbox group.                                         |
-| `description`              | `ReactNode`                                         | —       | Secondary helper text displayed below the group.                                              |
-| `errorMessage`             | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —       | Error message displayed when validation fails or `isInvalid` is true.                         |
-| `labelPlacement`           | `"start" \| "end"`                                  | `"end"` | Default label placement applied to all child `Checkbox` items in the group.                   |
-| `showDescriptionOnInvalid` | `boolean`                                           | `false` | When `true`, preserves helper description display even when the group is in an invalid state. |
+| Prop             | Type                                                | Default | Description                                                                 |
+| ---------------- | --------------------------------------------------- | ------- | --------------------------------------------------------------------------- |
+| `label`          | `ReactNode`                                         | —       | The primary label displayed above the checkbox group.                       |
+| `description`    | `ReactNode`                                         | —       | Secondary helper text displayed below the group.                            |
+| `errorMessage`   | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —       | Error message displayed when validation fails or `isInvalid` is true.       |
+| `labelPlacement` | `"start" \| "end"`                                  | `"end"` | Default label placement applied to all child `Checkbox` items in the group. |
 
 ---
 

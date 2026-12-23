@@ -7,6 +7,7 @@ import {
 } from "react-aria-components";
 import { typography } from "@/utils";
 import { TapTarget } from "@/utils/tapTarget";
+import { getStateDataAttrs } from "../../core";
 import { RadioGroupContext } from "../core";
 import styles from "./radio.module.css";
 import type { RadioProps } from "./types";
@@ -42,26 +43,8 @@ export const Radio: React.FC<RadioProps> = ({ labelPlacement, ...props }) => {
                         className={clsx(styles["radio"], typography.labelLarge)}
                     >
                         {(buttonRenderProps) => {
-                            const {
-                                isSelected,
-                                isHovered,
-                                isDisabled,
-                                isFocused,
-                                isFocusVisible,
-                                isPressed,
-                                isInvalid,
-                            } = buttonRenderProps;
-
-                            const dataAttrs = {
-                                "data-selected": isSelected || undefined,
-                                "data-hovered": isHovered || undefined,
-                                "data-disabled": isDisabled || undefined,
-                                "data-focused": isFocused || undefined,
-                                "data-focus-visible":
-                                    isFocusVisible || undefined,
-                                "data-pressed": isPressed || undefined,
-                                "data-invalid": isInvalid || undefined,
-                            };
+                            const dataAttrs =
+                                getStateDataAttrs(buttonRenderProps);
 
                             return (
                                 <>

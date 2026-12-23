@@ -149,6 +149,7 @@
 
         position: relative;
 
+        flex-shrink: 0;
         inline-size: var(--_md-checkbox-container-size);
         aspect-ratio: 1;
         border-radius: var(--_md-checkbox-container-shape);
@@ -219,7 +220,7 @@
         content: "";
 
         position: absolute;
-        inset-inline-start: 50%;
+        left: 50%;
         inset-block-start: 50%;
         transform: translate(-50%, -50%);
 
@@ -255,7 +256,7 @@
     .svg {
         position: absolute;
         inset-block-start: 50%;
-        inset-inline-start: 50%;
+        left: 50%;
         transform: translate(-50%, -50%);
 
         width: calc(12 * var(--dp, 1px));

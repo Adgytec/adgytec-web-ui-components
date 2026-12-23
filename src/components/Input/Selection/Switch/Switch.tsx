@@ -8,6 +8,7 @@ import {
 } from "react-aria-components";
 import { Icon } from "@/components/Icon";
 import { TapTarget, typography } from "@/utils";
+import { getStateDataAttrs } from "../core";
 import styles from "./switch.module.css";
 import type { SwitchProps } from "./types";
 
@@ -63,15 +64,7 @@ export const Switch: React.FC<SwitchProps> = ({
                         )}
                     >
                         {(buttonRenderProps) => {
-                            const {
-                                isSelected,
-                                isHovered,
-                                isDisabled,
-                                isFocused,
-                                isFocusVisible,
-                                isPressed,
-                                isReadOnly,
-                            } = buttonRenderProps;
+                            const { isSelected } = buttonRenderProps;
 
                             let iconValue: LucideIcon | undefined;
                             if (icon !== "none" && isSelected) {
@@ -83,14 +76,7 @@ export const Switch: React.FC<SwitchProps> = ({
                             }
 
                             const dataAttrs = {
-                                "data-selected": isSelected || undefined,
-                                "data-hovered": isHovered || undefined,
-                                "data-disabled": isDisabled || undefined,
-                                "data-focused": isFocused || undefined,
-                                "data-focus-visible":
-                                    isFocusVisible || undefined,
-                                "data-pressed": isPressed || undefined,
-                                "data-readonly": isReadOnly || undefined,
+                                ...getStateDataAttrs(buttonRenderProps),
                                 "data-icon": iconValue ? true : undefined,
                             };
 

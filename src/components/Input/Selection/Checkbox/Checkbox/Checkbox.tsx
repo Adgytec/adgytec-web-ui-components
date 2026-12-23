@@ -7,6 +7,7 @@ import {
 } from "react-aria-components";
 import { typography } from "@/utils";
 import { TapTarget } from "@/utils/tapTarget";
+import { getStateDataAttrs } from "../../core";
 import { CheckboxGroupContext } from "../core";
 import styles from "./checkbox.module.css";
 import type { CheckboxProps } from "./types";
@@ -58,26 +59,11 @@ export const Checkbox: React.FC<CheckboxProps> = ({
                         )}
                     >
                         {(buttonRenderProps) => {
-                            const {
-                                isSelected,
-                                isHovered,
-                                isDisabled,
-                                isFocused,
-                                isFocusVisible,
-                                isPressed,
-                                isInvalid,
-                                isIndeterminate,
-                            } = buttonRenderProps;
+                            const { isSelected, isIndeterminate } =
+                                buttonRenderProps;
 
                             const dataAttrs = {
-                                "data-selected": isSelected || undefined,
-                                "data-hovered": isHovered || undefined,
-                                "data-disabled": isDisabled || undefined,
-                                "data-focused": isFocused || undefined,
-                                "data-focus-visible":
-                                    isFocusVisible || undefined,
-                                "data-pressed": isPressed || undefined,
-                                "data-invalid": isInvalid || undefined,
+                                ...getStateDataAttrs(buttonRenderProps),
                                 "data-indeterminate":
                                     isIndeterminate || undefined,
                                 "data-filled":

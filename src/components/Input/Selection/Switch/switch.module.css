@@ -20,6 +20,13 @@
 
 @layer adgytec.comps {
     .switch {
+        /* for the position of the handle, as translate is not logical */
+        --_direction: 1;
+
+        &:dir(rtl) {
+            --_direction: -1;
+        }
+
         /* switch tokens */
         /* handle tokens */
         --_md-switch-handle-color: var(
@@ -166,7 +173,7 @@
         /* handle style */
         position: absolute;
         inset-block-start: 50%;
-        translate: var(--_handle-x) -50%;
+        translate: calc(var(--_handle-x) * var(--_direction)) -50%;
 
         inline-size: var(--_handle-size);
         aspect-ratio: 1 / 1;
@@ -206,7 +213,7 @@
 
         &[data-pressed] {
             --_handle-size: var(--_md-switch-pressed-handle-size);
-            --_handle-x: 0;
+            --_handle-x: 0px;
 
             &[data-selected] {
                 --_handle-x: calc(20 * var(--dp, 1px));
@@ -260,7 +267,7 @@
 
         position: absolute;
         inset-block-start: 50%;
-        inset-inline-start: 50%;
+        left: 50%;
         transform: translate(-50%, -50%);
 
         inline-size: var(--_state-size);
