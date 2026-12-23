@@ -1,0 +1,6 @@
+@layer adgytec.comps {
+    /* a colour is written left to right, but stays at the start of the field */
+    :dir(rtl) > .input {
+        text-align: right;
+    }
+}

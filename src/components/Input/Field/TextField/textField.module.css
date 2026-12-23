@@ -6,21 +6,12 @@
         inline-size: 100%;
     }
 
+    /* only there to have an id */
+    .infix {
+        display: contents;
+    }
+
     .input {
         inline-size: 100%;
-    }
-
-    .supporting-group {
-        display: flex;
-        gap: var(--md-sys-layout-space-16);
-
-        align-items: start;
-        justify-content: space-between;
-
-        inline-size: 100%;
-    }
-
-    .character-count {
-        margin-inline-start: auto;
     }
 }

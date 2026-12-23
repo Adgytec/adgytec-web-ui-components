@@ -1,12 +1,12 @@
 import clsx from "clsx";
-import { useObjectRef } from "react-aria";
+import { useId, useObjectRef } from "react-aria";
 import {
     TextField as AriaTextField,
     composeRenderProps,
     Input,
 } from "react-aria-components";
 import {
-    CharacterCount,
+    addCharacterCount,
     Field,
     FieldAutoSizeStyles,
     FieldEditorColorStyles,
@@ -76,6 +76,8 @@ export const TextField: React.FC<TextFieldProps> = ({
     ...props
 }) => {
     const ref = useObjectRef(inputRef);
+    const prefixId = useId();
+    const suffixId = useId();
 
     const { currentValue, setValue } = useControllableState({
         value,
@@ -89,6 +91,15 @@ export const TextField: React.FC<TextFieldProps> = ({
             className={composeRenderProps(props.className, (className) =>
                 clsx(FieldAutoSizeStyles, className)
             )}
+            aria-describedby={
+                [
+                    prefix && prefixId,
+                    suffix && suffixId,
+                    props["aria-describedby"],
+                ]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+            }
             maxLength={maxLength}
             value={currentValue}
             onChange={setValue}
@@ -96,49 +107,12 @@ export const TextField: React.FC<TextFieldProps> = ({
             {({ isInvalid, isDisabled }) => (
                 <FieldGroup
                     label={label}
-                    description={
-                        showCharacterCount ? (
-                            <span className={clsx(styles["supporting-group"])}>
-                                {description && <span>{description}</span>}
-
-                                <CharacterCount
-                                    className={clsx(styles["character-count"])}
-                                    count={currentValue.length}
-                                    maxLength={maxLength}
-                                />
-                            </span>
-                        ) : (
-                            description
-                        )
-                    }
-                    errorMessage={
-                        showCharacterCount
-                            ? (validation) => (
-                                  <span
-                                      className={clsx(
-                                          styles["supporting-group"]
-                                      )}
-                                  >
-                                      {errorMessage && (
-                                          <span>
-                                              {typeof errorMessage ===
-                                              "function"
-                                                  ? errorMessage(validation)
-                                                  : errorMessage}
-                                          </span>
-                                      )}
-
-                                      <CharacterCount
-                                          className={clsx(
-                                              styles["character-count"]
-                                          )}
-                                          count={currentValue.length}
-                                          maxLength={maxLength}
-                                      />
-                                  </span>
-                              )
-                            : errorMessage
-                    }
+                    {...(showCharacterCount
+                        ? addCharacterCount(
+                              { description, errorMessage },
+                              { count: currentValue.length, maxLength }
+                          )
+                        : { description, errorMessage })}
                     hasLeading={leading ? true : undefined}
                     hasTrailing={trailing ? true : undefined}
                     isInvalid={isInvalid}
@@ -158,7 +132,14 @@ export const TextField: React.FC<TextFieldProps> = ({
                                 FieldTypography
                             )}
                         >
-                            {prefix}
+                            {prefix && (
+                                <span
+                                    id={prefixId}
+                                    className={clsx(styles["infix"])}
+                                >
+                                    {prefix}
+                                </span>
+                            )}
 
                             <Input
                                 dir={editorDir}
@@ -172,7 +153,14 @@ export const TextField: React.FC<TextFieldProps> = ({
                                 ref={ref}
                             />
 
-                            {suffix}
+                            {suffix && (
+                                <span
+                                    id={suffixId}
+                                    className={clsx(styles["infix"])}
+                                >
+                                    {suffix}
+                                </span>
+                            )}
                         </span>
                     </Field>
                 </FieldGroup>

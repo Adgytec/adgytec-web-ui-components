@@ -1,5 +1,8 @@
 import type { DateValue } from "react-aria";
-import { DateField as AriaDateField } from "react-aria-components";
+import {
+    DateField as AriaDateField,
+    GroupContext,
+} from "react-aria-components";
 import { DateInput, DateSegment, Field, FieldGroup } from "../Field";
 import type { DateFieldProps } from "./types";
 
@@ -64,9 +67,18 @@ export const DateField = <T extends DateValue>({
                         isInvalid={isInvalid}
                         isDisabled={isDisabled}
                     >
-                        <DateInput ref={dateInputRef}>
-                            {(segment) => <DateSegment segment={segment} />}
-                        </DateInput>
+                        {/* the field is the labelled group, and has the same id */}
+                        <GroupContext
+                            value={{
+                                role: "presentation",
+                                isInvalid,
+                                isDisabled,
+                            }}
+                        >
+                            <DateInput ref={dateInputRef}>
+                                {(segment) => <DateSegment segment={segment} />}
+                            </DateInput>
+                        </GroupContext>
                     </Field>
                 </FieldGroup>
             )}

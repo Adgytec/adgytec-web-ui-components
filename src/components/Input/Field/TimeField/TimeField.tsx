@@ -1,5 +1,8 @@
 import type { TimeValue } from "react-aria";
-import { TimeField as AriaTimeField } from "react-aria-components";
+import {
+    TimeField as AriaTimeField,
+    GroupContext,
+} from "react-aria-components";
 import { DateInput, DateSegment, Field, FieldGroup } from "../Field";
 import type { TimeFieldProps } from "./types";
 
@@ -64,9 +67,18 @@ export const TimeField = <T extends TimeValue>({
                         isInvalid={isInvalid}
                         isDisabled={isDisabled}
                     >
-                        <DateInput ref={dateInputRef}>
-                            {(segment) => <DateSegment segment={segment} />}
-                        </DateInput>
+                        {/* the field is the labelled group, and has the same id */}
+                        <GroupContext
+                            value={{
+                                role: "presentation",
+                                isInvalid,
+                                isDisabled,
+                            }}
+                        >
+                            <DateInput ref={dateInputRef}>
+                                {(segment) => <DateSegment segment={segment} />}
+                            </DateInput>
+                        </GroupContext>
                     </Field>
                 </FieldGroup>
             )}

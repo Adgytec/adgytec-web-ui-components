@@ -1,5 +1,6 @@
 import { clsx } from "clsx";
 import { Search, X } from "lucide-react";
+import { useObjectRef } from "react-aria";
 import {
     SearchField as AriaSearchField,
     composeRenderProps,
@@ -8,6 +9,7 @@ import {
 import { IconButton } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { typography } from "@/utils";
+import { focusOnPointerDown } from "../Field";
 import styles from "./searchField.module.css";
 import type { SearchFieldProps } from "./types";
 
@@ -32,8 +34,13 @@ export const SearchField: React.FC<SearchFieldProps> = ({
     inputRef,
     ...props
 }) => {
+    const ref = useObjectRef(inputRef);
+
     return (
         <AriaSearchField
+            // there is no visible label
+            aria-label={props["aria-labelledby"] ? undefined : placeholder}
+            onPointerDown={focusOnPointerDown(ref)}
             {...props}
             className={composeRenderProps(props.className, (className) =>
                 clsx(styles["search-field"], className)
@@ -44,7 +51,7 @@ export const SearchField: React.FC<SearchFieldProps> = ({
                     <Icon icon={Search} size={24} data-search-icon />
 
                     <Input
-                        ref={inputRef}
+                        ref={ref}
                         className={clsx(styles["input"], typography.bodyLarge)}
                         placeholder={placeholder}
                     />

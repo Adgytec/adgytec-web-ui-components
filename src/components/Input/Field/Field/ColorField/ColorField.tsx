@@ -14,6 +14,7 @@ import {
 } from "../core";
 import { Field } from "../Field";
 import { FieldGroup } from "../FieldGroup";
+import styles from "./colorField.module.css";
 import type { ColorFieldProps } from "./types";
 
 /**
@@ -93,11 +94,13 @@ export const ColorField: React.FC<ColorFieldProps> = ({
                         isDisabled={isDisabled}
                     >
                         <Input
+                            dir="ltr"
                             placeholder={placeholder}
                             className={clsx(
                                 UnsetFieldStyles,
                                 FieldEditorColorStyles,
-                                FieldTypography
+                                FieldTypography,
+                                styles["input"]
                             )}
                             ref={ref}
                         />

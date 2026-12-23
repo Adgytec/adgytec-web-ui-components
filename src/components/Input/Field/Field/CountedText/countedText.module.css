@@ -1,0 +1,15 @@
+@layer adgytec.comps {
+    .counted-text {
+        display: flex;
+        gap: var(--md-sys-layout-space-16);
+
+        align-items: start;
+        justify-content: space-between;
+
+        inline-size: 100%;
+    }
+
+    .count {
+        margin-inline-start: auto;
+    }
+}

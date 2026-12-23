@@ -6,7 +6,7 @@ import {
     TextField,
 } from "react-aria-components";
 import {
-    CharacterCount,
+    addCharacterCount,
     Field,
     FieldAutoSizeStyles,
     FieldEditorColorStyles,
@@ -91,49 +91,12 @@ export const TextAreaField: React.FC<TextAreaFieldProps> = ({
             {({ isInvalid, isDisabled }) => (
                 <FieldGroup
                     label={label}
-                    description={
-                        showCharacterCount ? (
-                            <span className={clsx(styles["supporting-group"])}>
-                                {description && <span>{description}</span>}
-
-                                <CharacterCount
-                                    className={clsx(styles["character-count"])}
-                                    count={currentValue.length}
-                                    maxLength={maxLength}
-                                />
-                            </span>
-                        ) : (
-                            description
-                        )
-                    }
-                    errorMessage={
-                        showCharacterCount
-                            ? (validation) => (
-                                  <span
-                                      className={clsx(
-                                          styles["supporting-group"]
-                                      )}
-                                  >
-                                      {errorMessage && (
-                                          <span>
-                                              {typeof errorMessage ===
-                                              "function"
-                                                  ? errorMessage(validation)
-                                                  : errorMessage}
-                                          </span>
-                                      )}
-
-                                      <CharacterCount
-                                          className={clsx(
-                                              styles["character-count"]
-                                          )}
-                                          count={currentValue.length}
-                                          maxLength={maxLength}
-                                      />
-                                  </span>
-                              )
-                            : errorMessage
-                    }
+                    {...(showCharacterCount
+                        ? addCharacterCount(
+                              { description, errorMessage },
+                              { count: currentValue.length, maxLength }
+                          )
+                        : { description, errorMessage })}
                     isInvalid={isInvalid}
                     isDisabled={isDisabled}
                 >

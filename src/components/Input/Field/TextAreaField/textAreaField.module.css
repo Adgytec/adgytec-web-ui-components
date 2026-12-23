@@ -7,20 +7,6 @@
 * configurable tokens end */
 
 @layer adgytec.comps {
-    .supporting-group {
-        display: flex;
-        gap: var(--md-sys-layout-space-16);
-
-        align-items: start;
-        justify-content: space-between;
-
-        inline-size: 100%;
-    }
-
-    .character-count {
-        margin-inline-start: auto;
-    }
-
     .textarea {
         --_md-text-area-max-block-size: var(
             --md-text-area-max-block-size,
