@@ -3,7 +3,7 @@ import { typography } from "../../utils/typography";
 
 export const CalendarPreview = () => {
     return (
-        <div className="items-grid" data-calendar>
+        <div className="items-grid" data-calendar-preview>
             <div>
                 <h3 className={typography.titleLargeEmphasized}>Standard</h3>
 

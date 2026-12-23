@@ -141,7 +141,7 @@
     scrollbar-width: none;
 }
 
-[data-calendar] > div {
+[data-calendar-preview] > div {
     display: grid;
     gap: var(--md-sys-layout-space-16);
 
