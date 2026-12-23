@@ -27,6 +27,7 @@ type WebkitVideo = HTMLVideoElement & {
  * the element's `controls` attribute, consumers should not set `controls` themselves.
  *
  * @param ref - Ref object pointing to the HTML `<video>` element.
+ * @param element - The element the ref points at, when it can change, see {@link useHTMLMediaPlayback}.
  * @returns Unified {@link VideoPlayback} state, media actions, and fullscreen helpers.
  *
  * @example
@@ -47,16 +48,17 @@ type WebkitVideo = HTMLVideoElement & {
  * ```
  */
 export function useHTMLVideoPlayback(
-    ref: RefObject<HTMLVideoElement | null>
+    ref: RefObject<HTMLVideoElement | null>,
+    element?: HTMLVideoElement | null
 ): VideoPlayback {
-    const media = useHTMLMediaPlayback(ref);
+    const media = useHTMLMediaPlayback(ref, element);
 
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [canFullscreen, setCanFullscreen] = useState(false);
 
     // Fullscreen availability + state sync
     useEffect(() => {
-        const video = ref.current as WebkitVideo | null;
+        const video = (element ?? ref.current) as WebkitVideo | null;
         if (!video) return;
 
         const hasStandard =
@@ -93,7 +95,7 @@ export function useHTMLVideoPlayback(
             video.removeEventListener("webkitbeginfullscreen", onNativeBegin);
             video.removeEventListener("webkitendfullscreen", onNativeEnd);
         };
-    }, [ref]);
+    }, [ref, element]);
 
     const enterFullscreen = useCallback(async () => {
         const video = ref.current as WebkitVideo | null;

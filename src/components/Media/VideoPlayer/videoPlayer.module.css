@@ -106,6 +106,11 @@
 
         &[data-playing]:not(:hover, :focus-within) {
             opacity: 0.25;
+
+            /* touch has no hover to bring it back */
+            @media (hover: none) {
+                opacity: 1;
+            }
         }
     }
 
@@ -124,12 +129,6 @@
         position: relative;
 
         display: grid;
-        gap: var(--md-sys-layout-space-16);
-    }
-
-    .seeker {
-        display: flex;
-        align-items: center;
         gap: var(--md-sys-layout-space-16);
     }
 

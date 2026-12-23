@@ -1,6 +1,7 @@
 export * from "./AudioPlayer";
 export * from "./core";
 export * from "./Duration";
+export * from "./MediaError";
 export * from "./MediaSettingsButton";
 export * from "./PlaybackRateButton";
 export * from "./PlayPauseButton";

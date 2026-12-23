@@ -70,5 +70,10 @@
         inset-inline-start: 0;
         inset-block-start: 50%;
         translate: 0 -50%;
+
+        /* the wave is drawn from the left */
+        &[data-rtl] {
+            scale: -1 1;
+        }
     }
 }

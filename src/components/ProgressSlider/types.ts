@@ -64,6 +64,12 @@ export interface ProgressSliderProps<T extends number>
      * @default []
      */
     bufferedRanges?: ReadonlyArray<BufferRange>;
+
+    /**
+     * Returns what screen readers say for a value, such as `"1 minute, 5 seconds"`.
+     * Without it, the value is formatted with `formatOptions`.
+     */
+    getValueText?: (value: number) => string;
 }
 
 const BASE_AMPLITUDE = 3;

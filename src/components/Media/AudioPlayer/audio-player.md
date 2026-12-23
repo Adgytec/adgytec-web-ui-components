@@ -59,14 +59,20 @@ See [`MediaControlLabels`](../media.md#mediacontrollabels) for all fields. `Audi
 
 When the `AudioPlayer` container has focus, the following keyboard shortcuts are available:
 
-| Key               | Action                                           |
-| ----------------- | ------------------------------------------------ |
-| `Space` / `Enter` | Toggle play / pause (or retry loading on error). |
-| `ArrowRight`      | Seek forward by 5 seconds (`currentTime + 5`).   |
-| `ArrowLeft`       | Seek backward by 5 seconds (`currentTime - 5`).  |
-| `ArrowUp`         | Increase volume by `0.01` (`volume + 0.01`).     |
-| `ArrowDown`       | Decrease volume by `0.01` (`volume - 0.01`).     |
-| `m`               | Toggle mute / unmute.                            |
+| Key               | Action                                                            |
+| ----------------- | ----------------------------------------------------------------- |
+| `Space` / `Enter` | Toggle play / pause (or retry loading on error).                  |
+| `ArrowRight`      | Seek forward by 5 seconds, or 1 second for media under a minute.  |
+| `ArrowLeft`       | Seek backward by 5 seconds, or 1 second for media under a minute. |
+| `ArrowUp`         | Increase volume by 5%, and unmute.                                |
+| `ArrowDown`       | Decrease volume by 5%.                                            |
+| `m`               | Toggle mute / unmute.                                             |
+
+Keys held with `Alt`, `Ctrl` or `Meta` are left to the browser, and holding a key down does not repeat the toggles.
+
+## Errors
+
+When the media can't be loaded or played, the player shows an error icon and its play button retries. Inside a `SnackbarRegion` it also shows a snackbar with a retry action, see [`MediaError`](../media.md#mediaerror).
 
 ---
 

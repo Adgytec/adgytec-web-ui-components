@@ -22,4 +22,8 @@ export interface SeekerProps {
      * Playback controller state and action providing timeline values and seek functionality.
      */
     playback: SeekerPlayback;
+    /** Says what the elapsed time is, for screen readers. */
+    elapsedLabel?: string;
+    /** Says what the total time is, for screen readers. */
+    durationLabel?: string;
 }

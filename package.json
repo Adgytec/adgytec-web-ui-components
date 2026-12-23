@@ -34,7 +34,7 @@
         "typecheck": "tsc -b",
         "preview": "vite preview",
         "release": "npm run build && npm publish --public",
-        "test": "echo \"No tests\""
+        "test": "node --import tsx --test tests/**/*.test.ts"
     },
     "peerDependencies": {
         "@internationalized/date": "^3.12.1",
@@ -74,6 +74,7 @@
         "react-dom": "^19.3.1",
         "react-transition-group": "^4.4.5",
         "sonda": "^0.14.0",
+        "tsx": "^4.23.16",
         "typescript": "~7.0.2",
         "unplugin-dts": "^1.1.2",
         "usehooks-ts": "^3.1.1",

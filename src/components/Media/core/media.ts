@@ -36,7 +36,8 @@ export interface MediaPlaybackState {
  */
 export interface MediaPlaybackActions {
     /**
-     * Reloads the media element, resetting playback state or retrying after a load error.
+     * Reloads the media element. After an error, this retries from the position it failed at,
+     * and goes on playing if it was playing.
      */
     load(): void;
 

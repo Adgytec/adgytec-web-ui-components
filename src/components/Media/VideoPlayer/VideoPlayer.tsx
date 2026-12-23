@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Fullscreen, VideoOff } from "lucide-react";
+import { Fullscreen, Gauge, SlidersHorizontal, VideoOff } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Focusable, useObjectRef, usePress } from "react-aria";
 import { ButtonGroup, IconButton } from "@/components/Button";
@@ -10,12 +10,17 @@ import {
 } from "@/components/ProgressIndicator";
 import { typography } from "@/utils";
 import {
+    DEFAULT_MEDIA_LABELS,
     DEFAULT_PLAYBACK_RATES,
+    getMuteAction,
+    getPlayPauseAction,
     NO_LABELS,
     showProgressIndicator,
+    useElementRef,
     useHTMLVideoPlayback,
 } from "../core";
-import { handleMediaKeyDown } from "../core/keyboard";
+import { handleMediaKeyDown, MEDIA_KEY_SHORTCUTS } from "../core/keyboard";
+import { MediaError } from "../MediaError";
 import { MediaSettingsButton } from "../MediaSettingsButton";
 import { PlaybackRateButton } from "../PlaybackRateButton";
 import { PlayPauseButton } from "../PlayPauseButton";
@@ -42,8 +47,8 @@ import styles from "./videoPlayer.module.css";
  * Integrates {@link useHTMLVideoPlayback} for native fullscreen support (standard Fullscreen API and
  * Safari/iOS WebKit fullscreen). Pressing or clicking the video surface toggles play/pause (or retries
  * loading on error) when native fullscreen controls are inactive, and keyboard shortcuts on the focused
- * player container support toggling play/pause (`Space`/`Enter`), seeking (`ArrowLeft`/`ArrowRight` by 5s),
- * volume adjustment (`ArrowUp`/`ArrowDown` by 0.01), muting (`m`), and entering fullscreen (`f`).
+ * player container support toggling play/pause (`Space`/`Enter`), seeking (`ArrowLeft`/`ArrowRight` by 5s, or 1s for media under a minute),
+ * volume adjustment (`ArrowUp`/`ArrowDown` by 5%), muting (`m`), and entering fullscreen (`f`).
  *
  * Employs an inversion-of-control render-prop pattern via `children`, passing a React ref to be attached
  * to the consumer's `<video>` HTML media element.
@@ -74,13 +79,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     controlLabels: labels = NO_LABELS,
     children,
     className,
+    "aria-label": ariaLabel,
     ref: forwardedRef,
     ...props
 }) => {
-    const ref = useRef<HTMLVideoElement | null>(null);
+    const [ref, element] = useElementRef<HTMLVideoElement>();
     const playerRef = useObjectRef(forwardedRef);
     const wasFullscreenRef = useRef(false);
-    const playback = useHTMLVideoPlayback(ref);
+    const playback = useHTMLVideoPlayback(ref, element);
 
     useEffect(() => {
         if (wasFullscreenRef.current && !playback.isFullscreen) {
@@ -106,9 +112,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
     const showHeader = Boolean(label || description);
 
-    const playPauseLabel = playback.ended
-        ? (labels.replay ?? labels.playPause)
-        : labels.playPause;
+    const errorIcon = playback.status === "error" && (
+        <Icon
+            className={clsx(styles["indicator"])}
+            icon={VideoOff}
+            data-error
+            role="img"
+            aria-label={labels.error ?? DEFAULT_MEDIA_LABELS.error}
+        />
+    );
+
+    const playPauseLabel =
+        labels[getPlayPauseAction(playback)] ?? labels.playPause;
+    const muteLabel = labels[getMuteAction(playback)] ?? labels.muteUnmute;
 
     return (
         <Focusable
@@ -118,29 +134,39 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                     return;
                 }
 
-                if (handleMediaKeyDown(e, playback)) return;
-
-                if (e.key.toLowerCase() === "f" && playback.canFullscreen) {
-                    playback.enterFullscreen();
-                    return;
+                const enterFullscreen = playback.canFullscreen
+                    ? playback.enterFullscreen
+                    : undefined;
+                if (!handleMediaKeyDown(e, playback, enterFullscreen)) {
+                    e.continuePropagation();
                 }
-
-                e.continuePropagation();
             }}
         >
             <div
                 ref={playerRef}
                 role="application"
-                aria-label={
-                    props["aria-label"] ??
-                    (props["aria-labelledby"]
-                        ? undefined
-                        : (label ?? "Video player"))
+                aria-keyshortcuts={
+                    playback.canFullscreen
+                        ? `${MEDIA_KEY_SHORTCUTS} F`
+                        : MEDIA_KEY_SHORTCUTS
                 }
                 {...props}
+                aria-label={
+                    ariaLabel ??
+                    (props["aria-labelledby"]
+                        ? undefined
+                        : (label ?? DEFAULT_MEDIA_LABELS.player.video))
+                }
                 className={clsx(styles["player"], className)}
                 data-header={showHeader || undefined}
             >
+                <MediaError
+                    playback={playback}
+                    mediaLabel={label}
+                    label={labels.error}
+                    retryLabel={labels.retry}
+                />
+
                 {showHeader && (
                     <div className={clsx(styles["header"])}>
                         <div>
@@ -167,24 +193,15 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                                 wavy={false}
                                 isIndeterminate
                                 size={32}
-                                aria-label={labels.loading ?? "Loading"}
+                                aria-label={
+                                    labels.loading ??
+                                    DEFAULT_MEDIA_LABELS.loading
+                                }
                                 className={clsx(styles["indicator"])}
                             />
                         )}
 
-                        {playback.status === "error" && (
-                            <Icon
-                                className={clsx(styles["indicator"])}
-                                icon={VideoOff}
-                                data-error
-                                {...(labels.error
-                                    ? {
-                                          role: "img",
-                                          "aria-label": labels.error,
-                                      }
-                                    : {})}
-                            />
-                        )}
+                        {errorIcon}
                     </div>
                 )}
 
@@ -216,7 +233,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                                 size="extra-small"
                                 color="tonal"
                                 tooltip={labels.fullScreen}
-                                aria-label={labels.fullScreen ?? "Fullscreen"}
+                                aria-label={
+                                    labels.fullScreen ??
+                                    DEFAULT_MEDIA_LABELS.fullScreen
+                                }
                                 onPress={playback.enterFullscreen}
                             />
                         </div>
@@ -228,12 +248,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                         <LinearProgressIndicator
                             isIndeterminate
                             wavy={false}
-                            aria-label={labels.loading ?? "Loading"}
+                            aria-label={
+                                labels.loading ?? DEFAULT_MEDIA_LABELS.loading
+                            }
                             className={clsx(styles["progress-indicator"])}
                         />
                     )}
 
-                    <Seeker label={labels.seek} playback={playback} />
+                    <Seeker
+                        label={labels.seek}
+                        elapsedLabel={labels.elapsed}
+                        durationLabel={labels.duration}
+                        playback={playback}
+                    />
 
                     <div className={clsx(styles["media-controls"])}>
                         <ButtonGroup size="extra-small">
@@ -247,11 +274,36 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                             {quality && quality.options.length > 1 ? (
                                 <MediaSettingsButton
                                     label={labels.settings}
-                                    playbackRateLabel={labels.playbackRate}
-                                    qualityLabel={labels.quality}
-                                    playbackRates={playbackRates}
-                                    playback={playback}
-                                    quality={quality}
+                                    settings={[
+                                        {
+                                            id: "playback-rate",
+                                            label:
+                                                labels.playbackRate ??
+                                                DEFAULT_MEDIA_LABELS.playbackRate,
+                                            icon: Gauge,
+                                            options: playbackRates.map(
+                                                (rate) => ({
+                                                    id: String(rate),
+                                                    label: `${rate}x`,
+                                                })
+                                            ),
+                                            value: String(
+                                                playback.playbackRate
+                                            ),
+                                            onChange: (rate) =>
+                                                playback.setPlaybackRate(
+                                                    Number(rate)
+                                                ),
+                                        },
+                                        {
+                                            ...quality,
+                                            id: "quality",
+                                            label:
+                                                labels.quality ??
+                                                DEFAULT_MEDIA_LABELS.quality,
+                                            icon: SlidersHorizontal,
+                                        },
+                                    ]}
                                 />
                             ) : (
                                 <PlaybackRateButton
@@ -262,9 +314,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                             )}
                         </ButtonGroup>
 
+                        {!showHeader && errorIcon}
+
                         <Volume
                             playback={playback}
-                            buttonLabel={labels.muteUnmute}
+                            buttonLabel={muteLabel}
                             sliderLabel={labels.volume}
                         />
                     </div>

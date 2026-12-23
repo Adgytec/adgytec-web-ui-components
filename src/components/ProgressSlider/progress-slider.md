@@ -44,6 +44,7 @@ The `ProgressSlider` component extends [React Aria Components Slider](https://re
 | `maxValue`        | `number`                                            | `100`   | The maximum permissible value.                                                                   |
 | `step`            | `number`                                            | `1`     | The step increment for value changes.                                                            |
 | `bufferedRanges`  | `ReadonlyArray<BufferRange>`                        | `[]`    | Secondary ranges drawn behind active progress (e.g. buffered media). Always rendered flat.       |
+| `getValueText`    | `(value: number) => string`                         | —       | What screen readers say for a value. Without it, `formatOptions` applies.                        |
 | `wavy`            | `boolean`                                           | `true`  | Whether the active progress track renders an animated sine wave (`false` renders a flat bar).    |
 | `isDisabled`      | `boolean`                                           | `false` | Whether the slider is disabled. Disables user interaction and renders flat disabled track/thumb. |
 | `aria-label`      | `string`                                            | —       | Accessible text label for screen readers.                                                        |

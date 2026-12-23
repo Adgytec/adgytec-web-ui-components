@@ -2,7 +2,9 @@ import clsx from "clsx";
 import { Volume2, VolumeOff } from "lucide-react";
 import { ToggleIconButton } from "@/components/Button";
 import { Slider } from "@/components/Input";
+import { DEFAULT_MEDIA_LABELS, getMuteAction } from "../core";
 import { useCanSetVolume } from "../core/useCanSetVolume";
+import { withoutPressed } from "../core/withoutPressed";
 import type { VolumeProps } from "./types";
 import styles from "./volume.module.css";
 
@@ -16,7 +18,7 @@ import styles from "./volume.module.css";
  * @example
  * ```tsx
  * <Volume
- *     buttonLabel="Toggle mute"
+ *     buttonLabel={playback.muted ? "Unmute" : "Mute"}
  *     sliderLabel="Volume level"
  *     playback={playback}
  * />
@@ -28,6 +30,7 @@ export const Volume: React.FC<VolumeProps> = ({
     playback,
 }) => {
     const volumeSettable = useCanSetVolume();
+    const muteAction = getMuteAction(playback);
 
     return (
         <div className={clsx(styles["volume"])}>
@@ -35,16 +38,17 @@ export const Volume: React.FC<VolumeProps> = ({
                 color="standard"
                 icon={VolumeOff}
                 selectedIcon={Volume2}
-                isSelected={!playback.muted}
+                isSelected={muteAction === "mute"}
                 onPress={() => playback.toggleMuteUnmute()}
                 size="extra-small"
                 tooltip={buttonLabel}
-                aria-label={buttonLabel ?? "Mute / Unmute"}
+                aria-label={buttonLabel ?? DEFAULT_MEDIA_LABELS[muteAction]}
+                render={withoutPressed}
             />
 
             {volumeSettable && (
                 <Slider
-                    aria-label={sliderLabel ?? "Volume"}
+                    aria-label={sliderLabel ?? DEFAULT_MEDIA_LABELS.volume}
                     isDisabled={playback.muted}
                     className={clsx(styles["volume-slider"])}
                     size="extra-small"

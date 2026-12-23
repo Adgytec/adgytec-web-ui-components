@@ -1,5 +1,6 @@
 import clsx from "clsx";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { useLocale } from "react-aria";
 import {
     MenuItem as AriaMenuItem,
     composeRenderProps,
@@ -50,6 +51,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
     ...props
 }) => {
     const { splashInfo, handlePress } = useSplash(onPress);
+    const isRTL = useLocale().direction === "rtl";
 
     return (
         <AriaMenuItem
@@ -106,7 +108,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
 
                             {hasSubmenu ? (
                                 <Icon
-                                    icon={ChevronRight}
+                                    icon={isRTL ? ChevronLeft : ChevronRight}
                                     size={MenuItemIconSize}
                                 />
                             ) : (

@@ -1,6 +1,5 @@
 import clsx from "clsx";
 import { AudioLinesX } from "lucide-react";
-import { useRef } from "react";
 import { Focusable } from "react-aria";
 import { ButtonGroup } from "@/components/Button";
 import { Icon } from "@/components/Icon";
@@ -10,12 +9,17 @@ import {
 } from "@/components/ProgressIndicator";
 import { typography } from "@/utils";
 import {
+    DEFAULT_MEDIA_LABELS,
     DEFAULT_PLAYBACK_RATES,
+    getMuteAction,
+    getPlayPauseAction,
     NO_LABELS,
     showProgressIndicator,
+    useElementRef,
     useHTMLMediaPlayback,
 } from "../core";
-import { handleMediaKeyDown } from "../core/keyboard";
+import { handleMediaKeyDown, MEDIA_KEY_SHORTCUTS } from "../core/keyboard";
+import { MediaError } from "../MediaError";
 import { PlaybackRateButton } from "../PlaybackRateButton";
 import { PlayPauseButton } from "../PlayPauseButton";
 import { Seeker } from "../Seeker";
@@ -66,16 +70,27 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
     controlLabels: labels = NO_LABELS,
     children,
     className,
+    "aria-label": ariaLabel,
     ...props
 }) => {
-    const ref = useRef<HTMLAudioElement | null>(null);
-    const playback = useHTMLMediaPlayback(ref);
+    const [ref, element] = useElementRef<HTMLAudioElement>();
+    const playback = useHTMLMediaPlayback(ref, element);
 
     const showHeader = Boolean(label || description);
 
-    const playPauseLabel = playback.ended
-        ? (labels.replay ?? labels.playPause)
-        : labels.playPause;
+    const errorIcon = playback.status === "error" && (
+        <Icon
+            className={clsx(styles["indicator"])}
+            icon={AudioLinesX}
+            data-error
+            role="img"
+            aria-label={labels.error ?? DEFAULT_MEDIA_LABELS.error}
+        />
+    );
+
+    const playPauseLabel =
+        labels[getPlayPauseAction(playback)] ?? labels.playPause;
+    const muteLabel = labels[getMuteAction(playback)] ?? labels.muteUnmute;
 
     return (
         <Focusable
@@ -92,17 +107,25 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
         >
             <div
                 role="application"
+                aria-keyshortcuts={MEDIA_KEY_SHORTCUTS}
+                {...props}
                 aria-label={
-                    props["aria-label"] ??
+                    ariaLabel ??
                     (props["aria-labelledby"]
                         ? undefined
-                        : (label ?? "Audio player"))
+                        : (label ?? DEFAULT_MEDIA_LABELS.player.audio))
                 }
-                {...props}
                 className={clsx(styles["player"], className)}
                 data-header={showHeader || undefined}
             >
                 {children(ref)}
+
+                <MediaError
+                    playback={playback}
+                    mediaLabel={label}
+                    label={labels.error}
+                    retryLabel={labels.retry}
+                />
 
                 {showHeader && (
                     <div className={clsx(styles["header"])}>
@@ -139,24 +162,15 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
                                 wavy={false}
                                 isIndeterminate
                                 size={32}
-                                aria-label={labels.loading ?? "Loading"}
+                                aria-label={
+                                    labels.loading ??
+                                    DEFAULT_MEDIA_LABELS.loading
+                                }
                                 className={clsx(styles["indicator"])}
                             />
                         )}
 
-                        {playback.status === "error" && (
-                            <Icon
-                                className={clsx(styles["indicator"])}
-                                icon={AudioLinesX}
-                                data-error
-                                {...(labels.error
-                                    ? {
-                                          role: "img",
-                                          "aria-label": labels.error,
-                                      }
-                                    : {})}
-                            />
-                        )}
+                        {errorIcon}
                     </div>
                 )}
 
@@ -165,12 +179,19 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
                         <LinearProgressIndicator
                             isIndeterminate
                             wavy={false}
-                            aria-label={labels.loading ?? "Loading"}
+                            aria-label={
+                                labels.loading ?? DEFAULT_MEDIA_LABELS.loading
+                            }
                             className={clsx(styles["progress-indicator"])}
                         />
                     )}
 
-                    <Seeker label={labels.seek} playback={playback} />
+                    <Seeker
+                        label={labels.seek}
+                        elapsedLabel={labels.elapsed}
+                        durationLabel={labels.duration}
+                        playback={playback}
+                    />
 
                     <div className={clsx(styles["media-controls"])}>
                         {showHeader ? (
@@ -196,9 +217,11 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
                             </ButtonGroup>
                         )}
 
+                        {!showHeader && errorIcon}
+
                         <Volume
                             playback={playback}
-                            buttonLabel={labels.muteUnmute}
+                            buttonLabel={muteLabel}
                             sliderLabel={labels.volume}
                         />
                     </div>

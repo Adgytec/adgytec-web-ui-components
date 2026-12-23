@@ -1,10 +1,12 @@
-import { type RefObject, useEffect, useMemo, useState } from "react";
+import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import type { BufferRange } from "@/components/ProgressSlider";
+import { getMuteAction } from "./labels";
 import type {
     MediaPlayback,
     MediaPlaybackActions,
     MediaPlaybackState,
 } from "./media";
+import { NETWORK_NO_SOURCE, readStatus } from "./status";
 
 const DEFAULT_UNMUTE_VOLUME = 0.1;
 
@@ -85,39 +87,14 @@ const INITIAL_STATE: MediaPlaybackState = {
 };
 
 /**
- * Derives the high-level {@link MediaPlaybackState.status} from an HTML media element's ready and network states.
- */
-function readStatus(el: HTMLMediaElement): MediaPlaybackState["status"] {
-    if (el.error) return "error";
-    if (
-        el.networkState === HTMLMediaElement.NETWORK_EMPTY ||
-        el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE
-    ) {
-        return "idle";
-    }
-    if (el.readyState === HTMLMediaElement.HAVE_NOTHING) {
-        return el.networkState === HTMLMediaElement.NETWORK_LOADING
-            ? "loading"
-            : "idle";
-    }
-    if (
-        !el.paused &&
-        !el.ended &&
-        el.readyState < HTMLMediaElement.HAVE_FUTURE_DATA
-    ) {
-        return "buffering";
-    }
-    return "ready";
-}
-
-/**
  * Reads the element into a new state, reusing the previous object when nothing
  * changed (so React bails out) and the previous `buffered` array when the
  * ranges are identical (so memoized children don't re-render).
  */
 function reconcile(
     prev: MediaPlaybackState,
-    el: HTMLMediaElement
+    el: HTMLMediaElement,
+    sourcesFailed: boolean
 ): MediaPlaybackState {
     const ranges = timeRangesToArray(el.buffered);
 
@@ -131,7 +108,7 @@ function reconcile(
         paused: el.paused,
         playbackRate: el.playbackRate,
         volume: el.volume,
-        status: readStatus(el),
+        status: readStatus(el, sourcesFailed),
     };
 
     const unchanged = (Object.keys(next) as (keyof MediaPlaybackState)[]).every(
@@ -148,10 +125,12 @@ function reconcile(
  * React hook that connects to a native `<audio>` or `<video>` HTML media element ref,
  * providing reactive {@link MediaPlaybackState} and stable {@link MediaPlaybackActions}.
  *
- * Note: The media element must be rendered on the component's initial mount (not conditionally
- * mounted later), because event listeners are attached once on mount.
+ * Note: With only a `ref`, the media element must be rendered on the component's initial mount and
+ * not be replaced, because a ref does not report a change. Pass the `element` as well, held in state,
+ * to follow one that is mounted later or replaced.
  *
  * @param ref - Ref object pointing to the HTML media element.
+ * @param element - The element the ref points at, when it can change.
  * @returns Unified {@link MediaPlayback} state and controller actions.
  *
  * @example
@@ -171,26 +150,56 @@ function reconcile(
  * ```
  */
 export function useHTMLMediaPlayback(
-    ref: RefObject<HTMLMediaElement | null>
+    ref: RefObject<HTMLMediaElement | null>,
+    element?: HTMLMediaElement | null
 ): MediaPlayback {
     const [state, setState] = useState<MediaPlaybackState>(INITIAL_STATE);
+    // The element has settled without a source it can play
+    const sourcesFailed = useRef(false);
 
     useEffect(() => {
-        const el = ref.current;
+        const el = element ?? ref.current;
         if (!el) return;
 
         const sync = () => {
-            setState((prev) => reconcile(prev, el));
+            setState((prev) => reconcile(prev, el, sourcesFailed.current));
         };
 
-        sync(); // pick up whatever the element already has (cached, autoplay, etc.)
+        const onLoadStart = () => {
+            sourcesFailed.current = false;
+        };
 
+        // Being without a source is momentary while the element picks one, so
+        // it counts as a failure only once the current task is over
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const checkSources = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                sourcesFailed.current = el.networkState === NETWORK_NO_SOURCE;
+                sync();
+            });
+        };
+
+        // The error of a <source> does not bubble, but it can be captured
+        const onSourceError = (e: Event) => {
+            if (e.target !== el) checkSources();
+        };
+
+        sourcesFailed.current = false;
+        sync(); // pick up whatever the element already has (cached, autoplay, etc.)
+        checkSources(); // the sources may have failed before this ran
+
+        el.addEventListener("loadstart", onLoadStart);
+        el.addEventListener("error", onSourceError, true);
         for (const e of EVENTS) el.addEventListener(e, sync);
 
         return () => {
+            clearTimeout(timer);
+            el.removeEventListener("loadstart", onLoadStart);
+            el.removeEventListener("error", onSourceError, true);
             for (const e of EVENTS) el.removeEventListener(e, sync);
         };
-    }, [ref]);
+    }, [ref, element]);
 
     // Actions read ref.current when called, so they are stable and null-safe
     const actions = useMemo<MediaPlaybackActions>(() => {
@@ -226,7 +235,16 @@ export function useHTMLMediaPlayback(
                 const el = ref.current;
                 if (!el) return;
 
+                const failed = el.error !== null || sourcesFailed.current;
+                const { currentTime, paused } = el;
+
                 el.load();
+                if (!failed) return;
+
+                // Retrying goes on from where it failed. Before the metadata is
+                // loaded, this sets the position the media will start at.
+                if (currentTime > 0) el.currentTime = currentTime;
+                if (!paused) void play();
             },
             play,
             pause,
@@ -246,18 +264,23 @@ export function useHTMLMediaPlayback(
                 el.currentTime = Math.min(Math.max(0, time), max);
                 // `seeking` fires asynchronously; commit now so a scrubbing
                 // slider doesn't flash back to the old position
-                setState((prev) => reconcile(prev, el));
+                setState((prev) => reconcile(prev, el, sourcesFailed.current));
             },
             setPlaybackRate: (rate) => {
                 const el = ref.current;
                 if (!el || !Number.isFinite(rate) || rate <= 0) return;
 
                 el.playbackRate = rate;
+                // Loading resets the rate to the default one
+                el.defaultPlaybackRate = rate;
             },
 
             mute,
             unmute,
-            toggleMuteUnmute: () => (ref.current?.muted ? unmute() : mute()),
+            toggleMuteUnmute: () => {
+                const el = ref.current;
+                if (el) getMuteAction(el) === "unmute" ? unmute() : mute();
+            },
 
             setVolume: (value) => {
                 const el = ref.current;

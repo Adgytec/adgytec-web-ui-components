@@ -26,6 +26,7 @@ import { DatePickerPreview } from "./preview/DatePicker";
 import { DateRangePickerPreview } from "./preview/DateRangePicker";
 import { DecoratorsPreview } from "./preview/Decorators";
 import { DialogPreview } from "./preview/Dialog";
+import { DirectionToggle } from "./preview/Direction";
 import { DisclosurePreview } from "./preview/Disclosure";
 import { FABPreview } from "./preview/FAB";
 import { FABMenuPreview } from "./preview/FABMenu";
@@ -66,9 +67,13 @@ import { typography } from "./utils/typography";
 const PreviewContainer = (props: { label: string; children: ReactNode }) => {
     return (
         <div className="preview-container">
-            <h2 className={typography.headlineLargeEmphasized}>
-                {props.label}
-            </h2>
+            <div className="preview-container__header">
+                <h2 className={typography.headlineLargeEmphasized}>
+                    {props.label}
+                </h2>
+
+                <DirectionToggle />
+            </div>
             <div className="preview-container__items">{props.children}</div>
         </div>
     );

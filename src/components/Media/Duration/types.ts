@@ -19,4 +19,8 @@ export interface DurationProps {
      * Playback state object providing `currentTime` and total `duration`.
      */
     playback: DurationPlayback;
+    /** Says what the elapsed time is, for screen readers. */
+    elapsedLabel?: string;
+    /** Says what the total time is, for screen readers. */
+    durationLabel?: string;
 }

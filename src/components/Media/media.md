@@ -88,6 +88,20 @@ formatTime(3665); // "01:01:05"
 formatTime(NaN); // "00:00"
 ```
 
+### `formatSpokenTime`
+
+Formats a duration as words for screen readers, in the given locale.
+
+```ts
+import { formatSpokenTime } from "@adgytec/web-ui-components";
+
+formatSpokenTime(65, "en"); // "1 minute, 5 seconds"
+```
+
+### `useElementRef`
+
+Returns a ref and the element it points at, as `[ref, element]`. Pass both to `useHTMLMediaPlayback` or `useHTMLVideoPlayback` in a custom player, so its controls follow a media element that is replaced or mounted later.
+
 ### `timeRangesToArray`
 
 Converts a DOM `TimeRanges` snapshot into an array of plain `BufferRange` objects `{ start: number, end: number }`, automatically merging fragments separated by tiny gaps (e.g. for MSE streaming playback).
@@ -122,18 +136,18 @@ Returns `true` when a `MediaPlaybackState["status"]` is `"loading"` or `"bufferi
 
 ### `MediaPlaybackActions`
 
-| Method                  | Type                      | Description                                                                         |
-| ----------------------- | ------------------------- | ----------------------------------------------------------------------------------- |
-| `load()`                | `() => void`              | Reloads the media element, resetting playback state or retrying after a load error. |
-| `play()`                | `() => Promise<void>`     | Initiates playback. Resolves when playback successfully begins.                     |
-| `pause()`               | `() => void`              | Pauses media playback.                                                              |
-| `togglePlayPause()`     | `() => Promise<void>`     | Toggles between playback and paused states.                                         |
-| `seekTo(time)`          | `(time: number) => void`  | Seeks playback to the specified timestamp in seconds.                               |
-| `setPlaybackRate(rate)` | `(rate: number) => void`  | Sets playback speed multiplier.                                                     |
-| `mute()`                | `() => void`              | Mutes audio output.                                                                 |
-| `unmute()`              | `() => void`              | Unmutes audio output and restores an audible volume level if previously 0.          |
-| `toggleMuteUnmute()`    | `() => void`              | Toggles audio between muted and unmuted states.                                     |
-| `setVolume(value)`      | `(value: number) => void` | Sets audio volume level between 0.0 and 1.0.                                        |
+| Method                  | Type                      | Description                                                                        |
+| ----------------------- | ------------------------- | ---------------------------------------------------------------------------------- |
+| `load()`                | `() => void`              | Reloads the media element. After an error, retries from the position it failed at. |
+| `play()`                | `() => Promise<void>`     | Initiates playback. Resolves when playback successfully begins.                    |
+| `pause()`               | `() => void`              | Pauses media playback.                                                             |
+| `togglePlayPause()`     | `() => Promise<void>`     | Toggles between playback and paused states.                                        |
+| `seekTo(time)`          | `(time: number) => void`  | Seeks playback to the specified timestamp in seconds.                              |
+| `setPlaybackRate(rate)` | `(rate: number) => void`  | Sets playback speed multiplier.                                                    |
+| `mute()`                | `() => void`              | Mutes audio output.                                                                |
+| `unmute()`              | `() => void`              | Unmutes audio output and restores an audible volume level if previously 0.         |
+| `toggleMuteUnmute()`    | `() => void`              | Toggles audio between muted and unmuted states.                                    |
+| `setVolume(value)`      | `(value: number) => void` | Sets audio volume level between 0.0 and 1.0.                                       |
 
 ### `MediaPlayback`
 
@@ -153,19 +167,28 @@ Extended interface inheriting all fields and actions from [`MediaPlayback`](#med
 
 Shared accessible label and tooltip configuration accepted by [`AudioPlayer`](./AudioPlayer/audio-player.md) and [`VideoPlayer`](./VideoPlayer/video-player.md) via `controlLabels`:
 
-| Field          | Type     | Description                                                                                           |
-| -------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `playPause`    | `string` | Accessible label and tooltip for the Play/Pause toggle button.                                        |
-| `replay`       | `string` | Accessible label and tooltip for the Play button when playback has ended (falls back to `playPause`). |
-| `muteUnmute`   | `string` | Accessible label and tooltip for the mute/unmute toggle button.                                       |
-| `playbackRate` | `string` | Accessible label and tooltip for the playback speed trigger button and popover options.               |
-| `settings`     | `string` | Accessible label and tooltip for the settings button (`VideoPlayer` with `quality`).                  |
-| `quality`      | `string` | Label of the quality submenu of the settings menu (`VideoPlayer` with `quality`).                     |
-| `seek`         | `string` | Accessible label for the scrubber slider.                                                             |
-| `volume`       | `string` | Accessible label for the volume slider.                                                               |
-| `loading`      | `string` | Accessible label for the indeterminate loading/buffering indicator.                                   |
-| `error`        | `string` | Accessible label for the error state icon (`AudioPlayer` and `VideoPlayer`).                          |
-| `fullScreen`   | `string` | Accessible label and tooltip for the fullscreen button (`VideoPlayer`).                               |
+Buttons are named after what pressing them does, so prefer `play` and `pause` to the single `playPause`. Screen readers get an English default for each missing label (`DEFAULT_MEDIA_LABELS`); a tooltip is only shown for a label that is given.
+
+| Field          | Type     | Description                                                                                         |
+| -------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| `playPause`    | `string` | Play/pause button, for the states without a label of their own.                                     |
+| `play`         | `string` | Play/pause button while paused (falls back to `playPause`).                                         |
+| `pause`        | `string` | Play/pause button while playing (falls back to `playPause`).                                        |
+| `replay`       | `string` | Play/pause button when playback has ended (falls back to `playPause`).                              |
+| `retry`        | `string` | Play/pause button after an error (falls back to `playPause`), and the action of the error snackbar. |
+| `muteUnmute`   | `string` | Mute button, for the states without a label of their own.                                           |
+| `mute`         | `string` | Mute button while there is sound (falls back to `muteUnmute`).                                      |
+| `unmute`       | `string` | Mute button while there is none (falls back to `muteUnmute`).                                       |
+| `playbackRate` | `string` | Playback speed button and options, or the speed submenu of the settings menu.                       |
+| `settings`     | `string` | Settings button (`VideoPlayer` with `quality`).                                                     |
+| `quality`      | `string` | Quality submenu of the settings menu (`VideoPlayer` with `quality`).                                |
+| `seek`         | `string` | Seek slider.                                                                                        |
+| `elapsed`      | `string` | Says what the elapsed time is, for screen readers.                                                  |
+| `duration`     | `string` | Says what the total time is, for screen readers.                                                    |
+| `volume`       | `string` | Volume slider.                                                                                      |
+| `loading`      | `string` | Loading/buffering indicator.                                                                        |
+| `error`        | `string` | Message of the error snackbar, and name of the error icon.                                          |
+| `fullScreen`   | `string` | Fullscreen button (`VideoPlayer`).                                                                  |
 
 ---
 
@@ -197,6 +220,8 @@ Combines [`ProgressSlider`](../ProgressSlider/progress-slider.md) and [`Duration
 - Real-time scrubbing: tracks temporary scrub position locally while dragging and commits via `playback.seekTo()` on release.
 - Expressive wavy active track: renders an animated sine wave during active playback (`!playback.paused`).
 - Displays network buffered ranges via `playback.buffered`.
+- Arrow keys move by 5 seconds, or by 1 second for media under a minute.
+- Runs from left to right in right-to-left layouts too, as media timelines and the play icon do.
 - Disables interaction when duration is unavailable or while in an error state (`playback.status === "error"`).
 
 #### Props
@@ -237,18 +262,29 @@ A trigger button displaying the current playback speed (e.g. `1x`, `1.5x`) that 
 
 ### `MediaSettingsButton`
 
-A settings button that opens a menu with a submenu for the playback speed and one for the video quality. Each item shows the current choice at its end, and each submenu is a single-select list with the current choice checked. A [`VideoPlayer`](./VideoPlayer/video-player.md) shows it in place of the `PlaybackRateButton` when it has a `quality` with two or more options.
+A settings button that opens a menu with a submenu for each setting. Each item shows the current choice at its end, and each submenu is a single-select list with the current choice checked. A [`VideoPlayer`](./VideoPlayer/video-player.md) shows it in place of the `PlaybackRateButton` when it has a `quality` with two or more options.
 
 #### Props
 
-| Prop                | Type           | Default            | Description                                                                |
-| ------------------- | -------------- | ------------------ | -------------------------------------------------------------------------- |
-| `playback`          | `PlaybackRate` | —                  | Media playback state and actions (`playbackRate`, `setPlaybackRate`).      |
-| `playbackRates`     | `number[]`     | —                  | List of selectable playback speed multiplier options.                      |
-| `quality`           | `VideoQuality` | —                  | The quality choices: `options` (`id` and `label`), `value` and `onChange`. |
-| `label`             | `string`       | —                  | Accessible label and tooltip for the trigger button.                       |
-| `playbackRateLabel` | `string`       | `"Playback speed"` | Label of the speed submenu.                                                |
-| `qualityLabel`      | `string`       | `"Quality"`        | Label of the quality submenu.                                              |
+| Prop       | Type             | Default | Description                                                                                         |
+| ---------- | ---------------- | ------- | --------------------------------------------------------------------------------------------------- |
+| `settings` | `MediaSetting[]` | —       | The settings in order: `id`, `label`, `icon`, `options` (`id` and `label`), `value` and `onChange`. |
+| `label`    | `string`         | —       | Accessible label and tooltip for the trigger button.                                                |
+
+---
+
+### `MediaError`
+
+Reports that media failed to load or play, in a [snackbar](../Snackbar/snackbar.md) with a retry action. The snackbar stays until it is dismissed, the media loads again or the player is removed. Outside a `SnackbarRegion` the message is only announced to screen readers. Both players include it.
+
+#### Props
+
+| Prop         | Type                 | Default         | Description                                         |
+| ------------ | -------------------- | --------------- | --------------------------------------------------- |
+| `playback`   | `MediaErrorPlayback` | —               | Media playback state and action (`status`, `load`). |
+| `mediaLabel` | `string`             | —               | Name of the media, put before the message.          |
+| `label`      | `string`             | English default | The message.                                        |
+| `retryLabel` | `string`             | `"Retry"`       | Label of the retry action.                          |
 
 ---
 

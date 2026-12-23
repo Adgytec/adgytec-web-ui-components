@@ -4,9 +4,15 @@
 
 .preview-container {
     padding: var(--md-sys-layout-space-16);
-    > h2 {
-        margin-block-end: var(--md-sys-layout-space-32);
-    }
+}
+
+.preview-container__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--md-sys-layout-space-16);
+    margin-block-end: var(--md-sys-layout-space-32);
 }
 
 .preview-container__items {

@@ -22,6 +22,14 @@ export const VideoPreview = () => {
             </VideoPlayer>
 
             <HlsQualityVideo />
+
+            <VideoPlayer
+                className="video"
+                label="Missing file"
+                description="Fails to load, to show the error state and snackbar"
+            >
+                {(ref) => <video src="/missing.mp4" ref={ref} />}
+            </VideoPlayer>
         </div>
     );
 };

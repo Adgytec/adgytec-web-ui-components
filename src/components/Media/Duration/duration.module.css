@@ -6,4 +6,9 @@
         justify-content: space-between;
         font-variant-numeric: tabular-nums;
     }
+
+    /* keeps the hidden words with the time they belong to */
+    .time {
+        position: relative;
+    }
 }

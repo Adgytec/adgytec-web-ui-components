@@ -1,6 +1,8 @@
 // visual inspiration from dux shell media player seeker
 
 import clsx from "clsx";
+import { type RefObject, useLayoutEffect, useRef } from "react";
+import { useLocale } from "react-aria";
 import { composeRenderProps, Slider, SliderTrack } from "react-aria-components";
 import { SineLinear } from "@/components/Wave";
 import { useWidth } from "@/utils";
@@ -17,10 +19,9 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 const INACTIVE_OFFSET = 8; // px from the thumb center to where the inactive track starts
 
-const EMPTY_RANGES: ReadonlyArray<BufferRange> = []; // NEW: stable default reference
+const EMPTY_RANGES: ReadonlyArray<BufferRange> = []; // stable default reference
 
-// NEW: pick a token that reads as a step between the inactive track and the
-// active one (set it next to INACTIVE_COLOR)
+// reads as a step between the inactive track and the active one
 const BUFFER_COLOR = "var(--_md-slider-buffer-range-color)";
 
 /**
@@ -53,6 +54,26 @@ function getBufferSegments(
             .filter((s) => (s.end - s.start) * L >= minLength)
     );
 }
+
+/**
+ * Sets the value text of the thumb. React Aria makes it with a number format, which can't
+ * say things such as "1 minute, 5 seconds", and takes no other.
+ */
+const ThumbValueText = ({
+    inputRef,
+    value,
+    getValueText,
+}: {
+    inputRef: RefObject<HTMLInputElement | null>;
+    value: number;
+    getValueText: (value: number) => string;
+}) => {
+    useLayoutEffect(() => {
+        inputRef.current?.setAttribute("aria-valuetext", getValueText(value));
+    }, [inputRef, value, getValueText]);
+
+    return null;
+};
 
 /**
  * Expressive progress slider component inspired by modern media player seekers
@@ -102,20 +123,24 @@ function getBufferSegments(
 export const ProgressSlider = <T extends number>({
     wavy = true,
     isDisabled,
-    bufferedRanges = EMPTY_RANGES, // NEW
-    minValue = 0, // NEW: RAC defaults, destructured so we can use them below
-    maxValue = 100, // NEW
+    bufferedRanges = EMPTY_RANGES,
+    minValue = 0, // RAC defaults, destructured to use them below
+    maxValue = 100,
+    getValueText,
     ...props
 }: ProgressSliderProps<T>) => {
     const { width, ref } = useWidth();
+    const inputRef = useRef<HTMLInputElement>(null);
+    // Same source as the thumb's position, which is not the dir attribute
+    const isRTL = useLocale().direction === "rtl";
     const useWaves = !isDisabled && wavy;
     const displayBufferRanges = !isDisabled;
 
     return (
         <Slider
             {...props}
-            minValue={minValue} // NEW: re-pass since we pulled them out of props
-            maxValue={maxValue} // NEW
+            minValue={minValue}
+            maxValue={maxValue}
             isDisabled={isDisabled}
             className={composeRenderProps(props.className, (className) => {
                 return clsx(styles["slider"], className);
@@ -140,7 +165,6 @@ export const ProgressSlider = <T extends number>({
                 const activeEnd = clamp01((x - INACTIVE_OFFSET - sw) / L);
                 const inactiveStart = (x + INACTIVE_OFFSET) / L;
 
-                // NEW
                 const bufferSegments = getBufferSegments(
                     bufferedRanges,
                     minValue,
@@ -155,7 +179,10 @@ export const ProgressSlider = <T extends number>({
                     <SliderTrack ref={ref} className={clsx(styles["track"])}>
                         {width > 0 && (
                             <>
-                                <div className={styles["layer"]}>
+                                <div
+                                    className={styles["layer"]}
+                                    data-rtl={isRTL || undefined}
+                                >
                                     <SineLinear
                                         {...inactiveProps}
                                         start={inactiveStart}
@@ -163,12 +190,14 @@ export const ProgressSlider = <T extends number>({
                                     />
                                 </div>
 
-                                {/* NEW: between inactive and active; always flat */}
+                                {/* between inactive and active; always flat */}
                                 {displayBufferRanges &&
-                                    bufferSegments.map((s) => (
+                                    bufferSegments.map((s, i) => (
                                         <div
-                                            key={`${s.start}-${s.end}`}
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: the ranges are identified by their order, their bounds move
+                                            key={i}
                                             className={styles["layer"]}
+                                            data-rtl={isRTL || undefined}
                                             aria-hidden="true"
                                         >
                                             <SineLinear
@@ -180,7 +209,10 @@ export const ProgressSlider = <T extends number>({
                                         </div>
                                     ))}
 
-                                <div className={styles["layer"]}>
+                                <div
+                                    className={styles["layer"]}
+                                    data-rtl={isRTL || undefined}
+                                >
                                     <SineLinear
                                         {...activeProps}
                                         start={0}
@@ -195,7 +227,16 @@ export const ProgressSlider = <T extends number>({
                             size="extra-small"
                             outputRenderer={null}
                             className={clsx(styles["thumb"])}
+                            inputRef={inputRef}
                         />
+
+                        {getValueText && (
+                            <ThumbValueText
+                                inputRef={inputRef}
+                                value={state.getThumbValue(0)}
+                                getValueText={getValueText}
+                            />
+                        )}
                     </SliderTrack>
                 );
             }}

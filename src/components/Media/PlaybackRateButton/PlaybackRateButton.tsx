@@ -8,6 +8,7 @@ import {
     ConnectedButtonGroup,
 } from "@/components/Button";
 import { Popover } from "@/components/Popover";
+import { DEFAULT_MEDIA_LABELS } from "../core";
 import styles from "./playbackRateButton.module.css";
 import type { PlaybackRateButtonProps } from "./types";
 
@@ -31,6 +32,8 @@ export const PlaybackRateButton: React.FC<PlaybackRateButtonProps> = ({
     playbackRates,
     playback,
 }) => {
+    const name = label ?? DEFAULT_MEDIA_LABELS.playbackRate;
+
     return (
         <DialogTrigger>
             <Button
@@ -38,9 +41,7 @@ export const PlaybackRateButton: React.FC<PlaybackRateButtonProps> = ({
                 icon={Gauge}
                 color="text"
                 tooltip={label}
-                aria-label={
-                    label ? `${label}, ${playback.playbackRate}x` : undefined
-                }
+                aria-label={`${name}, ${playback.playbackRate}x`}
             >
                 {playback.playbackRate}x
             </Button>
@@ -48,7 +49,7 @@ export const PlaybackRateButton: React.FC<PlaybackRateButtonProps> = ({
             <Popover className={clsx(styles["playback"])}>
                 <FocusScope autoFocus>
                     <ConnectedButtonGroup
-                        aria-label={label ?? "Playback speed"}
+                        aria-label={name}
                         disallowEmptySelection
                         selectedKeys={[playback.playbackRate]}
                         onSelectionChange={(keys) => {

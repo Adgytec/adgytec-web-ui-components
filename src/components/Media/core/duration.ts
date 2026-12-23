@@ -27,3 +27,39 @@ export function formatTime(seconds: number): string {
         .map((n) => String(n).padStart(2, "0"))
         .join(":");
 }
+
+/**
+ * Formats a duration in seconds as words for screen readers, in the given locale.
+ *
+ * Units that are zero are left out. Non-finite and negative values are treated as zero.
+ *
+ * @param seconds - Duration or elapsed time in seconds.
+ * @param locale - BCP 47 locale of the words, such as `"en-US"`.
+ *
+ * @example
+ * ```ts
+ * formatSpokenTime(65, "en"); // "1 minute, 5 seconds"
+ * formatSpokenTime(3725, "en"); // "1 hour, 2 minutes, 5 seconds"
+ * formatSpokenTime(0, "en"); // "0 seconds"
+ * ```
+ */
+export function formatSpokenTime(seconds: number, locale: string): string {
+    const total =
+        Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+
+    const units = [
+        { unit: "hour", value: Math.floor(total / 3600) },
+        { unit: "minute", value: Math.floor((total % 3600) / 60) },
+        { unit: "second", value: total % 60 },
+    ].filter(({ unit, value }) => value > 0 || (unit === "second" && !total));
+
+    return new Intl.ListFormat(locale, { type: "unit", style: "long" }).format(
+        units.map(({ unit, value }) =>
+            new Intl.NumberFormat(locale, {
+                style: "unit",
+                unit,
+                unitDisplay: "long",
+            }).format(value)
+        )
+    );
+}
