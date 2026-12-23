@@ -1,7 +1,7 @@
 import clsx from "clsx";
-import { ArrowLeft } from "lucide-react";
-import { type ReactNode, useContext } from "react";
-import { FocusScope, useObjectRef } from "react-aria";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { type ReactNode, useContext, useLayoutEffect, useRef } from "react";
+import { FocusScope, useId, useLocale, useObjectRef } from "react-aria";
 import { Header, Heading } from "react-aria-components";
 import { createPortal } from "react-dom";
 import { Transition } from "react-transition-group";
@@ -9,6 +9,7 @@ import { IconButton } from "@/components/Button";
 import { useInDialog } from "@/components/Dialog";
 import { typography } from "@/utils";
 import {
+    getNavigationName,
     NavigationStyles,
     NavLabelContext,
     SubNavigationHeaderStyles,
@@ -35,6 +36,13 @@ export interface SubNavigationProps extends React.ComponentPropsWithRef<"nav"> {
      * @default 3
      */
     headingLevel?: number;
+
+    /**
+     * Accessible label of the button that goes back to the previous level.
+     *
+     * @default "Back"
+     */
+    backAriaLabel?: string;
 }
 
 /**
@@ -69,8 +77,12 @@ export const SubNavigation: React.FC<SubNavigationProps> = ({
     ref,
     style,
     headingLevel = 3,
+    backAriaLabel = "Back",
     ...props
 }) => {
+    const headingId = useId();
+    const backButtonRef = useRef<HTMLButtonElement>(null);
+    const isRTL = useLocale().direction === "rtl";
     const subNavRef = useObjectRef(ref);
 
     const isInModal = useInDialog();
@@ -83,6 +95,18 @@ export const SubNavigation: React.FC<SubNavigationProps> = ({
     const triggerLabel = useContext(NavLabelContext);
     const headerLabel = label ?? triggerLabel;
 
+    const renderHeading = variant === "expanded" && !!headerLabel;
+    const isOpen = isSubNavigationOpen(id);
+
+    // The level below can't be used while this one is open, so take the focus from it.
+    // Leave the focus alone when it is elsewhere: a navigation can also be shown with
+    // this level open already.
+    useLayoutEffect(() => {
+        if (isOpen && container?.contains(document.activeElement)) {
+            backButtonRef.current?.focus();
+        }
+    }, [isOpen, container]);
+
     if (container === null) return null;
 
     return createPortal(
@@ -92,7 +116,7 @@ export const SubNavigation: React.FC<SubNavigationProps> = ({
                 enter: 0,
                 exit: 150,
             }}
-            in={isSubNavigationOpen(id)}
+            in={isOpen}
             mountOnEnter
             unmountOnExit
         >
@@ -102,6 +126,11 @@ export const SubNavigation: React.FC<SubNavigationProps> = ({
                         ref={subNavRef}
                         className={clsx(NavigationStyles, className)}
                         {...props}
+                        {...getNavigationName({
+                            props,
+                            label: headerLabel,
+                            headingId: renderHeading ? headingId : undefined,
+                        })}
                         style={{
                             ...style,
                             zIndex: depth + 1,
@@ -117,7 +146,9 @@ export const SubNavigation: React.FC<SubNavigationProps> = ({
                             data-variant={variant}
                         >
                             <IconButton
-                                icon={ArrowLeft}
+                                ref={backButtonRef}
+                                icon={isRTL ? ArrowRight : ArrowLeft}
+                                aria-label={backAriaLabel}
                                 color="standard"
                                 slot="close"
                                 width={
@@ -126,8 +157,9 @@ export const SubNavigation: React.FC<SubNavigationProps> = ({
                                 data-close-button
                             />
 
-                            {variant === "expanded" && headerLabel && (
+                            {renderHeading && (
                                 <Heading
+                                    id={headingId}
                                     level={headingLevel}
                                     className={clsx(typography.titleLarge)}
                                     data-heading

@@ -108,6 +108,15 @@
         }
 
         &[data-disabled] {
+            --_label-color: rgb(
+                from var(--_md-navigation-item-label-color) r g b /
+                var(--md-sys-state-disabled-content)
+            );
+            --_icon-color: rgb(
+                from var(--_md-navigation-item-icon-color) r g b /
+                var(--md-sys-state-disabled-content)
+            );
+
             cursor: default;
         }
 
@@ -117,6 +126,15 @@
 
         &[data-focus-visible] {
             --_state-layer-opacity: var(--md-sys-state-focus);
+
+            --focus-indicator-thickness: calc(3 * var(--dp, 1px));
+            --focus-indicator-offset: calc(2 * var(--dp, 1px));
+            --focus-indicator-color: var(--md-sys-color-secondary);
+
+            outline-width: var(--focus-indicator-thickness);
+            outline-style: solid;
+            outline-offset: var(--focus-indicator-offset);
+            outline-color: var(--focus-indicator-color);
         }
 
         &[data-pressed] {

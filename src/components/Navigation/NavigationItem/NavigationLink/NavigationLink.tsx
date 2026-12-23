@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { useId } from "react-aria";
 import { composeRenderProps, Link } from "react-aria-components";
 import { BadgeAnchor } from "@/components/Badge";
 import { useNavigationContext } from "../../Navigation/navContext";
@@ -36,6 +37,7 @@ export const NavigationLink: React.FC<NavigationLinkProps> = ({
     ...props
 }) => {
     const { isLinkActive, variant } = useNavigationContext();
+    const labelId = useId();
     const linkActive =
         typeof isActive === "function"
             ? isActive(href)
@@ -60,6 +62,14 @@ export const NavigationLink: React.FC<NavigationLinkProps> = ({
                 )
             )}
             href={href}
+            aria-current={linkActive ? "page" : undefined}
+            // the label is next to a collapsed item instead of in it
+            aria-labelledby={
+                props["aria-labelledby"] ??
+                (variant === "collapsed" && !props["aria-label"]
+                    ? labelId
+                    : undefined)
+            }
             data-active={linkActive || undefined}
             data-variant={variant}
         >
@@ -75,6 +85,7 @@ export const NavigationLink: React.FC<NavigationLinkProps> = ({
             )}
         </Link>,
         label,
-        variant
+        variant,
+        labelId
     );
 };

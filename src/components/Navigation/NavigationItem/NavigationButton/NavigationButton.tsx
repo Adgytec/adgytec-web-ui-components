@@ -1,5 +1,6 @@
 import { clsx } from "clsx";
 import { useContext } from "react";
+import { useId } from "react-aria";
 import { Button, composeRenderProps } from "react-aria-components";
 import { BadgeAnchor } from "@/components/Badge";
 import { NavLabelContext } from "../../core";
@@ -39,6 +40,7 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
     ...props
 }) => {
     const { isButtonActive, variant } = useNavigationContext();
+    const labelId = useId();
     const buttonActive =
         typeof isActive === "function"
             ? isActive(prefix)
@@ -66,6 +68,14 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
                 )
             )}
             slot="open"
+            aria-current={buttonActive ? true : undefined}
+            // the label is next to a collapsed item instead of in it
+            aria-labelledby={
+                props["aria-labelledby"] ??
+                (variant === "collapsed" && !props["aria-label"]
+                    ? labelId
+                    : undefined)
+            }
             data-active={buttonActive || undefined}
             data-variant={variant}
         >
@@ -81,6 +91,7 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
             )}
         </Button>,
         buttonLabel,
-        variant
+        variant,
+        labelId
     );
 };

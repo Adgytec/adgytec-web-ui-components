@@ -1,11 +1,13 @@
 import clsx from "clsx";
 import { X } from "lucide-react";
 import { useContext, useState } from "react";
+import { useId } from "react-aria";
 import { Header, Heading, Provider } from "react-aria-components";
 import { IconButton } from "@/components/Button";
 import { useInDialog } from "@/components/Dialog";
 import { typography } from "@/utils";
 import {
+    getNavigationName,
     NavigationHeaderStyles,
     NavigationInfoContext,
     NavigationStyles,
@@ -33,15 +35,18 @@ const Nav: React.FC<NavigationProps> = ({
     style,
     containerClassName,
     variant = "expanded",
+    closeAriaLabel = "Close",
     ...props
 }) => {
     const depth = 0;
+    const headingId = useId();
 
     const [container, setContainer] = useState<HTMLDivElement | null>(null);
     const { isInert } = useNavigationState();
 
     const isInModal = useInDialog();
     const renderHeader = isInModal || !!label || false;
+    const renderHeading = !!label && variant === "expanded";
 
     return (
         <Provider
@@ -60,6 +65,11 @@ const Nav: React.FC<NavigationProps> = ({
                 <nav
                     className={clsx(NavigationStyles, className)}
                     {...props}
+                    {...getNavigationName({
+                        props,
+                        label,
+                        headingId: renderHeading ? headingId : undefined,
+                    })}
                     data-header={renderHeader || undefined}
                     style={{
                         ...style,
@@ -70,8 +80,9 @@ const Nav: React.FC<NavigationProps> = ({
                 >
                     {renderHeader && (
                         <Header className={clsx(NavigationHeaderStyles)}>
-                            {label && variant === "expanded" && (
+                            {renderHeading && (
                                 <Heading
+                                    id={headingId}
                                     level={headingLevel}
                                     className={clsx(typography.titleLarge)}
                                     data-heading
@@ -85,6 +96,7 @@ const Nav: React.FC<NavigationProps> = ({
                                     icon={X}
                                     color="standard"
                                     slot="close"
+                                    aria-label={closeAriaLabel}
                                     data-close-button
                                 />
                             )}

@@ -62,4 +62,11 @@ export interface NavigationProps extends React.ComponentPropsWithRef<"nav"> {
      * @default "expanded"
      */
     variant?: Variant;
+
+    /**
+     * Accessible label of the button that closes the dialog the navigation is in.
+     *
+     * @default "Close"
+     */
+    closeAriaLabel?: string;
 }

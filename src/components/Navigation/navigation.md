@@ -58,6 +58,9 @@ Extends standard HTML `<nav>` attribute types.
 | `isButtonActive`     | `(prefix?: string) => boolean` | —            | Callback function to determine if an action button matching `prefix` is active.                                                                                         |
 | `stateID`            | `string`                       | `"__root__"` | State identifier for syncing transitions.                                                                                                                               |
 | `containerClassName` | `string`                       | —            | CSS class for the navigation container.                                                                                                                                 |
+| `closeAriaLabel`     | `string`                       | `"Close"`    | Accessible label of the close button, shown when the navigation is in a dialog.                                                                                         |
+
+The `label` also names the `<nav>` for screen readers. Without one, or with a `label` that is not a string in the `"collapsed"` variant, pass `aria-label`.
 
 ### `NavigationLink`
 
@@ -101,10 +104,11 @@ Extends React Aria Components `Heading` attributes (`React.ComponentPropsWithRef
 
 Extends standard HTML `<nav>` element attributes.
 
-| Prop           | Type        | Default | Description                                                                |
-| -------------- | ----------- | ------- | -------------------------------------------------------------------------- |
-| `label`        | `ReactNode` | —       | Heading label rendered at the top of the sub-menu.                         |
-| `headingLevel` | `number`    | `3`     | The semantic heading level for the sub-navigation header title (e.g. 1-6). |
+| Prop            | Type        | Default  | Description                                                                |
+| --------------- | ----------- | -------- | -------------------------------------------------------------------------- |
+| `label`         | `ReactNode` | —        | Heading label rendered at the top of the sub-menu.                         |
+| `headingLevel`  | `number`    | `3`      | The semantic heading level for the sub-navigation header title (e.g. 1-6). |
+| `backAriaLabel` | `string`    | `"Back"` | Accessible label of the button that goes back to the previous level.       |
 
 ### `SubNavigationTrigger`
 

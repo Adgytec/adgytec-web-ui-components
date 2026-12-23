@@ -43,6 +43,10 @@
         opacity: 0;
         translate: -100%;
 
+        &:dir(rtl) {
+            translate: 100%;
+        }
+
         transition:
             opacity var(--md-sys-motion-expressive-fast-effects)
             var(--md-sys-motion-expressive-fast-effects-duration),

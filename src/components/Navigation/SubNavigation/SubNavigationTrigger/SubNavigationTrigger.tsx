@@ -63,6 +63,7 @@ export const SubNavigationTrigger: React.FC<SubNavigationTriggerProps> = ({
 
     const subNavID = `${parentInfo.id}--${stateID}`;
     const depth = parentInfo.depth + 1;
+    const isOpen = isSubNavigationOpen(subNavID);
 
     return (
         <Provider
@@ -78,7 +79,8 @@ export const SubNavigationTrigger: React.FC<SubNavigationTriggerProps> = ({
                                 onPress: () => {
                                     openSubNavigation(subNavID, depth);
                                 },
-                                isPressed: isSubNavigationOpen(subNavID),
+                                isPressed: isOpen,
+                                "aria-expanded": isOpen,
                             },
                             close: {
                                 onPress: () => {

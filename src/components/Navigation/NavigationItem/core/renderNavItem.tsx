@@ -22,7 +22,8 @@ import {
 export const renderNavItem = (
     node: ReactNode,
     label: ReactNode,
-    variant: Variant
+    variant: Variant,
+    labelId: string
 ) => {
     if (variant === "expanded") {
         return node;
@@ -41,7 +42,10 @@ export const renderNavItem = (
                 <Tooltip>{label}</Tooltip>
             </TooltipTrigger>
 
-            <span data-label>{label}</span>
+            {/* names the item, so it is not read on its own */}
+            <span data-label id={labelId} aria-hidden>
+                {label}
+            </span>
         </span>
     );
 };
