@@ -15,7 +15,7 @@ The `LoadingIndicator` component represents an indeterminate loading state, disp
 | ------------- | -------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `containment` | `"default" \| "contained"` | `"default"` | Visual containment style of the indicator. `"default"` has a transparent background, while `"contained"` renders inside a filled circular container. |
 | `size`        | `number`                   | `48`        | The container size in pixels (dp). Clamped between `24` (`MinLoadingIndicatorSize`) and `240` (`MaxLoadingIndicatorSize`).                           |
-| `aria-label` | `string` | `"Loading"` | What screen readers say for the indicator, which is a progress bar for them. |
+| `aria-label`  | `string`                   | `"Loading"` | What screen readers say for the indicator, which is a progress bar for them.                                                                         |
 
 ## Containment Variants
 

@@ -21,7 +21,8 @@
         &[data-disabled] {
             cursor: not-allowed;
 
-            > [data-color-swatch] {
+            > .swatch,
+            > .selection {
                 opacity: var(--md-sys-state-disabled-content);
             }
         }

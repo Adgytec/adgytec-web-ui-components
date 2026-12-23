@@ -7,6 +7,7 @@
 @layer adgytec.comps {
     .picker {
         display: inline-flex;
+        flex-wrap: wrap;
         gap: var(--md-color-swatch-picker-gap, var(--md-sys-layout-space-16));
 
         &[data-layout="stack"] {
