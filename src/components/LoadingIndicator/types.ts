@@ -19,6 +19,13 @@ export interface LoadingIndicatorProps {
      * @default DefaultLoadingIndicatorSize (48)
      */
     size?: number;
+
+    /**
+     * What screen readers say for the indicator.
+     *
+     * @default "Loading"
+     */
+    "aria-label"?: string;
 }
 
 /**

@@ -35,10 +35,13 @@ import {
 export const LoadingIndicator: React.FC<LoadingIndicatorProps> = ({
     containment = "default",
     size = DefaultLoadingIndicatorSize,
+    "aria-label": ariaLabel = "Loading",
 }) => {
     const usableIndicatorSize = getUsableIndicatorSize(size);
     return (
         <span
+            role="progressbar"
+            aria-label={ariaLabel}
             style={
                 {
                     "--_md-loading-indicator-container-size": `calc(${usableIndicatorSize} * var(--dp, 1px))`,

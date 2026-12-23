@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useMediaQuery } from "usehooks-ts";
 
 function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
     const cx = 3 * x1,
@@ -59,10 +60,18 @@ export type Bars = { b1: [number, number]; b2: [number, number] };
  *
  * @returns Object containing `b1` and `b2` normalized `[tail, head]` fraction ranges.
  */
+// shown without the animation when reduced motion is preferred
+const STATIC_BARS: Bars = { b1: [0.1, 0.4], b2: [0.6, 0.9] };
+
 export function useIndeterminateBars(): Bars {
+    const prefersReducedMotion = useMediaQuery(
+        "(prefers-reduced-motion: reduce)"
+    );
     const [bars, setBars] = useState<Bars>({ b1: [0, 0], b2: [0, 0] });
 
     useEffect(() => {
+        if (prefersReducedMotion) return;
+
         let raf = 0;
         const start = performance.now();
         const tick = (now: number) => {
@@ -73,7 +82,7 @@ export function useIndeterminateBars(): Bars {
         };
         raf = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(raf);
-    }, []);
+    }, [prefersReducedMotion]);
 
-    return bars;
+    return prefersReducedMotion ? STATIC_BARS : bars;
 }
