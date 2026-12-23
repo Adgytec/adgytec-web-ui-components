@@ -77,7 +77,7 @@
         position: relative;
 
         display: flex;
-        align-items: var(--md-list-align-y, "center");
+        align-items: var(--md-list-align-y, center);
         gap: var(--_md-list-item-spacing);
 
         padding-inline: var(--_md-list-item-padding-inline);
@@ -212,17 +212,21 @@
 
     .leading {
         display: flex;
-        align-items: var(--md-list-align-y, "center");
+        align-items: var(--md-list-align-y, center);
     }
 
     .trailing {
         margin-inline-start: auto;
 
         display: flex;
-        align-items: var(--md-list-align-y, "center");
+        align-items: var(--md-list-align-y, center);
     }
 
     .content {
         display: grid;
+
+        /* a long word must not push the trailing content out */
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
     }
 }

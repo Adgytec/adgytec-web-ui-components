@@ -2,8 +2,10 @@ import clsx from "clsx";
 import {
     ListBox as AriaListBox,
     composeRenderProps,
+    Provider,
 } from "react-aria-components";
 import {
+    GridListBoxContext,
     ListBoxConfigContext,
     listBoxAlignYStyle,
     listBoxStyle,
@@ -47,13 +49,19 @@ export const ListBox = <T extends object>({
     ...props
 }: ListBoxProps<T>) => {
     return (
-        <ListBoxConfigContext value={{ selectionIndicator }}>
+        <Provider
+            values={[
+                [ListBoxConfigContext, { selectionIndicator }],
+                // in case the list box is in an item of a grid list
+                [GridListBoxContext, false],
+            ]}
+        >
             <AriaListBox
                 {...props}
                 className={composeRenderProps(props.className, (className) =>
                     clsx(listBoxStyle, listBoxAlignYStyle(alignY), className)
                 )}
             />
-        </ListBoxConfigContext>
+        </Provider>
     );
 };

@@ -87,6 +87,11 @@ Extends the [React Aria ListBoxItem](https://react-spectrum.adobe.com/react-aria
 | `trailing`           | `ReactNode[]`                       | —                     | An array of elements rendered at the end of the list item (e.g., `ListTrailingText`, `ListAction`, or a `Switch`).                                            |
 | `selectionIndicator` | `"leading" \| "trailing" \| "none"` | Inherited or `"none"` | Overrides selection indicator placement for this item. Replaces the corresponding `leading` or `trailing` element with a `ListIcon` check icon when selected. |
 
+### Accessibility
+
+- An item is named by its `label`. `overline`, `supporting` and `trailing` describe it, as screen readers don't look inside an option.
+- `textValue`, used for typing to jump to an item, is the text of the `label` by default. Set it when the label is a component that adds its text by itself.
+
 ### State & Selection Integration
 
 - **Selection Indicator**: When `selectionIndicator="leading"` or `"trailing"` is configured on `ListBox` (or overridden on a `ListItem`), selecting an item dynamically replaces the corresponding `leading` or `trailing` container's content with a `ListIcon` rendering a `Check` icon.

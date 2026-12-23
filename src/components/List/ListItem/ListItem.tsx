@@ -1,22 +1,14 @@
 import { clsx } from "clsx";
-import { Check } from "lucide-react";
+import { useId } from "react-aria";
 import {
     CheckboxFieldContext,
     composeRenderProps,
     DEFAULT_SLOT,
     ListBoxItem,
-    Provider,
 } from "react-aria-components";
-import { Splash, useSplash } from "@/components/Splash";
-import {
-    listeItemContentStyle,
-    listItemLeadingStyle,
-    listItemSplashStyle,
-    listItemStyle,
-    listItemTrailingStyle,
-    useListBoxConfig,
-} from "../core";
-import { ListIcon } from "../ListIcon";
+import { useSplash } from "@/components/Splash";
+import { getNodeText, listItemStyle } from "../core";
+import { ListItemContent } from "../ListItemContent";
 import type { ListItemProps } from "./types";
 
 /**
@@ -67,90 +59,75 @@ export const ListItem: React.FC<ListItemProps> = ({
     trailing,
     onPress,
     selectionIndicator,
+    textValue = getNodeText(label),
+    render,
     ...props
 }) => {
-    const { selectionIndicator: listBoxSelectionIndicator } =
-        useListBoxConfig();
-    const listItemSelectionIndicator =
-        selectionIndicator ?? listBoxSelectionIndicator ?? "none";
-
     const { handlePress, splashInfo } = useSplash(onPress);
-    const hasTrailing = (trailing?.length ?? 0) > 0;
+
+    // screen readers don't look inside an option, so what is around the label has to
+    // describe it
+    const overlineId = useId();
+    const trailingId = useId();
+    const describedBy = (descriptionId: string | undefined) =>
+        [overline && overlineId, descriptionId, trailing?.length && trailingId]
+            .filter(Boolean)
+            .join(" ") || undefined;
 
     return (
         <ListBoxItem
             {...props}
+            textValue={textValue}
             className={composeRenderProps(props.className, (className) =>
                 clsx(listItemStyle, className)
             )}
             onPress={handlePress}
             data-list-item={true}
-        >
-            {({ isSelected, isDisabled, selectionMode }) => {
-                const leadingSelectionIcon =
-                    isSelected && listItemSelectionIndicator === "leading";
+            render={(domProps, renderProps) => {
+                const itemProps = {
+                    ...domProps,
+                    "aria-describedby": describedBy(
+                        domProps["aria-describedby"]
+                    ),
+                } as typeof domProps;
 
-                const trailingSelectionIcon =
-                    isSelected && listItemSelectionIndicator === "trailing";
+                if (render) return render(itemProps, renderProps);
 
-                return (
-                    <Provider
-                        values={[
-                            [
-                                CheckboxFieldContext,
-                                {
-                                    slots: {
-                                        [DEFAULT_SLOT]: {},
-                                        selection: {
-                                            isSelected,
-                                            isDisabled:
-                                                isDisabled ||
-                                                selectionMode === "none",
-                                            isReadOnly: true,
-                                        },
-                                    },
-                                },
-                            ],
-                        ]}
-                    >
-                        {splashInfo && (
-                            <span className={clsx(listItemSplashStyle)}>
-                                <Splash {...splashInfo} />
-                            </span>
-                        )}
-
-                        {leadingSelectionIcon ? (
-                            <div className={clsx(listItemLeadingStyle)}>
-                                <ListIcon icon={Check} />
-                            </div>
-                        ) : (
-                            leading && (
-                                <div className={clsx(listItemLeadingStyle)}>
-                                    {leading}
-                                </div>
-                            )
-                        )}
-
-                        <div className={clsx(listeItemContentStyle)}>
-                            {overline && overline}
-                            {label}
-                            {supporting && supporting}
-                        </div>
-
-                        {trailingSelectionIcon ? (
-                            <div className={clsx(listItemTrailingStyle)}>
-                                <ListIcon icon={Check} />
-                            </div>
-                        ) : (
-                            hasTrailing && (
-                                <div className={listItemTrailingStyle}>
-                                    {trailing}
-                                </div>
-                            )
-                        )}
-                    </Provider>
+                return props.href ? (
+                    <a {...(itemProps as React.ComponentProps<"a">)} />
+                ) : (
+                    <div {...(itemProps as React.ComponentProps<"div">)} />
                 );
             }}
+        >
+            {({ isSelected, isDisabled, selectionMode }) => (
+                <CheckboxFieldContext
+                    value={{
+                        slots: {
+                            [DEFAULT_SLOT]: {},
+                            selection: {
+                                isSelected,
+                                isDisabled:
+                                    isDisabled || selectionMode === "none",
+                                isReadOnly: true,
+                            },
+                        },
+                    }}
+                >
+                    <ListItemContent
+                        isSelected={isSelected}
+                        splashInfo={splashInfo}
+                        leading={leading}
+                        overline={overline}
+                        label={label}
+                        supporting={supporting}
+                        trailing={trailing}
+                        selectionIndicator={selectionIndicator}
+                        overlineId={overlineId}
+                        trailingId={trailingId}
+                    />
+                </CheckboxFieldContext>
+            )}
         </ListBoxItem>
     );
 };

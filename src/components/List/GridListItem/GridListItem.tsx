@@ -1,19 +1,11 @@
 import { clsx } from "clsx";
-import { Check } from "lucide-react";
 import {
     GridListItem as AriaGridListItem,
     composeRenderProps,
 } from "react-aria-components";
-import { Splash, useSplash } from "@/components/Splash";
-import {
-    listeItemContentStyle,
-    listItemLeadingStyle,
-    listItemSplashStyle,
-    listItemStyle,
-    listItemTrailingStyle,
-    useListBoxConfig,
-} from "../core";
-import { ListIcon } from "../ListIcon";
+import { useSplash } from "@/components/Splash";
+import { getNodeText, listItemStyle } from "../core";
+import { ListItemContent } from "../ListItemContent";
 import type { GridListItemProps } from "./types";
 
 /**
@@ -66,72 +58,33 @@ export const GridListItem: React.FC<GridListItemProps> = ({
     trailing,
     onPress,
     selectionIndicator,
+    textValue = getNodeText(label),
     ...props
 }) => {
-    const { selectionIndicator: listBoxSelectionIndicator } =
-        useListBoxConfig();
-    const listItemSelectionIndicator =
-        selectionIndicator ?? listBoxSelectionIndicator ?? "none";
-
     const { handlePress, splashInfo } = useSplash(onPress);
-    const hasTrailing = (trailing?.length ?? 0) > 0;
 
     return (
         <AriaGridListItem
             {...props}
+            textValue={textValue}
             className={composeRenderProps(props.className, (className) =>
                 clsx(listItemStyle, className)
             )}
             onPress={handlePress}
             data-list-item={true}
         >
-            {({ isSelected }) => {
-                const leadingSelectionIcon =
-                    isSelected && listItemSelectionIndicator === "leading";
-
-                const trailingSelectionIcon =
-                    isSelected && listItemSelectionIndicator === "trailing";
-
-                return (
-                    <>
-                        {splashInfo && (
-                            <span className={clsx(listItemSplashStyle)}>
-                                <Splash {...splashInfo} />
-                            </span>
-                        )}
-
-                        {leadingSelectionIcon ? (
-                            <div className={clsx(listItemLeadingStyle)}>
-                                <ListIcon icon={Check} />
-                            </div>
-                        ) : (
-                            leading && (
-                                <div className={clsx(listItemLeadingStyle)}>
-                                    {leading}
-                                </div>
-                            )
-                        )}
-
-                        <div className={clsx(listeItemContentStyle)}>
-                            {overline && overline}
-                            {label}
-                            {supporting && supporting}
-                        </div>
-
-                        {trailingSelectionIcon ? (
-                            <div className={clsx(listItemTrailingStyle)}>
-                                <ListIcon icon={Check} />
-                            </div>
-                        ) : (
-                            hasTrailing && (
-                                <div className={clsx(listItemTrailingStyle)}>
-                                    {trailing}
-                                </div>
-                            )
-                        )}
-                    </>
-                );
-            }}
+            {({ isSelected }) => (
+                <ListItemContent
+                    isSelected={isSelected}
+                    splashInfo={splashInfo}
+                    leading={leading}
+                    overline={overline}
+                    label={label}
+                    supporting={supporting}
+                    trailing={trailing}
+                    selectionIndicator={selectionIndicator}
+                />
+            )}
         </AriaGridListItem>
     );
 };
