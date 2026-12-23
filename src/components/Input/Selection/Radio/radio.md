@@ -11,6 +11,20 @@
 | `--md-radio-state-layer-color`               | `var(--md-sys-color-on-surface)`         | Color of the interaction state layer (hover/focus/press) in unselected state. |
 | `--md-radio-selected-state-layer-color`      | `var(--_md-radio-selected-icon-color)`   | Color of the interaction state layer (hover/focus/press) in selected state.   |
 
+### Rows of a group
+
+The rows of a `RadioGroup` use the tokens of the [`List`](../../../List/list.md), and its texts those of the text fields. Set them on the group or on anything around it.
+
+| Token                                | Default Value                                | Description                                      |
+| ------------------------------------ | -------------------------------------------- | ------------------------------------------------ |
+| `--md-list-item-background`          | `var(--md-sys-color-surface)`                | Background color of a row.                       |
+| `--md-list-item-selected-background` | `var(--md-sys-color-secondary-container)`    | Background color of a selected row.              |
+| `--md-list-label-color`              | `var(--md-sys-color-on-surface)`             | Text color of a row.                             |
+| `--md-list-selected-color`           | `var(--md-sys-color-on-secondary-container)` | Text color of a selected row.                    |
+| `--md-field-group-color`             | `var(--md-sys-color-on-surface-variant)`     | Color of the label and description of the group. |
+
+The default background of a row is that of the page. For rows that stand out, place the group on another surface, such as `--md-sys-color-surface-container`, or set `--md-list-item-background`.
+
 The `Radio` component is an implementation of [Material 3 Radio Buttons](https://m3.material.io/components/radio-button/overview). It allows users to select a single option from a set of mutually exclusive choices.
 
 ---
@@ -152,8 +166,8 @@ The `Radio` and `RadioGroup` components coordinate several visual and interactio
   - Outer circle: `20px` diameter with a `2px` thick border.
   - Inner selection dot: `10px` diameter, centered within the outer circle.
   - Dot animation: Scales from `0` to `1` with standard Material 3 spatial motion when selected.
-- **In a group**: Each radio is a row that looks like an item of a [`List`](../../../List/list.md), with the same shapes, spacing, state layers and selected colour. The row can be pressed anywhere, and shows the state layer and focus instead of the indicator. The `--md-list-*` tokens change the rows, such as `--md-list-item-background`.
-- **Label, description and error message**: Those of a `RadioGroup` look like those of the text fields, and `--md-field-group-color` changes their colour. The error message replaces the description while the group is invalid.
+- **In a group**: Each radio is a row that looks like an item of a [`List`](../../../List/list.md), with the same shapes, spacing, state layers and selected colour. The row can be pressed anywhere, and shows the state layer and focus instead of the indicator.
+- **Label, description and error message**: Those of a `RadioGroup` look like those of the text fields. The error message replaces the description while the group is invalid.
 - **State Layer**: Outside a `RadioGroup` of this library, a `40px` circular interaction state layer surrounds the indicator, responding with expressive opacity layers to hover, focus-visible, and press interactions.
 - **Accessible Touch Target**: Leverages `TapTarget` utility, ensuring minimum `48px` touch target compliance for touch devices.
 - **Error States**: When `isInvalid` is true on the radio item or parent group, indicator and state layer tokens adapt to `--md-sys-color-error`.

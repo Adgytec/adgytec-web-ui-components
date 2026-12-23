@@ -533,6 +533,11 @@
 
     --md-radio-state-layer-color: var(--md-sys-color-on-surface);
     --md-radio-selected-state-layer-color: var(--md-sys-color-primary);
+
+    --md-list-item-background: var(--md-sys-color-surface-container);
+    --md-list-label-color: var(--md-sys-color-on-surface);
+    --md-list-item-selected-background: var(--md-sys-color-primary-container);
+    --md-list-selected-color: var(--md-sys-color-on-primary-container);
 }
 
 .radio-tertiary {
@@ -544,6 +549,11 @@
 
     --md-radio-state-layer-color: var(--md-sys-color-on-surface);
     --md-radio-selected-state-layer-color: var(--md-sys-color-tertiary);
+
+    --md-list-item-background: var(--md-sys-color-surface-container);
+    --md-list-label-color: var(--md-sys-color-on-surface);
+    --md-list-item-selected-background: var(--md-sys-color-tertiary-container);
+    --md-list-selected-color: var(--md-sys-color-on-tertiary-container);
 }
 
 .radio-primary-fixed {
@@ -559,6 +569,11 @@
     --md-radio-selected-state-layer-color: var(
         --md-sys-color-primary-fixed-dim
     );
+
+    --md-list-item-background: var(--md-sys-color-primary-fixed);
+    --md-list-label-color: var(--md-sys-color-on-primary-fixed);
+    --md-list-item-selected-background: var(--md-sys-color-on-primary-fixed);
+    --md-list-selected-color: var(--md-sys-color-primary-fixed);
 }
 
 .radio-secondary-fixed {
@@ -574,6 +589,11 @@
     --md-radio-selected-state-layer-color: var(
         --md-sys-color-secondary-fixed-dim
     );
+
+    --md-list-item-background: var(--md-sys-color-secondary-fixed);
+    --md-list-label-color: var(--md-sys-color-on-secondary-fixed);
+    --md-list-item-selected-background: var(--md-sys-color-on-secondary-fixed);
+    --md-list-selected-color: var(--md-sys-color-secondary-fixed);
 }
 
 .radio-inverse {
@@ -587,6 +607,11 @@
 
     --md-radio-state-layer-color: var(--md-sys-color-inverse-on-surface);
     --md-radio-selected-state-layer-color: var(--md-sys-color-inverse-primary);
+
+    --md-list-item-background: var(--md-sys-color-inverse-surface);
+    --md-list-label-color: var(--md-sys-color-inverse-on-surface);
+    --md-list-item-selected-background: var(--md-sys-color-inverse-surface);
+    --md-list-selected-color: var(--md-sys-color-inverse-primary);
 }
 
 .checkbox-primary {

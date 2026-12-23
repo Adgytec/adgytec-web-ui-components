@@ -2,7 +2,7 @@ import { Radio, RadioGroup } from "../../components/Input";
 
 export const RadioPreview = () => {
     return (
-        <div className="items-grid">
+        <div className="items-grid list-preview">
             <RadioGroup
                 label="Disabled"
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lacinia laoreet arcu, sit amet auctor ligula ultricies tincidunt. "

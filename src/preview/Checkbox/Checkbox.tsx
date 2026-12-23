@@ -2,7 +2,7 @@ import { Checkbox, CheckboxGroup } from "../../components/Input";
 
 export const CheckboxPreview = () => {
     return (
-        <div className="items-grid">
+        <div className="items-grid list-preview">
             <div className="items">
                 <Checkbox />
 
