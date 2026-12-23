@@ -1,7 +1,8 @@
 import clsx from "clsx";
 import { typography } from "@/utils";
 import styles from "./badge.module.css";
-import { type BadgeProps, MAX_OVERFLOW_AT } from "./types";
+import { getBadgeLabel } from "./getBadgeLabel";
+import type { BadgeProps } from "./types";
 
 /**
  * Material Design 3 Badge component.
@@ -32,27 +33,24 @@ import { type BadgeProps, MAX_OVERFLOW_AT } from "./types";
 export const Badge: React.FC<BadgeProps> = ({
     count,
     className,
-    overflowAt = 1000,
+    overflowAt,
     ...props
 }) => {
-    const usableOverflowAt = Math.min(overflowAt, MAX_OVERFLOW_AT);
-    let label: string | undefined;
-    if (count) {
-        if (count < usableOverflowAt) {
-            label = String(count);
-        } else {
-            label = `${String(usableOverflowAt - 1)}+`;
-        }
-    }
+    const label = getBadgeLabel(count, overflowAt);
 
     return (
         <span
             className={clsx(styles["badge"], typography.labelSmall, className)}
-            data-count={count ? true : undefined}
+            data-count={label ? true : undefined}
             {...props}
             data-badge
         >
-            {label && <span className={clsx(styles["label"])}>{label}</span>}
+            {label && (
+                // keeps the + after the number right to left
+                <span dir="ltr" className={clsx(styles["label"])}>
+                    {label}
+                </span>
+            )}
         </span>
     );
 };

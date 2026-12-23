@@ -34,10 +34,10 @@ Extends standard HTML `<span>` attributes (`React.ComponentPropsWithRef<"span">`
 
 Extends standard HTML `<span>` attributes (`React.ComponentPropsWithRef<"span">`).
 
-| Prop       | Type        | Default | Description                                                                                                                  |
-| ---------- | ----------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `badge`    | `ReactNode` | —       | Badge element (typically `Badge`) positioned at the top-end corner of children. The badge container is marked `aria-hidden`. |
-| `children` | `ReactNode` | —       | Target element to anchor the badge to (e.g. `Icon`, `Button`, `Avatar`).                                                     |
+| Prop       | Type        | Default | Description                                                                                                                                                                                                           |
+| ---------- | ----------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `badge`    | `ReactNode` | —       | Badge element (typically `Badge`) positioned at the top-end corner of children. The badge container is marked `aria-hidden`, so put what it says in the label of the control, such as `aria-label="Messages, 3 new"`. |
+| `children` | `ReactNode` | —       | Target element to anchor the badge to (e.g. `Icon`, `Button`, `Avatar`).                                                                                                                                              |
 
 ---
 
