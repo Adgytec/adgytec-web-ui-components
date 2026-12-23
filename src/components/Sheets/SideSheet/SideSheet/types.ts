@@ -110,4 +110,11 @@ export interface SideSheetProps
      * Can be an array of React nodes or a render function receiving React Aria `DialogRenderProps` (such as `close`).
      */
     actions?: ReactNode[] | ((renderProps: DialogRenderProps) => ReactNode[]);
+
+    /**
+     * Accessible label of the close button.
+     *
+     * @default "Close"
+     */
+    closeAriaLabel?: string;
 }

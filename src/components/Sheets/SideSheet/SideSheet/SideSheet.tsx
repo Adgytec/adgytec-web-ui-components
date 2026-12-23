@@ -59,6 +59,7 @@ export const SideSheet: React.FC<SideSheetProps> = ({
     headline,
     headingLevel = 2,
     actions,
+    closeAriaLabel = "Close",
     ...props
 }) => {
     const { alignment } = useContext(SideSheetContext);
@@ -91,6 +92,7 @@ export const SideSheet: React.FC<SideSheetProps> = ({
 
                         <IconButton
                             slot="close"
+                            aria-label={closeAriaLabel}
                             icon={X}
                             color="standard"
                             className={clsx(styles["close"])}

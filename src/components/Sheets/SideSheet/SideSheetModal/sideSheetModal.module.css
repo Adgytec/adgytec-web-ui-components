@@ -7,6 +7,16 @@
 
         --_detached-margin: var(--md-sys-layout-space-16);
 
+        /* the way the inline axis runs */
+        --_direction: 1;
+
+        /* how far the sheet moves to be out of view */
+        --_distance: 100%;
+
+        &:dir(rtl) {
+            --_direction: -1;
+        }
+
         position: fixed;
 
         &[data-layout="standard"] {
@@ -17,15 +27,19 @@
         }
 
         &[data-layout="detached"] {
+            --_distance: calc(100% + var(--_detached-margin));
+
             margin: var(--_detached-margin);
         }
 
         &[data-alignment="start"] {
-            --_from: -100%;
+            --_from: calc(-1 * var(--_direction) * var(--_distance));
+
+            inset-inline-start: 0;
         }
 
         &[data-alignment="end"] {
-            --_from: 100%;
+            --_from: calc(var(--_direction) * var(--_distance));
 
             inset-inline-end: 0;
         }
