@@ -3,17 +3,13 @@ import {
     Button as AriaButton,
     composeRenderProps,
 } from "react-aria-components";
-import { Icon } from "@/components/Icon";
-import { Loader } from "@/components/Loader";
-import { Splash } from "@/components/Splash/Splash";
 import { useSplash } from "@/components/Splash/useSplash";
 import { TapTarget } from "@/utils/tapTarget";
 import {
-    ButtonCore,
     ButtonIconSizeMapping,
     ButtonLabelTextMapping,
     ButtonReset,
-    buttonColorBase,
+    ButtonVisual,
     buttonColorConfig,
     withTooltip,
 } from "../../core";
@@ -43,6 +39,7 @@ export const SplitButtonPrimary: React.FC<SplitButtonPrimaryProps> = ({
     isDisabled,
     isPending,
     iconPlacement = "start",
+    pendingAriaLabel,
     ...props
 }) => {
     const splitButtonState = useSplitButtonContext();
@@ -69,51 +66,22 @@ export const SplitButtonPrimary: React.FC<SplitButtonPrimaryProps> = ({
             data-button
             data-split-button-primary
         >
-            {composeRenderProps(props.children, (children, renderProps) => {
-                const {
-                    isDisabled,
-                    isFocusVisible,
-                    isFocused,
-                    isPressed,
-                    isHovered,
-                } = renderProps;
-
-                const dataAttrs = {
-                    "data-hovered": isHovered || undefined,
-                    "data-disabled": isDisabled || undefined,
-                    "data-focused": isFocused || undefined,
-                    "data-focus-visible": isFocusVisible || undefined,
-                    "data-pressed": isPressed || undefined,
-                    "data-visual-button": true,
-                };
-
-                const iconSize = ButtonIconSizeMapping[splitButtonState.size];
-                const iconComp = renderProps.isPending ? (
-                    <Loader size={iconSize} />
-                ) : (
-                    icon && <Icon icon={icon} size={iconSize} />
-                );
-
-                return (
-                    <span
-                        className={clsx(
-                            ButtonCore,
-                            buttonColorBase,
-                            SplitButtonVariantBase,
-                            ButtonLabelTextMapping[splitButtonState.size]
-                        )}
-                        {...dataAttrs}
-                    >
-                        {splashInfo && <Splash {...splashInfo} />}
-
-                        {iconPlacement === "start" && iconComp}
-
-                        {children}
-
-                        {iconPlacement === "end" && iconComp}
-                    </span>
-                );
-            })}
+            {composeRenderProps(props.children, (children, state) => (
+                <ButtonVisual
+                    state={state}
+                    className={clsx(
+                        SplitButtonVariantBase,
+                        ButtonLabelTextMapping[splitButtonState.size]
+                    )}
+                    splashInfo={splashInfo}
+                    icon={icon}
+                    pendingLabel={pendingAriaLabel}
+                    iconSize={ButtonIconSizeMapping[splitButtonState.size]}
+                    iconPlacement={iconPlacement}
+                >
+                    {children}
+                </ButtonVisual>
+            ))}
         </AriaButton>,
         tooltip
     );

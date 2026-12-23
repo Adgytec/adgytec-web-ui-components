@@ -30,8 +30,12 @@ import type { FABMenuItemProps } from "./types";
  */
 export const FABMenuItem: React.FC<FABMenuItemProps> = ({ icon, ...props }) => {
     const variant = useFABMenuVariant();
+    const { children } = props;
+
     return (
         <MenuItem
+            // lets typing jump to the item
+            textValue={typeof children === "string" ? children : undefined}
             {...props}
             className={composeRenderProps(props.className, (className) =>
                 clsx(

@@ -19,7 +19,7 @@ Extends [React Aria Components ToggleButtonGroup](https://react-spectrum.adobe.c
 
 ### Usage
 
-The `ButtonGroup` is designed to be used with standard `ToggleButton` components.
+To choose from `ToggleButton`s, pass `selectionMode` or another of the selection props. Without them, the group is a toolbar for any kind of button, and each `ToggleButton` in it is on or off by itself.
 
 ```tsx
 import { ButtonGroup, ToggleButton } from "@adgytec/web-ui-components";

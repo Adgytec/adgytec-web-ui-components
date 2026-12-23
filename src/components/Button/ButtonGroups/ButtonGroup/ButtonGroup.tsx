@@ -3,10 +3,26 @@ import { useMemo } from "react";
 import {
     ToggleButtonGroup as AriaToggleButtonGroup,
     composeRenderProps,
+    Toolbar,
+    type ToolbarProps,
 } from "react-aria-components";
 import { ButtonGroupContext } from "../../core/context";
 import styles from "./buttonGroup.module.css";
 import type { ButtonGroupProps } from "./types";
+
+/**
+ * Whether the group is for choosing toggle buttons. A group of other buttons must not be
+ * one, as it would be a radio group without any radio buttons for screen readers.
+ */
+const selectsButtons = ({
+    selectionMode,
+    selectedKeys,
+    defaultSelectedKeys,
+    onSelectionChange,
+}: ButtonGroupProps) =>
+    [selectionMode, selectedKeys, defaultSelectedKeys, onSelectionChange].some(
+        (prop) => prop !== undefined
+    );
 
 /**
  * A group container for related toggle buttons implementing Material Design 3 Button Groups.
@@ -37,19 +53,22 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = ({
         [size, shape, color, iconPlacement]
     );
 
+    const groupProps = {
+        ...props,
+        className: composeRenderProps(props.className, (className) =>
+            clsx(styles["button-group"], styles[size ?? "small"], className)
+        ),
+        "data-button-group": true,
+    };
+
     return (
         <ButtonGroupContext value={contextValue}>
-            <AriaToggleButtonGroup
-                {...props}
-                className={composeRenderProps(props.className, (className) =>
-                    clsx(
-                        styles["button-group"],
-                        styles[size ?? "small"],
-                        className
-                    )
-                )}
-                data-button-group
-            />
+            {selectsButtons(props) ? (
+                <AriaToggleButtonGroup {...groupProps} />
+            ) : (
+                // without the selection, a group has the same props as a toolbar
+                <Toolbar {...(groupProps as unknown as ToolbarProps)} />
+            )}
         </ButtonGroupContext>
     );
 };

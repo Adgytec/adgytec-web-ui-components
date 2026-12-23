@@ -7,4 +7,11 @@ import type { IconButtonBaseProps } from "../core";
  */
 export interface IconButtonProps
     extends Omit<React.ComponentPropsWithRef<typeof Button>, "children">,
-        IconButtonBaseProps {}
+        IconButtonBaseProps {
+    /**
+     * What screen readers say while the button is pending.
+     *
+     * @default "Loading"
+     */
+    pendingAriaLabel?: string;
+}

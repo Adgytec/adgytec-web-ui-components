@@ -3,20 +3,15 @@ import {
     ToggleButton as AriaToggleButton,
     composeRenderProps,
 } from "react-aria-components";
-import { BadgeAnchor } from "@/components/Badge";
-import { Icon } from "@/components/Icon";
-import { Splash } from "@/components/Splash/Splash";
 import { useSplash } from "@/components/Splash/useSplash";
 import { TapTarget } from "@/utils/tapTarget";
 import {
-    ButtonCore,
     ButtonReset,
     ButtonSizeBase,
-    buttonColorBase,
+    ButtonVisual,
     buttonColorConfig,
     buttonSizeConfig,
     IconButtonIconSizeMapping,
-    IconButtonSplash,
     newButtonBaseDataAttrs,
     useButtonConfig,
     withTooltip,
@@ -92,6 +87,7 @@ export const ToggleIconButton: React.FC<ToggleIconButtonProps> = ({
         <AriaToggleButton
             onPress={handlePress}
             {...props}
+            aria-label={props["aria-label"] ?? tooltip}
             className={composeRenderProps(props.className, (className) =>
                 clsx(
                     ButtonReset,
@@ -104,58 +100,19 @@ export const ToggleIconButton: React.FC<ToggleIconButtonProps> = ({
             {...iconButtonDataAttrs}
             data-button
         >
-            {({
-                isSelected,
-                isDisabled,
-                isFocusVisible,
-                isFocused,
-                isPressed,
-                isHovered,
-            }) => {
-                const dataAttrs = {
-                    ...iconButtonDataAttrs,
-                    "data-hovered": isHovered || undefined,
-                    "data-disabled": isDisabled || undefined,
-                    "data-focused": isFocused || undefined,
-                    "data-focus-visible": isFocusVisible || undefined,
-                    "data-pressed": isPressed || undefined,
-                    "data-selected": isSelected || undefined,
-                    "data-visual-button": true,
-                };
-
-                let iconToRender = icon;
-                if (isSelected && selectedIcon) iconToRender = selectedIcon;
-
-                const iconSize = IconButtonIconSizeMapping[buttonSize];
-                const renderedIcon = iconToRender && (
-                    <Icon icon={iconToRender} size={iconSize} />
-                );
-
-                return (
-                    <span
-                        className={clsx(
-                            ButtonCore,
-                            buttonColorBase,
-                            ButtonSizeBase
-                        )}
-                        {...dataAttrs}
-                    >
-                        {splashInfo && (
-                            <span className={clsx(IconButtonSplash)}>
-                                <Splash {...splashInfo} />
-                            </span>
-                        )}
-
-                        {badge ? (
-                            <BadgeAnchor badge={badge}>
-                                {renderedIcon}
-                            </BadgeAnchor>
-                        ) : (
-                            renderedIcon
-                        )}
-                    </span>
-                );
-            }}
+            {(state) => (
+                <ButtonVisual
+                    state={state}
+                    dataAttrs={iconButtonDataAttrs}
+                    className={ButtonSizeBase}
+                    splashInfo={splashInfo}
+                    icon={icon}
+                    selectedIcon={selectedIcon}
+                    iconSize={IconButtonIconSizeMapping[buttonSize]}
+                    isIconButton
+                    badge={badge}
+                />
+            )}
         </AriaToggleButton>,
         tooltip
     );

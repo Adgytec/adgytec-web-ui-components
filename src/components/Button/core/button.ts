@@ -44,7 +44,7 @@ export interface IconButtonBaseProps {
     shape?: ButtonShape;
     /** Width variation (`"narrow"`, `"default"`, or `"wide"`). Defaults to `"default"`. */
     width?: IconButtonWidth;
-    /** Optional tooltip text displayed on hover/focus. */
+    /** Optional tooltip text displayed on hover/focus. It names the button when there is no `aria-label`. */
     tooltip?: string;
     /** Required Lucide icon component rendered inside the button. */
     icon: LucideIcon;
@@ -80,5 +80,11 @@ export function newButtonBaseDataAttrs({
         "data-color": color,
     };
 }
+
+/** What screen readers say while a button is pending. */
+export const DEFAULT_PENDING_LABEL = "Loading";
+
+/** CSS class of the loader of a pending button. */
+export const PendingStyles = styles["pending"];
 
 export const IconButtonSplash = styles["splash"];

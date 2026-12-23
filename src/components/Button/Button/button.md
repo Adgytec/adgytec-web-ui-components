@@ -14,14 +14,15 @@ The `Button` component is an implementation of [Material 3 Buttons](https://m3.m
 
 The `Button` component extends [React Aria Components Button](https://react-spectrum.adobe.com/react-aria/Button.html).
 
-| Prop            | Type                                                               | Default    | Description                                      |
-| --------------- | ------------------------------------------------------------------ | ---------- | ------------------------------------------------ |
-| `color`         | `"filled" \| "tonal" \| "outlined" \| "elevated" \| "text"`        | `"filled"` | The visual style and color scheme of the button. |
-| `size`          | `"extra-small" \| "small" \| "medium" \| "large" \| "extra-large"` | `"small"`  | The size of the button.                          |
-| `shape`         | `"round" \| "square"`                                              | `"round"`  | The corner radius of the button.                 |
-| `icon`          | `LucideIcon`                                                       | —          | An optional icon to display within the button.   |
-| `iconPlacement` | `"start" \| "end"`                                                 | `"start"`  | The position of the icon relative to the text.   |
-| `tooltip`       | `string`                                                           | —          | Optional tooltip text displayed on hover.        |
+| Prop               | Type                                                               | Default     | Description                                          |
+| ------------------ | ------------------------------------------------------------------ | ----------- | ---------------------------------------------------- |
+| `color`            | `"filled" \| "tonal" \| "outlined" \| "elevated" \| "text"`        | `"filled"`  | The visual style and color scheme of the button.     |
+| `size`             | `"extra-small" \| "small" \| "medium" \| "large" \| "extra-large"` | `"small"`   | The size of the button.                              |
+| `shape`            | `"round" \| "square"`                                              | `"round"`   | The corner radius of the button.                     |
+| `icon`             | `LucideIcon`                                                       | —           | An optional icon to display within the button.       |
+| `iconPlacement`    | `"start" \| "end"`                                                 | `"start"`   | The position of the icon relative to the text.       |
+| `tooltip`          | `string`                                                           | —           | Optional tooltip text displayed on hover.            |
+| `pendingAriaLabel` | `string`                                                           | `"Loading"` | What screen readers say while the button is pending. |
 
 ## Usage
 

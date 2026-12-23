@@ -4,14 +4,11 @@ import {
     Button as AriaButton,
     composeRenderProps,
 } from "react-aria-components";
-import { Icon } from "@/components/Icon";
-import { Splash } from "@/components/Splash/Splash";
 import { useSplash } from "@/components/Splash/useSplash";
 import { TapTarget } from "@/utils/tapTarget";
 import {
-    ButtonCore,
     ButtonReset,
-    buttonColorBase,
+    ButtonVisual,
     buttonColorConfig,
     withTooltip,
 } from "../../core";
@@ -63,6 +60,7 @@ export const SplitButtonTrigger: React.FC<SplitButtonTriggerProps> = ({
             isDisabled={disabled}
             isPending={pending}
             {...props}
+            aria-label={props["aria-label"] ?? tooltip ?? "More options"}
             className={composeRenderProps(props.className, (className) =>
                 clsx(
                     ButtonReset,
@@ -75,45 +73,17 @@ export const SplitButtonTrigger: React.FC<SplitButtonTriggerProps> = ({
             data-button
             data-split-button-trigger
         >
-            {({
-                isDisabled,
-                isFocusVisible,
-                isFocused,
-                isPressed,
-                isHovered,
-            }) => {
-                const dataAttrs = {
-                    "data-hovered": isHovered || undefined,
-                    "data-disabled": isDisabled || undefined,
-                    "data-focused": isFocused || undefined,
-                    "data-focus-visible": isFocusVisible || undefined,
-                    "data-pressed": isPressed || undefined,
-                    "data-visual-button": true,
-                    "data-pending": pending || undefined,
-                };
-
-                return (
-                    <span
-                        className={clsx(
-                            ButtonCore,
-                            buttonColorBase,
-                            styles["trigger"],
-                            SplitButtonVariantBase
-                        )}
-                        {...dataAttrs}
-                    >
-                        {splashInfo && <Splash {...splashInfo} />}
-                        <Icon
-                            icon={ChevronDown}
-                            size={
-                                SplitButtonTriggerIconSize[
-                                    splitButtonState.size
-                                ]
-                            }
-                        />
-                    </span>
-                );
-            }}
+            {(state) => (
+                <ButtonVisual
+                    // the chevron stays, as the primary button shows the loader
+                    state={{ ...state, isPending: false }}
+                    dataAttrs={{ "data-pending": state.isPending || undefined }}
+                    className={clsx(styles["trigger"], SplitButtonVariantBase)}
+                    splashInfo={splashInfo}
+                    icon={ChevronDown}
+                    iconSize={SplitButtonTriggerIconSize[splitButtonState.size]}
+                />
+            )}
         </AriaButton>,
         tooltip
     );

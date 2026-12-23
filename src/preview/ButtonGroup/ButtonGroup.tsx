@@ -41,6 +41,7 @@ export const ButtonGroupPreview = () => {
                                 <Fragment key={size}>
                                     <div className="items">
                                         <ButtonGroup
+                                            selectionMode="single"
                                             size={size}
                                             color={color}
                                             shape={shape}

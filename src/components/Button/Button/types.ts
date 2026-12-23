@@ -7,4 +7,11 @@ import type { ButtonBaseProps } from "../core";
  */
 export interface ButtonProps
     extends React.ComponentPropsWithRef<typeof Button>,
-        ButtonBaseProps {}
+        ButtonBaseProps {
+    /**
+     * What screen readers say while the button is pending.
+     *
+     * @default "Loading"
+     */
+    pendingAriaLabel?: string;
+}

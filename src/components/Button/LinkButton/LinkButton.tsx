@@ -1,16 +1,13 @@
 import { clsx } from "clsx";
 import { composeRenderProps, Link } from "react-aria-components";
-import { Icon } from "@/components/Icon";
-import { Splash } from "@/components/Splash/Splash";
 import { useSplash } from "@/components/Splash/useSplash";
 import { TapTarget } from "@/utils/tapTarget";
 import {
-    ButtonCore,
     ButtonIconSizeMapping,
     ButtonLabelTextMapping,
     ButtonReset,
     ButtonSizeBase,
-    buttonColorBase,
+    ButtonVisual,
     buttonColorConfig,
     buttonSizeConfig,
     newButtonBaseDataAttrs,
@@ -76,48 +73,22 @@ export const LinkButton: React.FC<LinkButtonProps> = ({
             data-button
             data-link-button
         >
-            {composeRenderProps(props.children, (children, renderProps) => {
-                const {
-                    isDisabled,
-                    isFocusVisible,
-                    isFocused,
-                    isPressed,
-                    isHovered,
-                } = renderProps;
-
-                const dataAttrs = {
-                    ...baseButtonDataAttrs,
-                    "data-hovered": isHovered || undefined,
-                    "data-disabled": isDisabled || undefined,
-                    "data-focused": isFocused || undefined,
-                    "data-focus-visible": isFocusVisible || undefined,
-                    "data-pressed": isPressed || undefined,
-                    "data-visual-button": true,
-                };
-
-                const iconSize = ButtonIconSizeMapping[buttonSize];
-                const iconComp = icon && <Icon icon={icon} size={iconSize} />;
-
-                return (
-                    <span
-                        className={clsx(
-                            ButtonCore,
-                            buttonColorBase,
-                            ButtonSizeBase,
-                            ButtonLabelTextMapping[buttonSize]
-                        )}
-                        {...dataAttrs}
-                    >
-                        {splashInfo && <Splash {...splashInfo} />}
-
-                        {buttonIconPlacement === "start" && iconComp}
-
-                        {children}
-
-                        {buttonIconPlacement === "end" && iconComp}
-                    </span>
-                );
-            })}
+            {composeRenderProps(props.children, (children, state) => (
+                <ButtonVisual
+                    state={state}
+                    dataAttrs={baseButtonDataAttrs}
+                    className={clsx(
+                        ButtonSizeBase,
+                        ButtonLabelTextMapping[buttonSize]
+                    )}
+                    splashInfo={splashInfo}
+                    icon={icon}
+                    iconSize={ButtonIconSizeMapping[buttonSize]}
+                    iconPlacement={buttonIconPlacement}
+                >
+                    {children}
+                </ButtonVisual>
+            ))}
         </Link>,
         tooltip
     );

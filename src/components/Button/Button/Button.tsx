@@ -3,18 +3,14 @@ import {
     Button as AriaButton,
     composeRenderProps,
 } from "react-aria-components";
-import { Icon } from "@/components/Icon";
-import { Loader } from "@/components/Loader";
-import { Splash } from "@/components/Splash/Splash";
 import { useSplash } from "@/components/Splash/useSplash";
 import { TapTarget } from "@/utils/tapTarget";
 import {
-    ButtonCore,
     ButtonIconSizeMapping,
     ButtonLabelTextMapping,
     ButtonReset,
     ButtonSizeBase,
-    buttonColorBase,
+    ButtonVisual,
     buttonColorConfig,
     buttonSizeConfig,
     newButtonBaseDataAttrs,
@@ -48,6 +44,7 @@ export const Button: React.FC<ButtonProps> = ({
     icon,
     onPress,
     iconPlacement,
+    pendingAriaLabel,
     ...props
 }) => {
     const { buttonColor, buttonShape, buttonSize, buttonIconPlacement } =
@@ -81,52 +78,23 @@ export const Button: React.FC<ButtonProps> = ({
             {...baseButtonDataAttrs}
             data-button
         >
-            {composeRenderProps(props.children, (children, renderProps) => {
-                const {
-                    isPending,
-                    isDisabled,
-                    isFocusVisible,
-                    isFocused,
-                    isPressed,
-                    isHovered,
-                } = renderProps;
-
-                const dataAttrs = {
-                    ...baseButtonDataAttrs,
-                    "data-hovered": isHovered || undefined,
-                    "data-disabled": isDisabled || undefined,
-                    "data-focused": isFocused || undefined,
-                    "data-focus-visible": isFocusVisible || undefined,
-                    "data-pressed": isPressed || undefined,
-                    "data-visual-button": true,
-                };
-
-                const iconSize = ButtonIconSizeMapping[buttonSize];
-                const iconComp = isPending ? (
-                    <Loader size={iconSize} />
-                ) : (
-                    icon && <Icon icon={icon} size={iconSize} />
-                );
-                return (
-                    <span
-                        className={clsx(
-                            ButtonCore,
-                            buttonColorBase,
-                            ButtonSizeBase,
-                            ButtonLabelTextMapping[buttonSize]
-                        )}
-                        {...dataAttrs}
-                    >
-                        {splashInfo && <Splash {...splashInfo} />}
-
-                        {buttonIconPlacement === "start" && iconComp}
-
-                        {children}
-
-                        {buttonIconPlacement === "end" && iconComp}
-                    </span>
-                );
-            })}
+            {composeRenderProps(props.children, (children, state) => (
+                <ButtonVisual
+                    state={state}
+                    dataAttrs={baseButtonDataAttrs}
+                    className={clsx(
+                        ButtonSizeBase,
+                        ButtonLabelTextMapping[buttonSize]
+                    )}
+                    splashInfo={splashInfo}
+                    icon={icon}
+                    pendingLabel={pendingAriaLabel}
+                    iconSize={ButtonIconSizeMapping[buttonSize]}
+                    iconPlacement={buttonIconPlacement}
+                >
+                    {children}
+                </ButtonVisual>
+            ))}
         </AriaButton>,
         tooltip
     );

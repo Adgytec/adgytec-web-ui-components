@@ -17,4 +17,10 @@ export interface SplitButtonPrimaryProps
      * @default "start"
      */
     iconPlacement?: "start" | "end";
+    /**
+     * What screen readers say while the button is pending.
+     *
+     * @default "Loading"
+     */
+    pendingAriaLabel?: string;
 }

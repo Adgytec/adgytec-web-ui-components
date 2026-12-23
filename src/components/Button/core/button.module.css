@@ -49,4 +49,8 @@
 
         border-radius: inherit;
     }
+
+    .pending {
+        display: flex;
+    }
 }

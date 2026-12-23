@@ -3,17 +3,14 @@ import {
     ToggleButton as AriaToggleButton,
     composeRenderProps,
 } from "react-aria-components";
-import { Icon } from "@/components/Icon";
-import { Splash } from "@/components/Splash/Splash";
 import { useSplash } from "@/components/Splash/useSplash";
 import { TapTarget } from "@/utils/tapTarget";
 import {
-    ButtonCore,
     ButtonIconSizeMapping,
     ButtonLabelTextMapping,
     ButtonReset,
     ButtonSizeBase,
-    buttonColorBase,
+    ButtonVisual,
     buttonColorConfig,
     buttonSizeConfig,
     newButtonBaseDataAttrs,
@@ -91,56 +88,23 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
             {...toggleButtonDataAttrs}
             data-button
         >
-            {composeRenderProps(props.children, (children, renderProps) => {
-                const {
-                    isSelected,
-                    isDisabled,
-                    isFocusVisible,
-                    isFocused,
-                    isPressed,
-                    isHovered,
-                } = renderProps;
-
-                const dataAttrs = {
-                    ...toggleButtonDataAttrs,
-                    "data-hovered": isHovered || undefined,
-                    "data-disabled": isDisabled || undefined,
-                    "data-focused": isFocused || undefined,
-                    "data-focus-visible": isFocusVisible || undefined,
-                    "data-pressed": isPressed || undefined,
-                    "data-selected": isSelected || undefined,
-                    "data-visual-button": true,
-                };
-
-                let iconToRender = icon;
-                if (isSelected && selectedIcon) iconToRender = selectedIcon;
-
-                const iconSize = ButtonIconSizeMapping[buttonSize];
-
-                const iconComp = iconToRender && (
-                    <Icon icon={iconToRender} size={iconSize} />
-                );
-
-                return (
-                    <span
-                        className={clsx(
-                            ButtonCore,
-                            buttonColorBase,
-                            ButtonSizeBase,
-                            ButtonLabelTextMapping[buttonSize]
-                        )}
-                        {...dataAttrs}
-                    >
-                        {splashInfo && <Splash {...splashInfo} />}
-
-                        {buttonIconPlacement === "start" && iconComp}
-
-                        {children}
-
-                        {buttonIconPlacement === "end" && iconComp}
-                    </span>
-                );
-            })}
+            {composeRenderProps(props.children, (children, state) => (
+                <ButtonVisual
+                    state={state}
+                    dataAttrs={toggleButtonDataAttrs}
+                    className={clsx(
+                        ButtonSizeBase,
+                        ButtonLabelTextMapping[buttonSize]
+                    )}
+                    splashInfo={splashInfo}
+                    icon={icon}
+                    selectedIcon={selectedIcon}
+                    iconSize={ButtonIconSizeMapping[buttonSize]}
+                    iconPlacement={buttonIconPlacement}
+                >
+                    {children}
+                </ButtonVisual>
+            ))}
         </AriaToggleButton>,
         tooltip
     );
