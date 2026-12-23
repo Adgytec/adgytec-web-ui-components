@@ -55,17 +55,17 @@ export const DisclosureHeader: React.FC<DisclosureHeaderProps> = ({
                 {splashInfo && <Splash {...splashInfo} />}
 
                 {leading && (
-                    <div className={clsx(styles["leading"])}>{leading}</div>
+                    <span className={clsx(styles["leading"])}>{leading}</span>
                 )}
 
-                <div className={clsx(styles["label"])}>{label}</div>
+                <span className={clsx(styles["label"])}>{label}</span>
 
-                <div
+                <span
                     className={clsx(styles["trailing"])}
                     data-expanded={isExpanded || undefined}
                 >
                     <ListIcon icon={ChevronDown} />
-                </div>
+                </span>
             </Button>
         </Heading>
     );
