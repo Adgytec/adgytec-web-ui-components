@@ -14,6 +14,39 @@ export const CalendarBaseStyles = styles["calendar"];
 export type WeekdayStyle = "narrow" | "short";
 
 /**
+ * The labels of the navigation buttons, for screen readers.
+ */
+export interface CalendarLabels {
+    /**
+     * Accessible label for the previous month button.
+     *
+     * @default "Previous month"
+     */
+    previousMonthAriaLabel?: string;
+
+    /**
+     * Accessible label for the next month button.
+     *
+     * @default "Next month"
+     */
+    nextMonthAriaLabel?: string;
+
+    /**
+     * Accessible label for the previous year button.
+     *
+     * @default "Previous year"
+     */
+    previousYearAriaLabel?: string;
+
+    /**
+     * Accessible label for the next year button.
+     *
+     * @default "Next year"
+     */
+    nextYearAriaLabel?: string;
+}
+
+/**
  * Represents a selectable month item within the month picker menu.
  */
 export interface MonthItem {
@@ -27,19 +60,8 @@ export interface MonthItem {
  * Represents a selectable year item within the year picker menu.
  */
 export interface YearItem {
-    /** Full numeric year (e.g. 2026). */
+    /** Position of the year in the list. */
     id: number;
     /** Formatted localized year string (e.g. "2026"). */
     formatted: string;
 }
-
-/**
- * Default fallback minimum year used in the year selection menu when no `minValue` is specified.
- */
-export const defaultMinYear = 1900;
-
-/**
- * Default number of years added to the current year when determining the maximum year
- * in the year selection menu if no `maxValue` is specified.
- */
-export const defaultMaxYearIncrement = 100;

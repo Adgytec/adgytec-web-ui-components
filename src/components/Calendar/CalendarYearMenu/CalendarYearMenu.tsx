@@ -1,65 +1,64 @@
-import { Check } from "lucide-react";
-import {
-    ListBox,
-    ListLayout,
-    SelectionIndicator,
-    Virtualizer,
-} from "react-aria-components";
-
-import { Icon } from "@/components/Icon";
-import { CalendarMenuItem } from "../CalendarMenuItem";
+import { today } from "@internationalized/date";
+import { useMemo } from "react";
+import { useDateFormatter } from "react-aria";
+import { CalendarMenu } from "../CalendarMenu";
 import { useCalendarState, type YearItem } from "../core";
+import { getYears } from "../core/dates";
+import { useDateFieldLabel } from "../core/useDateFieldLabel";
 
 /**
  * Props for the {@link CalendarYearMenu} component.
  */
 export interface CalendarYearMenuProps {
-    /** Callback invoked after a year item is selected to return to the calendar view. */
+    /** Called after a year is chosen, to return to the calendar view. */
     onSelection: () => void;
-    /** Array of selectable year objects to render in the virtualized list. */
-    years: YearItem[];
 }
 
 /**
- * A virtualized list menu allowing users to quickly pick a year in the calendar.
- *
- * Automatically highlights the currently focused year with a checkmark and shifts the focused date
- * on selection.
+ * A list to pick a year, from the years the calendar allows.
  */
 export const CalendarYearMenu: React.FC<CalendarYearMenuProps> = ({
     onSelection,
-    years,
 }) => {
     const state = useCalendarState();
+    const { focusedDate, timeZone, minValue, maxValue } = state;
+    const label = useDateFieldLabel("year");
+    const formatter = useDateFormatter({
+        year: "numeric",
+        calendar: focusedDate.calendar.identifier,
+        timeZone,
+    });
+
+    const { items, focusedIndex } = useMemo(() => {
+        const { years, focusedIndex } = getYears({
+            focusedDate,
+            currentYear: today(timeZone).year,
+            minValue,
+            maxValue,
+        });
+
+        return {
+            focusedIndex,
+            items: years.map(
+                (date, id): YearItem => ({
+                    id,
+                    formatted: formatter.format(date.toDate(timeZone)),
+                })
+            ),
+        };
+    }, [focusedDate, timeZone, minValue, maxValue, formatter]);
 
     return (
-        <Virtualizer layout={ListLayout}>
-            <ListBox
-                aria-label="year selection"
-                autoFocus
-                data-menu
-                items={years}
-                selectionMode="single"
-                selectedKeys={[state.focusedDate.year]}
-            >
-                {(item) => (
-                    <CalendarMenuItem
-                        onPress={() => {
-                            state.setFocusedDate(
-                                state.focusedDate.set({ year: item.id })
-                            );
-                            onSelection();
-                        }}
-                        textValue={item.formatted}
-                    >
-                        <SelectionIndicator>
-                            <Icon icon={Check} size={24} data-selected-icon />
-                        </SelectionIndicator>
-
-                        {item.formatted}
-                    </CalendarMenuItem>
-                )}
-            </ListBox>
-        </Virtualizer>
+        <CalendarMenu
+            label={label}
+            items={items}
+            selectedId={focusedIndex}
+            onSelect={(index) => {
+                state.setFocusedDate(
+                    focusedDate.add({ years: index - focusedIndex })
+                );
+                onSelection();
+            }}
+        />
     );
 };

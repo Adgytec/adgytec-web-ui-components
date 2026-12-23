@@ -91,7 +91,7 @@
 
         &[data-invalid] {
             color: var(--md-sys-color-on-error);
-            --_state-layer: currentColor;
+            --_state-color: currentColor;
 
             &::before {
                 background-color: var(--md-sys-color-error);

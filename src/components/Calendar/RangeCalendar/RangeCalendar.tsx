@@ -4,7 +4,11 @@ import {
     composeRenderProps,
 } from "react-aria-components";
 import { BaseCalendar } from "../BaseCalendar";
-import { CalendarBaseStyles, type WeekdayStyle } from "../core";
+import {
+    CalendarBaseStyles,
+    type CalendarLabels,
+    type WeekdayStyle,
+} from "../core";
 
 /**
  * Props for the {@link RangeCalendar} component.
@@ -12,9 +16,10 @@ import { CalendarBaseStyles, type WeekdayStyle } from "../core";
  */
 export interface RangeCalendarProps
     extends Omit<
-        React.ComponentPropsWithRef<typeof AriaRangeCalendar>,
-        "children" | "visibleDuration" | "pageBehavior"
-    > {
+            React.ComponentPropsWithRef<typeof AriaRangeCalendar>,
+            "children" | "visibleDuration" | "pageBehavior"
+        >,
+        CalendarLabels {
     /**
      * Formatting style for weekday column headers in the calendar grid.
      *
@@ -22,18 +27,6 @@ export interface RangeCalendarProps
      * - `"short"`: Abbreviated weekday name (e.g. "Sun", "Mon", "Tue").
      */
     weekdayStyle?: WeekdayStyle;
-
-    /** Accessible label for the previous month button. */
-    previousMonthAriaLabel?: string;
-
-    /** Accessible label for the next month button. */
-    nextMonthAriaLabel?: string;
-
-    /** Accessible label for the previous year button. */
-    previousYearAriaLabel?: string;
-
-    /** Accessible label for the next year button. */
-    nextYearAriaLabel?: string;
 }
 
 /**

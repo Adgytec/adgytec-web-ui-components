@@ -30,13 +30,17 @@ Both `Calendar` and `RangeCalendar` extend their respective [React Aria Componen
 
 ### Additional Props
 
-| Prop                     | Type                  | Default | Description                                                |
-| ------------------------ | --------------------- | ------- | ---------------------------------------------------------- |
-| `weekdayStyle`           | `"narrow" \| "short"` | —       | The formatting style for weekday headers.                  |
-| `previousMonthAriaLabel` | `string`              | —       | Accessible label for the previous month navigation button. |
-| `nextMonthAriaLabel`     | `string`              | —       | Accessible label for the next month navigation button.     |
-| `previousYearAriaLabel`  | `string`              | —       | Accessible label for the previous year navigation button.  |
-| `nextYearAriaLabel`      | `string`              | —       | Accessible label for the next year navigation button.      |
+| Prop                     | Type                  | Default            | Description                                                |
+| ------------------------ | --------------------- | ------------------ | ---------------------------------------------------------- |
+| `weekdayStyle`           | `"narrow" \| "short"` | —                  | The formatting style for weekday headers.                  |
+| `previousMonthAriaLabel` | `string`              | `"Previous month"` | Accessible label for the previous month navigation button. |
+| `nextMonthAriaLabel`     | `string`              | `"Next month"`     | Accessible label for the next month navigation button.     |
+| `previousYearAriaLabel`  | `string`              | `"Previous year"`  | Accessible label for the previous year navigation button.  |
+| `nextYearAriaLabel`      | `string`              | `"Next year"`      | Accessible label for the next year navigation button.      |
+
+The defaults are in English, so pass translated labels. The lists of months and years are named in the current locale.
+
+The calendar system follows the locale. Without `minValue` and `maxValue`, the list of years goes from 1900 to 100 years from now, converted to that calendar system.
 
 ## Usage
 
