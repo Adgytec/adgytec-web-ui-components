@@ -69,7 +69,7 @@ export const SelectTrigger: React.FC<SelectTriggerProps> = ({
                         className={clsx(styles["icon"])}
                         icon={ChevronDown}
                         data-rotate={isPressed || undefined}
-                    />{" "}
+                    />
                 </>
             )}
         </Button>

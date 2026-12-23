@@ -13,7 +13,7 @@ The `ComboBox` component combines a text input with a listbox, allowing users to
 
 - `ComboBox`: The main container.
 - `ComboBoxTrigger`: The input and button combination that triggers the list.
-- `ComboBoxPopover`: The popover containing the list.
+- `SelectPopover`: The popover containing the list.
 - `SelectList`: The list of items (shared with `Select`).
 - `SelectItem`: An individual option (shared with `Select`).
 
@@ -23,13 +23,13 @@ The `ComboBox` component combines a text input with a listbox, allowing users to
 
 Extends [React Aria Components ComboBox](https://react-spectrum.adobe.com/react-aria/ComboBox.html).
 
-| Prop                       | Type                                                | Default | Description                                                                            |
-| -------------------------- | --------------------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
-| `label`                    | `ReactNode`                                         | —       | The label for the combo box.                                                           |
-| `description`              | `ReactNode`                                         | —       | Help text displayed below the field.                                                   |
-| `errorMessage`             | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —       | Error message displayed when validation fails.                                         |
-| `showDescriptionOnInvalid` | `boolean`                                           | `false` | Whether to keep showing the description when invalid.                                  |
-| `hideMultiSelectionValue`  | `boolean`                                           | `false` | If true, selected tags are not displayed in the container (useful for custom layouts). |
+| Prop                     | Type                                                | Default            | Description                                                                            |
+| ------------------------ | --------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------------- |
+| `label`                  | `ReactNode`                                         | —                  | The label for the combo box.                                                           |
+| `description`            | `ReactNode`                                         | —                  | Help text displayed below the field.                                                   |
+| `errorMessage`           | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —                  | Error message displayed when validation fails.                                         |
+| `hideMultiSelectionTags` | `boolean`                                           | `false`            | If true, selected tags are not displayed in the container (useful for custom layouts). |
+| `selectedItemsAriaLabel` | `string`                                            | `"Selected items"` | Accessible label of the list of tags.                                                  |
 
 ### `ComboBoxTrigger`
 
@@ -48,7 +48,7 @@ Extends React Aria Components `Input` ref properties.
 import {
     ComboBox,
     ComboBoxTrigger,
-    ComboBoxPopover,
+    SelectPopover,
     SelectList,
     SelectItem,
 } from "@adgytec/web-ui-components";
@@ -56,54 +56,40 @@ import {
 // Filled variant (default)
 <ComboBox label="User">
     <ComboBoxTrigger placeholder="Select a user" />
-    <ComboBoxPopover>
+    <SelectPopover>
         <SelectList>
-            <SelectItem id="1" textValue="John Doe">
-                John Doe
-            </SelectItem>
-            <SelectItem id="2" textValue="Jane Smith">
-                Jane Smith
-            </SelectItem>
+            <SelectItem id="1" label="John Doe" />
+            <SelectItem id="2" label="Jane Smith" />
         </SelectList>
-    </ComboBoxPopover>
+    </SelectPopover>
 </ComboBox>;
 
 // Outlined variant
 <ComboBox label="User">
     <ComboBoxTrigger variant="outlined" placeholder="Select a user" />
-    <ComboBoxPopover>
+    <SelectPopover>
         <SelectList>
-            <SelectItem id="1" textValue="John Doe">
-                John Doe
-            </SelectItem>
-            <SelectItem id="2" textValue="Jane Smith">
-                Jane Smith
-            </SelectItem>
+            <SelectItem id="1" label="John Doe" />
+            <SelectItem id="2" label="Jane Smith" />
         </SelectList>
-    </ComboBoxPopover>
+    </SelectPopover>
 </ComboBox>;
 ```
 
 ### Multiple Selection (Tags)
 
-When `selectionMode="multiple"` is used, selected items are displayed as removable tags within the container.
+When `selectionMode="multiple"` is used, selected items are displayed as tags within the container. They can be removed, unless the combo box is disabled or read-only.
 
 ```tsx
 <ComboBox label="Tags" selectionMode="multiple">
     <ComboBoxTrigger placeholder="Add tags..." />
-    <ComboBoxPopover>
+    <SelectPopover>
         <SelectList>
-            <SelectItem id="react" textValue="React">
-                React
-            </SelectItem>
-            <SelectItem id="vite" textValue="Vite">
-                Vite
-            </SelectItem>
-            <SelectItem id="aria" textValue="React Aria">
-                React Aria
-            </SelectItem>
+            <SelectItem id="react" label="React" />
+            <SelectItem id="vite" label="Vite" />
+            <SelectItem id="aria" label="React Aria" />
         </SelectList>
-    </ComboBoxPopover>
+    </SelectPopover>
 </ComboBox>;
 ```
 

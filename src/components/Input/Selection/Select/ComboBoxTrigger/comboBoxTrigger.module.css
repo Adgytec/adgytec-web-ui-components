@@ -1,6 +1,6 @@
 @layer adgytec.comps {
     .trigger {
-        --rotate: 0;
+        --rotate: 0deg;
 
         &[data-pressed] {
             --rotate: 180deg;

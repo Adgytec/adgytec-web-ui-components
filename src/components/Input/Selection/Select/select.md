@@ -28,12 +28,11 @@ The `Select` component displays a list of options and allows a user to select on
 
 Extends [React Aria Components Select](https://react-spectrum.adobe.com/react-aria/Select.html).
 
-| Prop                       | Type                                                | Default | Description                                           |
-| -------------------------- | --------------------------------------------------- | ------- | ----------------------------------------------------- |
-| `label`                    | `ReactNode`                                         | —       | The label for the select field.                       |
-| `description`              | `ReactNode`                                         | —       | Help text displayed below the field.                  |
-| `errorMessage`             | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —       | Error message displayed when validation fails.        |
-| `showDescriptionOnInvalid` | `boolean`                                           | `false` | Whether to keep showing the description when invalid. |
+| Prop           | Type                                                | Default | Description                                    |
+| -------------- | --------------------------------------------------- | ------- | ---------------------------------------------- |
+| `label`        | `ReactNode`                                         | —       | The label for the select field.                |
+| `description`  | `ReactNode`                                         | —       | Help text displayed below the field.           |
+| `errorMessage` | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —       | Error message displayed when validation fails. |
 
 ### `SelectTrigger`
 
@@ -59,15 +58,9 @@ import {
     <SelectTrigger />
     <SelectPopover>
         <SelectList>
-            <SelectItem id="daily" textValue="Daily">
-                Daily
-            </SelectItem>
-            <SelectItem id="weekly" textValue="Weekly">
-                Weekly
-            </SelectItem>
-            <SelectItem id="monthly" textValue="Monthly">
-                Monthly
-            </SelectItem>
+            <SelectItem id="daily" label="Daily" />
+            <SelectItem id="weekly" label="Weekly" />
+            <SelectItem id="monthly" label="Monthly" />
         </SelectList>
     </SelectPopover>
 </Select>;
@@ -77,12 +70,8 @@ import {
     <SelectTrigger variant="outlined" />
     <SelectPopover>
         <SelectList>
-            <SelectItem id="daily" textValue="Daily">
-                Daily
-            </SelectItem>
-            <SelectItem id="weekly" textValue="Weekly">
-                Weekly
-            </SelectItem>
+            <SelectItem id="daily" label="Daily" />
+            <SelectItem id="weekly" label="Weekly" />
         </SelectList>
     </SelectPopover>
 </Select>;

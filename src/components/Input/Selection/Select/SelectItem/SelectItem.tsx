@@ -1,19 +1,24 @@
 import clsx from "clsx";
-import { Check } from "lucide-react";
-import { composeRenderProps, ListBoxItem } from "react-aria-components";
-import { Icon } from "@/components/Icon";
 import {
-    MenuItemIconSize,
-    MenuItemLeadingStyles,
+    composeRenderProps,
+    ListBoxItem,
+    TextContext,
+} from "react-aria-components";
+import {
+    MenuItemContent,
     MenuItemStyles,
-    MenuItemTrailingStyles,
     menuItemBaseColor,
-    menuItemLabelColor,
 } from "@/components/Menu";
 import { Splash } from "@/components/Splash/Splash";
 import { useSplash } from "@/components/Splash/useSplash";
-import { typography } from "@/utils";
 import type { SelectItemProps } from "./types";
+
+/**
+ * Keeps the label and supporting text from naming and describing the option, so that all
+ * of its content is the name. An option can't be described by its trailing text, which
+ * would be left out otherwise.
+ */
+const unlinkedText = { slots: { label: {}, description: {} } };
 
 /**
  * An individual option item within a {@link SelectList}.
@@ -56,55 +61,32 @@ export const SelectItem: React.FC<SelectItemProps> = ({
             onPress={handlePress}
             data-multi-line={supportingText ? true : undefined}
         >
-            {({ isSelected }) => (
-                <>
-                    {splashInfo && <Splash {...splashInfo} />}
+            {({ isSelected }) => {
+                const content = (
+                    <MenuItemContent
+                        isSelected={isSelected}
+                        leadingIcon={leadingIcon}
+                        label={label}
+                        supportingText={supportingText}
+                        trailingText={trailingText}
+                        trailingIcon={trailingIcon}
+                    />
+                );
 
-                    {/* leading comps */}
-                    <div className={clsx(MenuItemLeadingStyles)}>
-                        {isSelected ? (
-                            <Icon icon={Check} size={MenuItemIconSize} />
+                return (
+                    <>
+                        {splashInfo && <Splash {...splashInfo} />}
+
+                        {trailingText ? (
+                            <TextContext value={unlinkedText}>
+                                {content}
+                            </TextContext>
                         ) : (
-                            leadingIcon && (
-                                <Icon
-                                    icon={leadingIcon}
-                                    size={MenuItemIconSize}
-                                />
-                            )
+                            content
                         )}
-
-                        <div>
-                            <p
-                                slot="label"
-                                className={clsx(
-                                    typography.labelLarge,
-                                    menuItemLabelColor
-                                )}
-                            >
-                                {label}
-                            </p>
-
-                            {supportingText && (
-                                <p
-                                    slot="description"
-                                    className={clsx(typography.bodySmall)}
-                                >
-                                    {supportingText}
-                                </p>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* trailing comps */}
-                    <div className={clsx(MenuItemTrailingStyles)}>
-                        {trailingText && trailingText}
-
-                        {trailingIcon && (
-                            <Icon icon={trailingIcon} size={MenuItemIconSize} />
-                        )}
-                    </div>
-                </>
-            )}
+                    </>
+                );
+            }}
         </ListBoxItem>
     );
 };

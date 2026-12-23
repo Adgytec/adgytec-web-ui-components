@@ -64,7 +64,7 @@ export const Menu = <T extends object>({
                     className
                 )
             )}
-            data-layout={layout}
+            data-layout={menuLayout}
             data-menu
         />
     );

@@ -1,6 +1,7 @@
 export * from "./core";
 export * from "./Menu";
 export * from "./MenuItem";
+export * from "./MenuItemContent";
 export * from "./MenuPopover";
 export * from "./MenuSection";
 export * from "./MenuSectionHeader";

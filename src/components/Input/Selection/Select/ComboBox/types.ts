@@ -16,4 +16,11 @@ export interface ComboBoxProps<
      * @default false
      */
     hideMultiSelectionTags?: boolean;
+
+    /**
+     * Accessible label of the list of tags.
+     *
+     * @default "Selected items"
+     */
+    selectedItemsAriaLabel?: string;
 }
