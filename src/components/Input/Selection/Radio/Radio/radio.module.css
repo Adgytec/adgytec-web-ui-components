@@ -12,7 +12,7 @@
 * configurable tokens end */
 
 @layer adgytec.comps {
-    .radio {
+    .tokens {
         /* configurable tokens */
         --_md-radio-icon-color: var(
             --md-radio-icon-color,
@@ -62,7 +62,9 @@
         --_md-radio-pressed-selected-state-layer-color: var(
             --_md-radio-state-layer-color
         );
+    }
 
+    .radio {
         --_state-layer-opacity: 0;
         --_state-color: var(--_md-radio-state-layer-color);
 
@@ -247,5 +249,14 @@
         outline-style: solid;
         outline-offset: var(--focus-indicator-offset);
         outline-color: var(--focus-indicator-color);
+    }
+
+    /* in a group, the row shows the state and focus instead */
+    [data-segment] .indicator {
+        outline: none;
+
+        &::before {
+            display: none;
+        }
     }
 }

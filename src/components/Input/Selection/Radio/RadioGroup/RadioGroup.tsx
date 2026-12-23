@@ -3,9 +3,8 @@ import {
     RadioGroup as AriaRadioGroup,
     composeRenderProps,
 } from "react-aria-components";
-import { Description, FieldError, Label } from "../../../Field";
+import { SelectionGroupContent, selectionGroupStyle } from "../../core";
 import { RadioGroupContext } from "../core";
-import styles from "./radioGroup.module.css";
 import type { RadioGroupProps } from "./types";
 
 /**
@@ -34,31 +33,25 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
     ...props
 }) => {
     return (
-        <RadioGroupContext value={{ labelPlacement }}>
+        <RadioGroupContext value={{ labelPlacement, isSegmented: true }}>
             <AriaRadioGroup
                 {...props}
                 className={composeRenderProps(props.className, (className) =>
-                    clsx(styles["radio-group"], className)
+                    clsx(selectionGroupStyle, className)
                 )}
                 data-radio-group
             >
-                {({ isInvalid }) => {
-                    return (
-                        <>
-                            {label && <Label>{label}</Label>}
-
-                            {children}
-
-                            {isInvalid ? (
-                                <FieldError>{errorMessage}</FieldError>
-                            ) : (
-                                description && (
-                                    <Description>{description}</Description>
-                                )
-                            )}
-                        </>
-                    );
-                }}
+                {({ isInvalid, isDisabled }) => (
+                    <SelectionGroupContent
+                        label={label}
+                        description={description}
+                        errorMessage={errorMessage}
+                        isInvalid={isInvalid}
+                        isDisabled={isDisabled}
+                    >
+                        {children}
+                    </SelectionGroupContent>
+                )}
             </AriaRadioGroup>
         </RadioGroupContext>
     );

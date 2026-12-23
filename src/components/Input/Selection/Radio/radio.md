@@ -152,7 +152,9 @@ The `Radio` and `RadioGroup` components coordinate several visual and interactio
   - Outer circle: `20px` diameter with a `2px` thick border.
   - Inner selection dot: `10px` diameter, centered within the outer circle.
   - Dot animation: Scales from `0` to `1` with standard Material 3 spatial motion when selected.
-- **State Layer**: A `40px` circular interaction state layer surrounds the indicator, responding with expressive opacity layers to hover, focus-visible, and press interactions.
+- **In a group**: Each radio is a row that looks like an item of a [`List`](../../../List/list.md), with the same shapes, spacing, state layers and selected colour. The row can be pressed anywhere, and shows the state layer and focus instead of the indicator. The `--md-list-*` tokens change the rows, such as `--md-list-item-background`.
+- **Label, description and error message**: Those of a `RadioGroup` look like those of the text fields, and `--md-field-group-color` changes their colour. The error message replaces the description while the group is invalid.
+- **State Layer**: Outside a `RadioGroup` of this library, a `40px` circular interaction state layer surrounds the indicator, responding with expressive opacity layers to hover, focus-visible, and press interactions.
 - **Accessible Touch Target**: Leverages `TapTarget` utility, ensuring minimum `48px` touch target compliance for touch devices.
 - **Error States**: When `isInvalid` is true on the radio item or parent group, indicator and state layer tokens adapt to `--md-sys-color-error`.
 - **Motion & Reduced Motion**: Scaling transitions for the indicator dot and color transitions adapt gracefully with `@media (prefers-reduced-motion)` fallbacks.

@@ -168,7 +168,9 @@ The `Checkbox` and `CheckboxGroup` components coordinate several visual and inte
   - Container box: `18px` x `18px` square with `2px` rounded corners (`calc(2 * var(--dp, 1px))`).
   - Outline width: `2px` solid border at rest.
   - Icon: SVG checkmark (`polyline points="2 9 7 14 16 4"`) and indeterminate bar (`rect`), transitioning into view when selected.
-- **State Layer**: A `40px` circular interaction state layer surrounds the indicator, providing visual feedback across hover, focus-visible, and press states.
+- **In a group**: Each checkbox is a row that looks like an item of a [`List`](../../../List/list.md), with the same shapes, spacing, state layers and selected colour. The row can be pressed anywhere, and shows the state layer and focus instead of the indicator. The `--md-list-*` tokens change the rows, such as `--md-list-item-background`.
+- **Label, description and error message**: Those of a `CheckboxGroup` look like those of the text fields, and `--md-field-group-color` changes their colour. The error message replaces the description while the group is invalid.
+- **State Layer**: By itself, a `40px` circular interaction state layer surrounds the indicator, providing visual feedback across hover, focus-visible, and press states.
 - **Accessible Touch Target**: Incorporates `TapTarget` utility, ensuring minimum `48px` touch target compliance for accessibility.
 - **Error States**: When `isInvalid` is true on the checkbox or group, the outline, background container, and state layer automatically shift to `--md-sys-color-error`.
 - **Motion & Reduced Motion**: Smooth cubic-bezier transitions for background-color, border-color, and SVG path rendering, with `@media (prefers-reduced-motion)` fallbacks.

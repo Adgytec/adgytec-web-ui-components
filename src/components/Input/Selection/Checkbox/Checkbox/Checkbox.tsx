@@ -5,9 +5,10 @@ import {
     CheckboxField,
     composeRenderProps,
 } from "react-aria-components";
+import { listItemStyle } from "@/components/List";
 import { typography } from "@/utils";
 import { TapTarget } from "@/utils/tapTarget";
-import { getStateDataAttrs } from "../../core";
+import { getStateDataAttrs, OptionLabel } from "../../core";
 import { CheckboxGroupContext } from "../core";
 import styles from "./checkbox.module.css";
 import type { CheckboxProps } from "./types";
@@ -42,21 +43,29 @@ export const Checkbox: React.FC<CheckboxProps> = ({
     labelPlacement,
     ...props
 }) => {
-    const { labelPlacement: groupLabelPlacement } =
+    const { labelPlacement: groupLabelPlacement, isSegmented: inGroup } =
         useContext(CheckboxGroupContext);
+    const isSegmented = inGroup === true && props.slot !== "selection";
     const placement = labelPlacement ?? groupLabelPlacement ?? "end";
 
     return (
         <CheckboxField {...props} data-checkbox>
             {composeRenderProps(props.children, (children) => {
-                const label = children;
+                const label = (
+                    <OptionLabel isSegmented={isSegmented}>
+                        {children}
+                    </OptionLabel>
+                );
 
                 return (
                     <CheckboxButton
                         className={clsx(
-                            styles["checkbox"],
-                            typography.labelLarge
+                            styles["tokens"],
+                            isSegmented
+                                ? [listItemStyle, typography.bodyLarge]
+                                : [styles["checkbox"], typography.labelLarge]
                         )}
+                        data-segment={isSegmented || undefined}
                     >
                         {(buttonRenderProps) => {
                             const { isSelected, isIndeterminate } =
@@ -77,7 +86,8 @@ export const Checkbox: React.FC<CheckboxProps> = ({
                                     <span
                                         className={clsx(
                                             styles["indicator"],
-                                            TapTarget
+                                            // the whole row can be pressed
+                                            !isSegmented && TapTarget
                                         )}
                                         {...dataAttrs}
                                     >

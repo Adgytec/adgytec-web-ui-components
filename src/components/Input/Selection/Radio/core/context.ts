@@ -7,6 +7,9 @@ import type { SelectionLabelPlacement } from "../../core";
 export interface RadioGroupContextValue {
     /** Inherited label placement for child radio items. */
     labelPlacement?: SelectionLabelPlacement;
+
+    /** Whether the options are rows, like the items of a list. */
+    isSegmented?: boolean;
 }
 
 /**

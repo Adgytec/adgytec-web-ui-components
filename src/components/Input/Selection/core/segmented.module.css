@@ -1,0 +1,45 @@
+@layer adgytec.comps {
+    .group {
+        display: grid;
+    }
+
+    .label {
+        color: var(--_md-list-label-color);
+
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+
+        transition: color var(--md-sys-motion-expressive-fast-effects)
+            var(--md-sys-motion-expressive-fast-effects-duration);
+
+        @media (prefers-reduced-motion) {
+            transition: none;
+        }
+
+        /* the control is at the end of the row when the label is before it */
+        &:not(:last-child) {
+            flex: 1;
+        }
+    }
+}
+
+@layer adgytec.overrides {
+    /* the control shows that a disabled option is selected, so the row looks like the others */
+    .options [data-segment][data-disabled] {
+        --_md-list-color: var(--_md-list-disabled-color);
+        --_md-list-label-color: var(--_md-list-disabled-color);
+        --_md-list-item-selected-disabled-background: var(
+            --_md-list-item-background
+        );
+    }
+
+    .options > :first-child [data-segment] {
+        border-start-start-radius: var(--_md-list-shape);
+        border-start-end-radius: var(--_md-list-shape);
+    }
+
+    .options > :last-child [data-segment] {
+        border-end-start-radius: var(--_md-list-shape);
+        border-end-end-radius: var(--_md-list-shape);
+    }
+}

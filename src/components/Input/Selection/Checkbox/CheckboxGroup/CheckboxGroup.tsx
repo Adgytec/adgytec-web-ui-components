@@ -3,9 +3,8 @@ import {
     CheckboxGroup as AriaCheckboxGroup,
     composeRenderProps,
 } from "react-aria-components";
-import { Description, FieldError, Label } from "../../../Field";
+import { SelectionGroupContent, selectionGroupStyle } from "../../core";
 import { CheckboxGroupContext } from "../core";
-import styles from "./checkboxGroup.module.css";
 import type { CheckboxGroupProps } from "./types";
 
 /**
@@ -34,30 +33,24 @@ export const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
     ...props
 }) => {
     return (
-        <CheckboxGroupContext value={{ labelPlacement }}>
+        <CheckboxGroupContext value={{ labelPlacement, isSegmented: true }}>
             <AriaCheckboxGroup
                 {...props}
                 className={composeRenderProps(props.className, (className) =>
-                    clsx(styles["checkbox-group"], className)
+                    clsx(selectionGroupStyle, className)
                 )}
             >
-                {({ isInvalid }) => {
-                    return (
-                        <>
-                            {label && <Label>{label}</Label>}
-
-                            {children}
-
-                            {isInvalid ? (
-                                <FieldError>{errorMessage}</FieldError>
-                            ) : (
-                                description && (
-                                    <Description>{description}</Description>
-                                )
-                            )}
-                        </>
-                    );
-                }}
+                {({ isInvalid, isDisabled }) => (
+                    <SelectionGroupContent
+                        label={label}
+                        description={description}
+                        errorMessage={errorMessage}
+                        isInvalid={isInvalid}
+                        isDisabled={isDisabled}
+                    >
+                        {children}
+                    </SelectionGroupContent>
+                )}
             </AriaCheckboxGroup>
         </CheckboxGroupContext>
     );

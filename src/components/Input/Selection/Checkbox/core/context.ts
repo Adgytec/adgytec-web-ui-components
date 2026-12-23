@@ -7,6 +7,9 @@ import type { SelectionLabelPlacement } from "../../core";
 export interface CheckboxGroupContextValue {
     /** Inherited label placement for child checkbox items. */
     labelPlacement?: SelectionLabelPlacement;
+
+    /** Whether the options are rows, like the items of a list. */
+    isSegmented?: boolean;
 }
 
 /**

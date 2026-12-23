@@ -13,7 +13,7 @@
 * configurable tokens end */
 
 @layer adgytec.comps {
-    .checkbox {
+    .tokens {
         /* configurable tokens */
         --_md-checkbox-outline-color: var(
             --md-checkbox-outline-color,
@@ -71,7 +71,9 @@
         --_md-checkbox-pressed-selected-state-layer-color: var(
             --_md-checkbox-state-layer-color
         );
+    }
 
+    .checkbox {
         --_state-layer-opacity: 0;
         --_state-color: var(--_md-checkbox-state-layer-color);
 
@@ -286,6 +288,15 @@
         &[data-indeterminate] {
             stroke: none;
             fill: var(--_icon-color);
+        }
+    }
+
+    /* in a group, the row shows the state and focus instead */
+    [data-segment] .indicator {
+        outline: none;
+
+        &::before {
+            display: none;
         }
     }
 }

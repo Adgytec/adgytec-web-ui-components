@@ -5,9 +5,10 @@ import {
     RadioButton,
     RadioField,
 } from "react-aria-components";
+import { listItemStyle } from "@/components/List";
 import { typography } from "@/utils";
 import { TapTarget } from "@/utils/tapTarget";
-import { getStateDataAttrs } from "../../core";
+import { getStateDataAttrs, OptionLabel } from "../../core";
 import { RadioGroupContext } from "../core";
 import styles from "./radio.module.css";
 import type { RadioProps } from "./types";
@@ -30,17 +31,28 @@ import type { RadioProps } from "./types";
  * ```
  */
 export const Radio: React.FC<RadioProps> = ({ labelPlacement, ...props }) => {
-    const { labelPlacement: groupLabelPlacement } =
+    const { labelPlacement: groupLabelPlacement, isSegmented: inGroup } =
         useContext(RadioGroupContext);
+    const isSegmented = inGroup === true;
     const placement = labelPlacement ?? groupLabelPlacement ?? "end";
 
     return (
         <RadioField {...props}>
             {composeRenderProps(props.children, (children) => {
-                const label = children;
+                const label = (
+                    <OptionLabel isSegmented={isSegmented}>
+                        {children}
+                    </OptionLabel>
+                );
                 return (
                     <RadioButton
-                        className={clsx(styles["radio"], typography.labelLarge)}
+                        className={clsx(
+                            styles["tokens"],
+                            isSegmented
+                                ? [listItemStyle, typography.bodyLarge]
+                                : [styles["radio"], typography.labelLarge]
+                        )}
+                        data-segment={isSegmented || undefined}
                     >
                         {(buttonRenderProps) => {
                             const dataAttrs =
@@ -53,7 +65,8 @@ export const Radio: React.FC<RadioProps> = ({ labelPlacement, ...props }) => {
                                     <span
                                         className={clsx(
                                             styles["indicator"],
-                                            TapTarget
+                                            // the whole row can be pressed
+                                            !isSegmented && TapTarget
                                         )}
                                         {...dataAttrs}
                                     >
