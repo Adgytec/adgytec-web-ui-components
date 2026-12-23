@@ -1,4 +1,7 @@
+import { useMemo } from "react";
+import { useId } from "react-aria";
 import { Popover } from "@/components/Popover";
+import { RichTooltipContext } from "../core";
 
 /**
  * Props for the {@link RichTooltipPopover} component.
@@ -41,5 +44,19 @@ export interface RichTooltipPopoverProps
 export const RichTooltipPopover: React.FC<RichTooltipPopoverProps> = (
     props
 ) => {
-    return <Popover data-scale-xy {...props} />;
+    const subheadId = useId();
+    const textId = useId();
+    const ids = useMemo(() => ({ subheadId, textId }), [subheadId, textId]);
+
+    return (
+        <RichTooltipContext value={ids}>
+            <Popover
+                data-scale-xy
+                aria-labelledby={
+                    props["aria-label"] ? undefined : `${subheadId} ${textId}`
+                }
+                {...props}
+            />
+        </RichTooltipContext>
+    );
 };

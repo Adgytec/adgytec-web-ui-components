@@ -1,6 +1,8 @@
 import clsx from "clsx";
+import { useContext } from "react";
 import { Text } from "react-aria-components";
 import { typography } from "@/utils";
+import { RichTooltipContext } from "../../core";
 
 /**
  * Props for the {@link RichTooltipText} component.
@@ -32,7 +34,13 @@ export const RichTooltipText: React.FC<RichTooltipTextProps> = ({
     className,
     ...props
 }) => {
+    const { textId } = useContext(RichTooltipContext);
+
     return (
-        <Text className={clsx(typography.bodyMedium, className)} {...props} />
+        <Text
+            id={textId}
+            className={clsx(typography.bodyMedium, className)}
+            {...props}
+        />
     );
 };

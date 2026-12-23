@@ -1,6 +1,8 @@
 import clsx from "clsx";
+import { useContext } from "react";
 import { Heading } from "react-aria-components";
 import { typography } from "@/utils";
+import { RichTooltipContext } from "../../core";
 
 /**
  * Props for the {@link RichTooltipSubhead} component.
@@ -29,8 +31,11 @@ export const RichTooltipSubhead: React.FC<RichTooltipSubheadProps> = ({
     className,
     ...props
 }) => {
+    const { subheadId } = useContext(RichTooltipContext);
+
     return (
         <Heading
+            id={subheadId}
             level={level}
             className={clsx(typography.titleSmall, className)}
             {...props}
