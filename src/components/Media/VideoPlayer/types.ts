@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { MediaControlLabels } from "../core";
+import type { VideoQuality } from "../MediaSettingsButton";
 
 /**
  * Render prop function providing a React ref to attach to the consumer's `<video>` media element.
@@ -29,4 +30,11 @@ export interface VideoPlayerProps
      * @default [0.5, 0.75, 1, 1.25, 1.5]
      */
     playbackRates?: number[];
+    /**
+     * The quality choices of a video that comes in several renditions, such as an HLS stream.
+     * With two or more options, the playback speed button gives way to a settings button
+     * whose menu has a submenu for the speed and one for the quality. Without them, the
+     * speed button is shown as before.
+     */
+    quality?: VideoQuality;
 }

@@ -11,6 +11,10 @@ export interface MediaControlLabels {
     muteUnmute?: string;
     /** Accessible label for the playback speed trigger button and popover options. */
     playbackRate?: string;
+    /** Accessible label and tooltip for the settings button, which opens the menu of the playback speed and the quality. */
+    settings?: string;
+    /** Label of the quality submenu of the settings menu. */
+    quality?: string;
     /** Accessible label for the scrub/seek slider. */
     seek?: string;
     /** Accessible label for the volume level slider. */

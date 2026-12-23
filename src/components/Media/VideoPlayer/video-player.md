@@ -28,13 +28,14 @@ The `VideoPlayer` component is an expressive, accessible video playback widget a
 
 The `VideoPlayer` component extends `Omit<React.ComponentPropsWithRef<"div">, "children">`, forwarding standard `div` attributes such as `className`, `style`, and `ref` to the root container element.
 
-| Prop            | Type                                                            | Default                     | Description                                                                   |
-| --------------- | --------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------- |
-| `children`      | `(ref: React.RefObject<HTMLVideoElement \| null>) => ReactNode` | —                           | Render prop that mounts the consumer `<video>` element with the provided ref. |
-| `label`         | `string`                                                        | —                           | Optional title or video name displayed in the player header.                  |
-| `description`   | `string`                                                        | —                           | Optional subtitle or description displayed beneath the label.                 |
-| `playbackRates` | `number[]`                                                      | `[0.5, 0.75, 1, 1.25, 1.5]` | List of playback speed multiplier values available in the speed popover.      |
-| `controlLabels` | `MediaControlLabels`                                            | `{}`                        | Localized accessible labels and tooltips for player controls.                 |
+| Prop            | Type                                                            | Default                     | Description                                                                                                                                                                           |
+| --------------- | --------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`      | `(ref: React.RefObject<HTMLVideoElement \| null>) => ReactNode` | —                           | Render prop that mounts the consumer `<video>` element with the provided ref.                                                                                                         |
+| `label`         | `string`                                                        | —                           | Optional title or video name displayed in the player header.                                                                                                                          |
+| `description`   | `string`                                                        | —                           | Optional subtitle or description displayed beneath the label.                                                                                                                         |
+| `playbackRates` | `number[]`                                                      | `[0.5, 0.75, 1, 1.25, 1.5]` | List of playback speed multiplier values available in the speed popover.                                                                                                              |
+| `quality`       | `VideoQuality`                                                  | —                           | Quality choices of a video with several renditions, such as an HLS stream. With two or more options, the speed button gives way to a settings button with speed and quality submenus. |
+| `controlLabels` | `MediaControlLabels`                                            | `{}`                        | Localized accessible labels and tooltips for player controls.                                                                                                                         |
 
 ### `MediaControlLabels`
 
@@ -106,6 +107,34 @@ export function FeaturedVideoPlayer() {
     );
 }
 ```
+
+### Quality Choices (HLS and other renditions)
+
+The player does not know how a video is delivered. Pass the choices and react to the change, such as with `hls.js`:
+
+```tsx
+<VideoPlayer
+    controlLabels={{ settings: "Settings", quality: "Quality" }}
+    quality={{
+        options: [
+            { id: "auto", label: `Auto (${currentHeight}p)` },
+            ...levels.map((level, index) => ({
+                id: String(index),
+                label: `${level.height}p`,
+            })),
+        ],
+        value: chosen,
+        onChange: (id) => {
+            setChosen(id);
+            hls.currentLevel = id === "auto" ? -1 : Number(id);
+        },
+    }}
+>
+    {(ref) => <video ref={ref} playsInline />}
+</VideoPlayer>;
+```
+
+With fewer than two options the speed button is shown as before.
 
 ### Custom Playback Speeds & Accessible Labels
 

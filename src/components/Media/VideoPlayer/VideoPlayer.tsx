@@ -16,6 +16,7 @@ import {
     useHTMLVideoPlayback,
 } from "../core";
 import { handleMediaKeyDown } from "../core/keyboard";
+import { MediaSettingsButton } from "../MediaSettingsButton";
 import { PlaybackRateButton } from "../PlaybackRateButton";
 import { PlayPauseButton } from "../PlayPauseButton";
 import { Seeker } from "../Seeker";
@@ -69,6 +70,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     label,
     description,
     playbackRates = DEFAULT_PLAYBACK_RATES,
+    quality,
     controlLabels: labels = NO_LABELS,
     children,
     className,
@@ -242,11 +244,22 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                                 width="wide"
                             />
 
-                            <PlaybackRateButton
-                                label={labels.playbackRate}
-                                playbackRates={playbackRates}
-                                playback={playback}
-                            />
+                            {quality && quality.options.length > 1 ? (
+                                <MediaSettingsButton
+                                    label={labels.settings}
+                                    playbackRateLabel={labels.playbackRate}
+                                    qualityLabel={labels.quality}
+                                    playbackRates={playbackRates}
+                                    playback={playback}
+                                    quality={quality}
+                                />
+                            ) : (
+                                <PlaybackRateButton
+                                    label={labels.playbackRate}
+                                    playbackRates={playbackRates}
+                                    playback={playback}
+                                />
+                            )}
                         </ButtonGroup>
 
                         <Volume

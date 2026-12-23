@@ -10,6 +10,7 @@ The `Media` module provides audio and video playback components, hooks, and util
 - `Seeker`: Interactive scrub slider featuring an animated wavy active track, buffered network ranges, and duration timestamps.
 - `Duration`: Compact timestamp readout displaying current playback/scrub position and total duration.
 - `PlaybackRateButton`: Trigger button and popover menu for selecting playback speeds.
+- `MediaSettingsButton`: Settings button whose menu has a submenu for the playback speed and one for the video quality.
 - `Volume`: Combined mute toggle button and granular volume slider.
 
 ---
@@ -158,6 +159,8 @@ Shared accessible label and tooltip configuration accepted by [`AudioPlayer`](./
 | `replay`       | `string` | Accessible label and tooltip for the Play button when playback has ended (falls back to `playPause`). |
 | `muteUnmute`   | `string` | Accessible label and tooltip for the mute/unmute toggle button.                                       |
 | `playbackRate` | `string` | Accessible label and tooltip for the playback speed trigger button and popover options.               |
+| `settings`     | `string` | Accessible label and tooltip for the settings button (`VideoPlayer` with `quality`).                  |
+| `quality`      | `string` | Label of the quality submenu of the settings menu (`VideoPlayer` with `quality`).                     |
 | `seek`         | `string` | Accessible label for the scrubber slider.                                                             |
 | `volume`       | `string` | Accessible label for the volume slider.                                                               |
 | `loading`      | `string` | Accessible label for the indeterminate loading/buffering indicator.                                   |
@@ -229,6 +232,23 @@ A trigger button displaying the current playback speed (e.g. `1x`, `1.5x`) that 
 | `playback`      | `PlaybackRate` | —       | Media playback state and actions (`playbackRate`, `setPlaybackRate`). |
 | `playbackRates` | `number[]`     | —       | List of selectable playback speed multiplier options.                 |
 | `label`         | `string`       | —       | Accessible label and tooltip for the trigger button.                  |
+
+---
+
+### `MediaSettingsButton`
+
+A settings button that opens a menu with a submenu for the playback speed and one for the video quality. Each item shows the current choice at its end, and each submenu is a single-select list with the current choice checked. A [`VideoPlayer`](./VideoPlayer/video-player.md) shows it in place of the `PlaybackRateButton` when it has a `quality` with two or more options.
+
+#### Props
+
+| Prop                | Type           | Default            | Description                                                                |
+| ------------------- | -------------- | ------------------ | -------------------------------------------------------------------------- |
+| `playback`          | `PlaybackRate` | —                  | Media playback state and actions (`playbackRate`, `setPlaybackRate`).      |
+| `playbackRates`     | `number[]`     | —                  | List of selectable playback speed multiplier options.                      |
+| `quality`           | `VideoQuality` | —                  | The quality choices: `options` (`id` and `label`), `value` and `onChange`. |
+| `label`             | `string`       | —                  | Accessible label and tooltip for the trigger button.                       |
+| `playbackRateLabel` | `string`       | `"Playback speed"` | Label of the speed submenu.                                                |
+| `qualityLabel`      | `string`       | `"Quality"`        | Label of the quality submenu.                                              |
 
 ---
 
