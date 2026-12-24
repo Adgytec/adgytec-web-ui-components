@@ -1,6 +1,8 @@
 @layer adgytec.comps {
     .reset {
         all: unset;
+        /* "all" resets it, and the width must include the padding */
+        box-sizing: border-box;
 
         inline-size: 100%;
         cursor: pointer;
