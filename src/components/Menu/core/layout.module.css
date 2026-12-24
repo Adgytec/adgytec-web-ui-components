@@ -47,32 +47,40 @@
     .standard {
         --_menu-elevation: var(--_md-menu-elevation);
         --_menu-padding: var(--_md-menu-padding);
+        --_menu-filter: none;
         --_menu-shape: var(--_md-menu-shape);
         --_menu-background: var(--_md-menu-background);
 
-        --_menu-section-elevation: none;
         --_menu-section-padding: 0;
         --_menu-section-shape: 0;
         --_menu-section-outer-shape: 0;
         --_menu-section-background: transparent;
 
-        --_menu-item-elevation: none;
+        --_menu-item-focus-offset: calc(1 * var(--dp, 1px));
     }
 
     .grouped {
-        --_md-menu-elevation: var(--md-sys-elevation-shadow-2);
-
+        /*
+         * Elevation 2, drawn around the visible parts of the sections. Shadows
+         * of the sections themselves would be cut off where the menu scrolls.
+         */
         --_menu-elevation: none;
+        --_menu-filter: drop-shadow(
+                0 1px 1px rgb(from var(--md-sys-color-shadow) r g b / 0.3)
+            )
+            drop-shadow(
+                0 2px 3px rgb(from var(--md-sys-color-shadow) r g b / 0.15)
+            );
         --_menu-padding: 0;
         --_menu-shape: var(--_md-menu-shape);
         --_menu-background: transparent;
 
-        --_menu-section-elevation: var(--_md-menu-elevation);
         --_menu-section-padding: var(--_md-menu-padding);
         --_menu-section-outer-shape: var(--_md-menu-shape);
         --_menu-section-shape: var(--_md-menu-section-shape);
         --_menu-section-background: var(--_md-menu-background);
 
-        --_menu-item-elevation: var(--_md-menu-elevation);
+        /* inside the item, as the menu has no padding to show it in */
+        --_menu-item-focus-offset: calc(-3 * var(--dp, 1px));
     }
 }

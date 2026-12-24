@@ -2,6 +2,7 @@
     .menu {
         background-color: var(--_menu-background);
         box-shadow: var(--_menu-elevation);
+        filter: var(--_menu-filter);
         border-radius: var(--_menu-shape);
         padding: var(--_menu-padding);
 
@@ -11,6 +12,14 @@
         gap: var(--_md-menu-gap);
 
         min-inline-size: min(100svi, calc(160 * var(--dp, 1px)));
+
+        /*
+         * The popover limits its height to the room there is. Without scrolling,
+         * the items that don't fit would cover the trigger.
+         */
+        max-block-size: inherit;
+        overflow: auto;
+        overscroll-behavior: contain;
 
         transition: border-radius var(--md-sys-motion-expressive-fast-spatial)
             var(--md-sys-motion-expressive-fast-spatial-duration);
@@ -22,7 +31,6 @@
 
     .menu-section {
         background-color: var(--_menu-section-background);
-        box-shadow: var(--_menu-section-elevation);
         border-radius: var(--_menu-section-shape);
         padding: var(--_menu-section-padding);
 
@@ -88,9 +96,9 @@
         align-items: center;
     }
 
-    /* menu -> menu item elevation */
-    .menu > .menu-item {
-        box-shadow: var(--_menu-item-elevation);
+    /* menu -> menu item focus indicator */
+    .menu > .menu-item[data-focus-visible] {
+        --focus-indicator-offset: var(--_menu-item-focus-offset);
     }
 
     /* menu -> menu section shape */
