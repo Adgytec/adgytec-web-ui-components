@@ -1,9 +1,17 @@
+import clsx from "clsx";
 import type { DateValue } from "react-aria";
 import {
     DateField as AriaDateField,
+    composeRenderProps,
     GroupContext,
 } from "react-aria-components";
-import { DateInput, DateSegment, Field, FieldGroup } from "../Field";
+import {
+    DateInput,
+    DateSegment,
+    Field,
+    FieldAutoSizeStyles,
+    FieldGroup,
+} from "../Field";
 import type { DateFieldProps } from "./types";
 
 /**
@@ -49,7 +57,12 @@ export const DateField = <T extends DateValue>({
     ...props
 }: DateFieldProps<T>) => {
     return (
-        <AriaDateField {...props}>
+        <AriaDateField
+            {...props}
+            className={composeRenderProps(props.className, (className) =>
+                clsx(FieldAutoSizeStyles, className)
+            )}
+        >
             {({ isInvalid, isDisabled }) => (
                 <FieldGroup
                     label={label}

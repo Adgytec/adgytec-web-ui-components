@@ -1,9 +1,17 @@
+import clsx from "clsx";
 import type { TimeValue } from "react-aria";
 import {
     TimeField as AriaTimeField,
+    composeRenderProps,
     GroupContext,
 } from "react-aria-components";
-import { DateInput, DateSegment, Field, FieldGroup } from "../Field";
+import {
+    DateInput,
+    DateSegment,
+    Field,
+    FieldAutoSizeStyles,
+    FieldGroup,
+} from "../Field";
 import type { TimeFieldProps } from "./types";
 
 /**
@@ -49,7 +57,12 @@ export const TimeField = <T extends TimeValue>({
     ...props
 }: TimeFieldProps<T>) => {
     return (
-        <AriaTimeField {...props}>
+        <AriaTimeField
+            {...props}
+            className={composeRenderProps(props.className, (className) =>
+                clsx(FieldAutoSizeStyles, className)
+            )}
+        >
             {({ isInvalid, isDisabled }) => (
                 <FieldGroup
                     label={label}

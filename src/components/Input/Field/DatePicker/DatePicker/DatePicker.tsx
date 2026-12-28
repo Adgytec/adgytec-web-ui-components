@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { CalendarDays } from "lucide-react";
 import type { DateValue } from "react-aria";
 import {
@@ -8,6 +9,7 @@ import {
     DateInput,
     DateSegment,
     Field,
+    FieldAutoSizeStyles,
     FieldButton,
     FieldGroup,
 } from "../../Field";
@@ -43,7 +45,12 @@ export const DatePicker = <T extends DateValue>({
     ...props
 }: DatePickerProps<T>) => {
     return (
-        <AriaDatePicker {...props}>
+        <AriaDatePicker
+            {...props}
+            className={composeRenderProps(props.className, (className) =>
+                clsx(FieldAutoSizeStyles, className)
+            )}
+        >
             {composeRenderProps(
                 props.children,
                 (children, { isInvalid, isDisabled }) => (
