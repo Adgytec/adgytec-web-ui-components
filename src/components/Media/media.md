@@ -138,6 +138,7 @@ Returns `true` when a `MediaPlaybackState["status"]` is `"loading"` or `"bufferi
 
 | Method                  | Type                      | Description                                                                        |
 | ----------------------- | ------------------------- | ---------------------------------------------------------------------------------- |
+| `getCurrentTime()`      | `() => number`            | The position right now, for what moves with it on every frame.                     |
 | `load()`                | `() => void`              | Reloads the media element. After an error, retries from the position it failed at. |
 | `play()`                | `() => Promise<void>`     | Initiates playback. Resolves when playback successfully begins.                    |
 | `pause()`               | `() => void`              | Pauses media playback.                                                             |
@@ -219,6 +220,7 @@ An accessible playback toggle button supporting play, pause, replay, and error r
 Combines [`ProgressSlider`](../ProgressSlider/progress-slider.md) and [`Duration`](#duration) into an interactive timeline scrubber:
 - Real-time scrubbing: tracks temporary scrub position locally while dragging and commits via `playback.seekTo()` on release.
 - Expressive wavy active track: renders an animated sine wave during active playback (`!playback.paused`).
+- Moves on every frame during playback, where the playback has `getCurrentTime()`. Without it, the slider moves with `currentTime`, a few times a second.
 - Displays network buffered ranges via `playback.buffered`.
 - Arrow keys move by 5 seconds, or by 1 second for media under a minute.
 - Runs from left to right in right-to-left layouts too, as media timelines and the play icon do.

@@ -36,6 +36,12 @@ export interface MediaPlaybackState {
  */
 export interface MediaPlaybackActions {
     /**
+     * The position in seconds right now. The `currentTime` of the state changes a few times
+     * a second only, which is too few for something that moves with it.
+     */
+    getCurrentTime(): number;
+
+    /**
      * Reloads the media element. After an error, this retries from the position it failed at,
      * and goes on playing if it was playing.
      */

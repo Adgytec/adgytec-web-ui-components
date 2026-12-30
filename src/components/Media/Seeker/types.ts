@@ -8,7 +8,9 @@ export interface SeekerPlayback
             MediaPlaybackState,
             "duration" | "currentTime" | "buffered" | "paused" | "status"
         >,
-        Pick<MediaPlaybackActions, "seekTo"> {}
+        Pick<MediaPlaybackActions, "seekTo">,
+        // without it, the slider moves with `currentTime` only
+        Partial<Pick<MediaPlaybackActions, "getCurrentTime">> {}
 
 /**
  * Props for the [`Seeker`](src/components/Media/Seeker/Seeker.tsx) component.

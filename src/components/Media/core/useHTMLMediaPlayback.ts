@@ -231,6 +231,7 @@ export function useHTMLMediaPlayback(
         };
 
         return {
+            getCurrentTime: () => ref.current?.currentTime ?? 0,
             load: () => {
                 const el = ref.current;
                 if (!el) return;
