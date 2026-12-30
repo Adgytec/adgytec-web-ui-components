@@ -12,6 +12,16 @@
         &[data-pending] {
             cursor: default;
         }
+
+        /* as wide as what is in it, which a button is on its own */
+        &[data-link-button] {
+            display: inline-flex;
+
+            > * {
+                flex: 1 1 auto;
+                min-inline-size: 0;
+            }
+        }
     }
 
     .button-core {
