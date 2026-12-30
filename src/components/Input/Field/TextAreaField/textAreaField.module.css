@@ -29,6 +29,14 @@
         inline-size: 100%;
         max-inline-size: var(--_md-text-area-max-inline-size);
 
+        /* browsers without field-sizing keep the height of the rows attribute */
+        &[data-grows] {
+            field-sizing: content;
+            /* 2 rows is what a textarea has by itself */
+            min-block-size: calc(var(--_md-text-area-rows, 2) * 1lh);
+            max-block-size: calc(var(--_md-text-area-max-rows) * 1lh);
+        }
+
         &[data-disabled] {
             resize: none;
             cursor: default;

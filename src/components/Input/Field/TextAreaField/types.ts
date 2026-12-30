@@ -21,8 +21,15 @@ export interface TextAreaFieldProps
 
     /**
      * The visible height of a text area, in lines of text.
+     * With `maxRows` it is the smallest height.
      */
     rows?: number;
+
+    /**
+     * Lets the text area grow with its text, up to this many lines; after that it scrolls.
+     * It gets smaller again when text is removed, down to `rows`.
+     */
+    maxRows?: number;
 
     /**
      * The visible width of a text area, in average character widths.

@@ -19,17 +19,18 @@ The `TextAreaField` component allows users to enter and edit multi-line text. It
 
 The `TextAreaField` component extends [React Aria Components TextField](https://react-spectrum.adobe.com/react-aria/TextField.html) (excluding `children` and `type`).
 
-| Prop                 | Type                                                | Default    | Description                                                      |
-| -------------------- | --------------------------------------------------- | ---------- | ---------------------------------------------------------------- |
-| `label`              | `ReactNode`                                         | —          | The accessible label displayed above the text area.              |
-| `description`        | `ReactNode`                                         | —          | Informative supporting text displayed below the text area.       |
-| `errorMessage`       | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —          | Error message displayed when validation fails.                   |
-| `placeholder`        | `string`                                            | —          | Placeholder text displayed when the text area is empty.          |
-| `variant`            | `"filled" \| "outlined"`                            | `"filled"` | Visual styling variant of the container.                         |
-| `rows`               | `number`                                            | —          | Visible height in lines of text.                                 |
-| `cols`               | `number`                                            | —          | Visible width in average character widths.                       |
-| `showCharacterCount` | `boolean`                                           | `false`    | Whether to display the character counter (requires `maxLength`). |
-| `textAreaRef`        | `Ref<HTMLTextAreaElement>`                          | —          | Ref passed directly to the underlying `<textarea>` element.      |
+| Prop                 | Type                                                | Default    | Description                                                       |
+| -------------------- | --------------------------------------------------- | ---------- | ----------------------------------------------------------------- |
+| `label`              | `ReactNode`                                         | —          | The accessible label displayed above the text area.               |
+| `description`        | `ReactNode`                                         | —          | Informative supporting text displayed below the text area.        |
+| `errorMessage`       | `ReactNode \| ((v: ValidationResult) => ReactNode)` | —          | Error message displayed when validation fails.                    |
+| `placeholder`        | `string`                                            | —          | Placeholder text displayed when the text area is empty.           |
+| `variant`            | `"filled" \| "outlined"`                            | `"filled"` | Visual styling variant of the container.                          |
+| `rows`               | `number`                                            | —          | Visible height in lines of text.                                  |
+| `maxRows`            | `number`                                            | —          | Grows with its text from `rows` to this many lines, then scrolls. |
+| `cols`               | `number`                                            | —          | Visible width in average character widths.                        |
+| `showCharacterCount` | `boolean`                                           | `false`    | Whether to display the character counter (requires `maxLength`).  |
+| `textAreaRef`        | `Ref<HTMLTextAreaElement>`                          | —          | Ref passed directly to the underlying `<textarea>` element.       |
 
 ### Common React Aria Props
 
@@ -72,6 +73,16 @@ import { TextAreaField } from "@adgytec/web-ui-components";
     rows={6}
     isRequired
 />;
+```
+
+### Growing With Its Text
+
+`rows` is the smallest height and `maxRows` the largest; longer text scrolls. It uses the CSS property `field-sizing`, so a browser without it keeps the height of `rows`.
+
+```tsx
+import { TextAreaField } from "@adgytec/web-ui-components";
+
+<TextAreaField label="About" rows={4} maxRows={8} />;
 ```
 
 ## Internal Structure

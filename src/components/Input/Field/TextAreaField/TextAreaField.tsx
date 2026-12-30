@@ -50,6 +50,14 @@ import type { TextAreaFieldProps } from "./types";
  *     isRequired
  * />
  * ```
+ *
+ * @example
+ * ```tsx
+ * // Grows with its text, from 4 to 8 lines
+ * import { TextAreaField } from "@adgytec/web-ui-components";
+ *
+ * <TextAreaField label="About" rows={4} maxRows={8} />
+ * ```
  */
 export const TextAreaField: React.FC<TextAreaFieldProps> = ({
     label,
@@ -61,6 +69,7 @@ export const TextAreaField: React.FC<TextAreaFieldProps> = ({
     placeholder,
     textAreaRef,
     rows,
+    maxRows,
     cols,
 
     value,
@@ -108,6 +117,13 @@ export const TextAreaField: React.FC<TextAreaFieldProps> = ({
                     >
                         <AriaTextArea
                             data-textarea
+                            data-grows={maxRows === undefined ? undefined : ""}
+                            style={
+                                {
+                                    "--_md-text-area-rows": rows,
+                                    "--_md-text-area-max-rows": maxRows,
+                                } as React.CSSProperties
+                            }
                             rows={rows}
                             cols={cols}
                             placeholder={placeholder}
