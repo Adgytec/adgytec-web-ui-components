@@ -1,3 +1,9 @@
+/* configurable tokens
+*
+* --md-navigation-expanded-inline-size
+*
+* configurable tokens end */
+
 @layer adgytec.comps {
     .container {
         --_md-navigation-items-gap: var(--md-sys-layout-space-4);
@@ -15,7 +21,10 @@
 
             &[data-variant="expanded"] {
                 --_min-inline-size: calc(220 * var(--dp, 1px));
-                --_inline-size: 33svi;
+                --_inline-size: var(
+                    --md-navigation-expanded-inline-size,
+                    33svi
+                );
                 --_max-inline-size: calc(360 * var(--dp, 1px));
             }
 

@@ -4,10 +4,19 @@
 
 ### Navigation Container
 
-| Token                               | Default Value                           | Description                                                             |
-| ----------------------------------- | --------------------------------------- | ----------------------------------------------------------------------- |
-| `--md-navigation-background`        | `var(--md-sys-color-surface)`           | Background color of the Navigation container.                           |
-| `--md-navigation-drawer-background` | `var(--md-sys-color-surface-container)` | Background color when the Navigation is rendered inside a drawer modal. |
+| Token                                  | Default Value                           | Description                                                                               |
+| -------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `--md-navigation-background`           | `var(--md-sys-color-surface)`           | Background color of the Navigation container.                                             |
+| `--md-navigation-drawer-background`    | `var(--md-sys-color-surface-container)` | Background color when the Navigation is rendered inside a drawer modal.                   |
+| `--md-navigation-expanded-inline-size` | `33svi`                                 | Width of the expanded Navigation, limited to 220px–360px. Not used inside a drawer modal. |
+
+Set the width as a share of the window that fits where the expanded navigation first shows, so that it grows from there. This one starts at 220px in a window of 1200px, and reaches 360px at about 1960px:
+
+```css
+:root {
+    --md-navigation-expanded-inline-size: 18.34svi;
+}
+```
 
 ### Navigation Items
 
@@ -87,6 +96,8 @@ Extends the [React Aria Button](https://react-spectrum.adobe.com/react-aria/Butt
 | `isActive`   | `boolean \| (prefix?: string) => boolean` | —       | Force override active state.                                                                                                                    |
 | `prefix`     | `string`                                  | —       | Optional prefix string compared in active checks.                                                                                               |
 | `badge`      | `ReactNode`                               | —       | Optional badge element (such as `Badge`) rendered inline with the label in expanded layout, or anchored over the icon in collapsed rail layout. |
+
+A label that does not fit in an expanded `NavigationLink` or `NavigationButton` is cut off with an ellipsis, and a tooltip shows all of it on hover and keyboard focus.
 
 ### `NavigationScrollContainer`
 

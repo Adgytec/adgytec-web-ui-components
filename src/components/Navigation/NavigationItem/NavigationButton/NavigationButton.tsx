@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { useContext } from "react";
+import { useContext, useRef } from "react";
 import { useId } from "react-aria";
 import { Button, composeRenderProps } from "react-aria-components";
 import { BadgeAnchor } from "@/components/Badge";
@@ -41,6 +41,7 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
 }) => {
     const { isButtonActive, variant } = useNavigationContext();
     const labelId = useId();
+    const labelRef = useRef<HTMLSpanElement>(null);
     const buttonActive =
         typeof isActive === "function"
             ? isActive(prefix)
@@ -86,12 +87,16 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
             )}
             {variant === "expanded" && (
                 <>
-                    {buttonLabel} {badge}
+                    <span ref={labelRef} data-nav-label>
+                        {buttonLabel}
+                    </span>{" "}
+                    {badge}
                 </>
             )}
         </Button>,
         buttonLabel,
         variant,
-        labelId
+        labelId,
+        labelRef
     );
 };

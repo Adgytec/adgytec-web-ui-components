@@ -31,6 +31,11 @@
             transparent
         );
 
+        /* as wide as the navigation, not as the longest label */
+        &[data-variant="expanded"] {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
         &[data-variant="collapsed"] {
             overflow-x: clip;
             padding-inline: 0;

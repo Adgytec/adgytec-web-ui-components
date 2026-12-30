@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { useRef } from "react";
 import { useId } from "react-aria";
 import { composeRenderProps, Link } from "react-aria-components";
 import { BadgeAnchor } from "@/components/Badge";
@@ -38,6 +39,7 @@ export const NavigationLink: React.FC<NavigationLinkProps> = ({
 }) => {
     const { isLinkActive, variant } = useNavigationContext();
     const labelId = useId();
+    const labelRef = useRef<HTMLSpanElement>(null);
     const linkActive =
         typeof isActive === "function"
             ? isActive(href)
@@ -80,12 +82,16 @@ export const NavigationLink: React.FC<NavigationLinkProps> = ({
             )}
             {variant === "expanded" && (
                 <>
-                    {label} {badge}
+                    <span ref={labelRef} data-nav-label>
+                        {label}
+                    </span>{" "}
+                    {badge}
                 </>
             )}
         </Link>,
         label,
         variant,
-        labelId
+        labelId,
+        labelRef
     );
 };
