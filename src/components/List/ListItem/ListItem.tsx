@@ -7,7 +7,7 @@ import {
     ListBoxItem,
 } from "react-aria-components";
 import { useSplash } from "@/components/Splash";
-import { getNodeText, listItemStyle } from "../core";
+import { getAriaCurrent, getNodeText, listItemStyle } from "../core";
 import { ListItemContent } from "../ListItemContent";
 import type { ListItemProps } from "./types";
 
@@ -21,6 +21,8 @@ import type { ListItemProps } from "./types";
  *
  * Built on React Aria Components' `ListBoxItem` for use inside a [`ListBox`](src/components/List/ListBox/ListBox.tsx).
  * When used inside a `Virtualizer`, pass `data-list-first` on the first item and `data-list-last` on the last item to preserve rounded list bounds.
+ * Pass `data-current` to the item whose content is open, for example in a pane, to make it look selected
+ * and to set `aria-current`.
  * For lists with nested interactive elements (such as buttons or switches) and two-dimensional keyboard navigation,
  * see [`GridListItem`](src/components/List/GridListItem/GridListItem.tsx) within a [`GridListBox`](src/components/List/GridListBox/GridListBox.tsx).
  *
@@ -89,6 +91,7 @@ export const ListItem: React.FC<ListItemProps> = ({
                     "aria-describedby": describedBy(
                         domProps["aria-describedby"]
                     ),
+                    "aria-current": getAriaCurrent(domProps),
                 } as typeof domProps;
 
                 if (render) return render(itemProps, renderProps);

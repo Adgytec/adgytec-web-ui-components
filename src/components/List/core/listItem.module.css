@@ -127,7 +127,8 @@
         }
     }
 
-    .list-item[data-selected] {
+    /* `data-current` is for the item whose content is open, for example in a pane */
+    .list-item:is([data-selected], [data-current]) {
         --_md-list-color: var(--_md-list-selected-color);
         --_md-list-label-color: var(--_md-list-selected-color);
 

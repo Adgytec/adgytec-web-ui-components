@@ -4,7 +4,7 @@ import {
     composeRenderProps,
 } from "react-aria-components";
 import { useSplash } from "@/components/Splash";
-import { getNodeText, listItemStyle } from "../core";
+import { getAriaCurrent, getNodeText, listItemStyle } from "../core";
 import { ListItemContent } from "../ListItemContent";
 import type { GridListItemProps } from "./types";
 
@@ -18,6 +18,8 @@ import type { GridListItemProps } from "./types";
  *
  * Built on React Aria Components' `GridListItem` for use within a [`GridListBox`](src/components/List/GridListBox/GridListBox.tsx).
  * When used inside a `Virtualizer`, pass `data-list-first` on the first item and `data-list-last` on the last item to preserve rounded list bounds.
+ * Pass `data-current` to the item whose content is open, for example in a pane, to make it look selected
+ * and to set `aria-current`.
  * Supports keyboard navigation across interactive row elements (e.g. action buttons, switches) and row-level actions (`onAction`).
  *
  * @example
@@ -59,6 +61,7 @@ export const GridListItem: React.FC<GridListItemProps> = ({
     onPress,
     selectionIndicator,
     textValue = getNodeText(label),
+    render,
     ...props
 }) => {
     const { handlePress, splashInfo } = useSplash(onPress);
@@ -72,6 +75,18 @@ export const GridListItem: React.FC<GridListItemProps> = ({
             )}
             onPress={handlePress}
             data-list-item={true}
+            render={(domProps, renderProps) => {
+                const itemProps = {
+                    ...domProps,
+                    "aria-current": getAriaCurrent(domProps),
+                };
+
+                return render ? (
+                    render(itemProps, renderProps)
+                ) : (
+                    <div {...itemProps} />
+                );
+            }}
         >
             {({ isSelected }) => (
                 <ListItemContent

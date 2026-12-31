@@ -100,6 +100,7 @@ Extends the [React Aria ListBoxItem](https://react-spectrum.adobe.com/react-aria
 - **Hardware-Accelerated Elevation**: When dragging an item, elevation shadow (`var(--md-sys-elevation-shadow-4)`) is rendered using a pseudo-element (`.list-item::after`) transitioning `opacity` rather than animating `box-shadow` directly, ensuring 60fps GPU acceleration.
 - **State Layers**: Hover, focus, and pressed state layers are applied via a pseudo-element (`.list-item::before`) transitioning opacity (`--_state-layer-opacity`) directly.
 - **Corner radius morphing**: Dynamically animates corner radius across interaction states (extra small at rest, medium on hover, large when selected, focused, or pressed).
+- **Current item**: Pass `data-current` to the item whose content is open, for example in a pane, to give it the look of a selected item without selecting it. It also gets `aria-current="true"`, for screen readers. This suits items that are links in a list with `selectionMode="none"`.
 
 ---
 
