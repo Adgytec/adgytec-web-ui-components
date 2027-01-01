@@ -9,6 +9,13 @@
         align-items: center;
         justify-content: center;
 
+        /* it fills the window to center the dialog, so a press beside the dialog goes to the overlay, which can close it */
+        pointer-events: none;
+
+        & > * {
+            pointer-events: auto;
+        }
+
         transition: scale var(--md-sys-motion-expressive-fast-spatial)
             var(--md-sys-motion-expressive-fast-spatial-duration);
 

@@ -34,6 +34,8 @@ Extends [React Aria Components Modal](https://react-spectrum.adobe.com/react-ari
 
 Extends [React Aria Components ModalOverlay](https://react-spectrum.adobe.com/react-aria/ModalOverlay.html).
 
+With `isDismissable`, a press beside the dialog closes it. Leave it out where input would be lost.
+
 ## Usage
 
 ```tsx
